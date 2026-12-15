@@ -104,7 +104,31 @@ footer{background:var(--navy);color:#c9d7ee;padding:44px 0 60px;border-top:4px s
 @media(max-width:900px){.heroGrid,.grid3,.grid2,.footGrid{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.strip div{border-left:0;padding-left:0}.pillars{grid-template-columns:1fr 1fr}.nav a.nl{display:none}.nav a.nl.keep{display:inline-block}
 table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{border:0;padding:6px 14px}tr{border-bottom:1px solid var(--line);padding:10px 0}}
 @media(max-width:560px){.pillars{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr}.nav a.nl.keep{display:none}.logo{font-size:1.12rem;min-width:0}.logo small{letter-spacing:.07em;font-size:.6rem}.giveBtn{margin-left:0;padding:9px 14px}.nav{gap:4px}.utility{font-size:.76rem}}
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"White Knight Law","foundingDate":"2026-08","founder":{"@type":"Person","name":"Stephen Chen"},"email":"sc@whiteknightlaw.org","taxID":"42-1827954","areaServed":"Long Island, New York","slogan":"Victim services, fraud prevention, and open-source technology."}</script></head><body>
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"White Knight Law","foundingDate":"2026-08","founder":{"@type":"Person","name":"Stephen Chen"},"email":"sc@whiteknightlaw.org","taxID":"42-1827954","areaServed":"Long Island, New York","slogan":"Victim services, fraud prevention, and open-source technology."}</script><!-- White Knight Law funnel tags. Insert before </head>.
+     GA4 direct (MVP) + GTM + Clarity.
+     IMPORTANT: do NOT also add a GA4 pageview tag inside GTM, or pageviews double-count.
+     Either keep GA4 direct here, or remove the gtag block when GTM GA4 tag is published.
+     No form values / PHI are sent to analytics. Events: see funnel-events.js -->
+<script>window.dataLayer=window.dataLayer||[];</script>
+<!-- Google Tag Manager GTM-5894HCV2 -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5894HCV2');</script>
+<!-- GA4 G-NJPLYB61RC (direct, MVP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJPLYB61RC"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-NJPLYB61RC',{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
+<!-- Microsoft Clarity ztmb7zcsrn (inputs masked by default; form also data-clarity-mask) -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztmb7zcsrn");
+</script>
+</head><body>
+<!-- Insert immediately after <body> -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5894HCV2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 <div class="utility"><div class="wrap"><span>Westbury, New York &nbsp;|&nbsp; Crime Victim Services · Fraud Prevention · Open Source Technology</span><span>501(c)(3) nonprofit · EIN 42-1827954 &nbsp;|&nbsp; <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a></span></div></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top">White Knight Law<small>Victim Services &amp; Open Source Lab</small></a>
@@ -172,6 +196,140 @@ table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{b
 <li>Has an employer withheld pay, overtime, or sick time, or were you hurt at work?</li>
 <li>Has anyone taken money from you or an older relative, or is a nursing home neglecting care?</li></ul>
 <p class="micro">Any yes helps us triage. No promise of representation; an attorney decides next steps.</p></div>
+<!-- White Knight Law intake form -> HubSpot Free portal 248391497.
+     BEFORE PUBLISH: create the HubSpot form (see hubspot-setup.md) and replace
+     a9ad3fb1-9aee-4e37-a475-81877486786e below. Until then submit is disabled with a mailto fallback.
+     Analytics: intake_start / intake_submit event names only, no values (funnel-events.js).
+     Clarity: whole form masked. -->
+<style>
+.wkl-form label{display:block;font-weight:600;margin:14px 0 4px}
+.wkl-form input[type=text],.wkl-form input[type=tel],.wkl-form input[type=email],.wkl-form select,.wkl-form textarea{width:100%;border:1px solid var(--line,#ddd8ce);border-radius:3px;padding:12px;min-height:48px;background:var(--card,#fff);color:inherit}
+.wkl-form fieldset{border:1px solid var(--line,#ddd8ce);border-radius:3px;margin:16px 0;padding:12px 16px}
+.wkl-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0}
+.wkl-form .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.wkl-exit{position:fixed;right:14px;bottom:14px;z-index:99;background:#12294d;color:#fff;border:2px solid #c5a880;border-radius:3px;padding:12px 16px;font-weight:700;min-height:48px}
+</style>
+
+<button class="wkl-exit" type="button" id="wklQuickExit">Quick exit</button>
+
+<form class="wkl-form" id="wklIntake" data-clarity-mask="true" novalidate>
+  <h3>Request free triage</h3>
+  <p class="micro">Free. Confidential. An attorney decides next steps — no promise of representation.
+  <strong>Do not enter</strong> a Social Security number, passwords, full account numbers, or medical details.</p>
+
+  <fieldset>
+    <legend><strong>Does any of this apply? (check all)</strong></legend>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="insurance_denial"> Insurance denied care, medicine, or a claim in the last year</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="medical_debt"> Medical bills I cannot pay, or collection calls</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="housing_conditions"> Someone at home sick from lead, mold, heat, or no heat/hot water</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="wage_work"> Employer withheld pay/overtime/sick time, or I was hurt at work</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="elder_money_nursing"> Money taken from me or an older relative, or nursing-home neglect</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="dv_financial"> Partner/ex controlling money, coerced debt, or drained accounts</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="senior_fraud"> Fraud, scam, or identity theft</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="other"> Something else</label>
+  </fieldset>
+
+  <label for="wklFirst">First name (or alias) *</label>
+  <input id="wklFirst" name="firstname" type="text" autocomplete="given-name" required maxlength="60">
+  <label for="wklPhone">Phone *</label>
+  <input id="wklPhone" name="phone" type="tel" autocomplete="tel" required maxlength="25">
+  <label for="wklEmail">Email (optional)</label>
+  <input id="wklEmail" name="email" type="email" autocomplete="email" maxlength="120">
+  <label for="wklZip">ZIP code</label>
+  <input id="wklZip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10">
+
+  <fieldset>
+    <legend><strong>Safe contact</strong></legend>
+    <label class="chk"><input type="checkbox" name="wkl_safe_to_call" value="yes"> Safe to call this number</label>
+    <label class="chk"><input type="checkbox" name="wkl_safe_to_text" value="yes"> Safe to text this number</label>
+    <label for="wklTimes">Safe times to contact you</label>
+    <input id="wklTimes" name="wkl_safe_times" type="text" maxlength="120" placeholder="e.g. weekdays after 5pm">
+    <label for="wklCode">Code word (optional — we use it so you know it is us)</label>
+    <input id="wklCode" name="wkl_code_word" type="text" maxlength="40">
+    <label for="wklLang">Preferred language</label>
+    <input id="wklLang" name="wkl_language" type="text" maxlength="40" placeholder="English">
+  </fieldset>
+
+  <label for="wklUrgency">How urgent is this?</label>
+  <select id="wklUrgency" name="wkl_urgency">
+    <option value="routine">Not urgent</option>
+    <option value="deadline_30d">Deadline within 30 days</option>
+    <option value="money_moving">Money is being taken now</option>
+    <option value="danger_now">I am in danger now — call 911 first</option>
+  </select>
+
+  <label class="chk"><input type="checkbox" name="wkl_consent_contact" value="yes" required>
+    <span>White Knight Law may contact me about this request using my safe-contact choices above. *</span></label>
+
+  <!-- honeypot: humans leave blank -->
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave blank<input type="text" name="wkl_hp" tabindex="-1" autocomplete="off"></label></div>
+
+  <p><button class="btn" type="submit" id="wklSubmit">Send request</button></p>
+  <p class="micro" id="wklStatus" role="status" aria-live="polite"></p>
+  <p class="micro">Submitting does not create an attorney-client relationship. In immediate danger call 911.</p>
+</form>
+
+<script>
+(function () {
+  var PORTAL_ID = '248391497';
+  var FORM_ID = 'a9ad3fb1-9aee-4e37-a475-81877486786e'; /* <-- replace after HubSpot form creation */
+  var form = document.getElementById('wklIntake');
+  var status = document.getElementById('wklStatus');
+  var started = false;
+  form.addEventListener('focusin', function () {
+    if (!started) { started = true; if (window.wklTrack) window.wklTrack('intake_start'); }
+  });
+  document.getElementById('wklQuickExit').addEventListener('click', function () {
+    location.replace('https://www.google.com/search?q=weather');
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.wkl_hp.value) return; /* honeypot */
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (FORM_ID.indexOf('__') === 0) {
+      status.innerHTML = 'Online form is not activated yet. Please email ' +
+        '<a href="mailto:sc@whiteknightlaw.org?subject=Request%20for%20assistance">sc@whiteknightlaw.org</a>.';
+      return;
+    }
+    var fd = new FormData(form);
+    var cats = fd.getAll('wkl_problem_categories').join(';');
+    var utm = window.wklUtm || {};
+    function field(name, value) { return value ? { name: name, value: String(value) } : null; }
+    var fields = [
+      field('firstname', fd.get('firstname')), field('phone', fd.get('phone')),
+      field('email', fd.get('email')), field('zip', fd.get('zip')),
+      field('wkl_problem_categories', cats),
+      field('wkl_safe_to_call', fd.get('wkl_safe_to_call') ? 'yes' : 'no'),
+      field('wkl_safe_to_text', fd.get('wkl_safe_to_text') ? 'yes' : 'no'),
+      field('wkl_safe_times', fd.get('wkl_safe_times')),
+      field('wkl_code_word', fd.get('wkl_code_word')),
+      field('wkl_language', fd.get('wkl_language')),
+      field('wkl_urgency', fd.get('wkl_urgency')),
+      field('wkl_consent_contact', fd.get('wkl_consent_contact') ? 'yes' : 'no'),
+      field('wkl_utm_source', utm.utm_source), field('wkl_utm_medium', utm.utm_medium),
+      field('wkl_utm_campaign', utm.utm_campaign),
+      field('wkl_landing_page', location.pathname)
+    ].filter(Boolean);
+    var btn = document.getElementById('wklSubmit');
+    btn.disabled = true; status.textContent = 'Sending…';
+    fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL_ID + '/' + FORM_ID, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields, context: { pageUri: location.origin + location.pathname, pageName: 'Intake' } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('submit failed');
+      if (window.wklTrack) window.wklTrack('intake_submit');
+      form.reset();
+      status.textContent = 'Received. We will contact you at your safe time. Emergency: 911.';
+    }).catch(function () {
+      btn.disabled = false;
+      status.innerHTML = 'Could not send. Please email ' +
+        '<a href="mailto:sc@whiteknightlaw.org?subject=Request%20for%20assistance">sc@whiteknightlaw.org</a>.';
+    });
+  });
+})();
+</script>
+
+<p class="micro">Prefer email?</p>
 <p><a class="btn" href="mailto:sc@whiteknightlaw.org?subject=Request%20for%20assistance%20—%20White%20Knight%20Law">Request assistance</a></p>
 <p class="micro">Do not transmit passwords, full account numbers, or Social Security numbers by email. Secure document-sharing instructions are provided at intake.</p></div>
 </div></div></section>
@@ -379,4 +537,34 @@ function openPost(i){var p=POSTS[i];
 document.getElementById('postBody').innerHTML='<span class="tag">'+p.cat+'</span><span class="tag">'+p.date+'</span><h2 style="font-size:1.9rem">'+p.title+'</h2>'+p.body.join('')+'<hr style="border:1px solid var(--line);margin:24px 0"><p><strong>Support victim services.</strong> Sustaining contributions and professional volunteers maintain intake, clinics, and prevention education.</p><p><a class="btn" href="#donate" onclick="document.getElementById(\'postDlg\').close()">Support the mission</a> <a class="btn ghost" href="#volunteer" onclick="document.getElementById(\'postDlg\').close()">Volunteer</a></p>';
 document.getElementById('postDlg').showModal()}
 renderPosts('All');sync();
-</script></body></html>
+</script><script>
+/* White Knight Law funnel events — NO PHI, NO form values, ever.
+   Allowed params only: sanitized utm_source/medium/campaign + page path (no query).
+   Never send: name, phone, email, ZIP, problem category, urgency, free text. */
+(function () {
+  function clean(v) { return (v || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 60); }
+  var q = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: clean(q.get('utm_source')),
+    utm_medium: clean(q.get('utm_medium')),
+    utm_campaign: clean(q.get('utm_campaign'))
+  };
+  try { sessionStorage.setItem('wkl_utm', JSON.stringify(utm)); } catch (e) {}
+  window.wklUtm = utm;
+  function track(name) {
+    var params = { page_path: location.pathname };
+    if (utm.utm_source) params.utm_source = utm.utm_source;
+    if (utm.utm_medium) params.utm_medium = utm.utm_medium;
+    if (utm.utm_campaign) params.utm_campaign = utm.utm_campaign;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  }
+  window.wklTrack = track;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) track('click_call');
+  });
+})();
+</script>
+</body></html>
