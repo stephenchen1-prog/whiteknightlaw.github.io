@@ -101,6 +101,14 @@ footer{background:var(--navy);color:#c9d7ee;padding:44px 0 60px;border-top:4px s
 .pillars span{color:#b9cbe6;font-size:.92rem}
 .wall{display:flex;flex-wrap:wrap;gap:8px}.wall span{border:1px solid var(--line);border-radius:3px;padding:9px 14px;font-weight:600;color:var(--mut);background:var(--card)}
 .lab .wall span{border-color:#33507e;color:#dbe6f5;background:#12294d}
+
+.audTabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.audTabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:12px 18px;font-weight:700;min-height:48px}
+.audTabs button[aria-selected="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2);box-shadow:inset 0 -3px 0 var(--gold)}
+.audPanel{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px;background:var(--card);padding:26px}
+.audPanel[hidden]{display:none}
+.projGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.projGrid{grid-template-columns:1fr}}
 @media(max-width:900px){.heroGrid,.grid3,.grid2,.footGrid{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.strip div{border-left:0;padding-left:0}.pillars{grid-template-columns:1fr 1fr}.nav a.nl{display:none}.nav a.nl.keep{display:inline-block}
 table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{border:0;padding:6px 14px}tr{border-bottom:1px solid var(--line);padding:10px 0}}
 @media(max-width:560px){.pillars{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr}.nav a.nl.keep{display:none}.logo{font-size:1.12rem;min-width:0}.logo small{letter-spacing:.07em;font-size:.6rem}.giveBtn{margin-left:0;padding:9px 14px}.nav{gap:4px}.utility{font-size:.76rem}}
@@ -132,7 +140,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <div class="utility"><div class="wrap"><span>Westbury, New York &nbsp;|&nbsp; Intake · Evidence Support · Victim Services</span><span>501(c)(3) nonprofit · EIN 42-1827954 &nbsp;|&nbsp; <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a></span></div></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top">White Knight Law<small>Intake, Evidence &amp; Victim Services</small></a>
-<a class="nl keep" href="#help">Get Help</a><a class="nl" href="#programs">Programs</a><a class="nl" href="#lab">Technology Lab</a><a class="nl" href="#volunteer">Volunteer</a><a class="nl" href="#blog">Insights</a>
+<a class="nl keep" href="#help">Get Help</a><a class="nl" href="#audiences">Lab · Clinic · Advocate</a><a class="nl" href="#projects">Projects</a><a class="nl" href="#lab">Technology Lab</a><a class="nl" href="#volunteer">Volunteer</a><a class="nl" href="#blog">Insights</a>
 <a class="giveBtn" href="#donate">Support</a></div></header>
 
 <main id="top">
@@ -141,7 +149,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <div class="eyebrow">Crime &amp; Fraud Victim Services · Seniors &amp; Underserved Communities</div>
 <h1>Free triage and evidence support when legal problems threaten health, safety, home, or income.</h1>
 <p class="lede">White Knight Law helps crime and fraud victims, survivors, seniors, and underserved New Yorkers understand options, preserve evidence, and reach the right licensed help — clinic, legal aid, advocate, or private counsel they choose. Privacy first.</p>
-<div class="doors"><a class="door primary" href="#help">Request assistance</a><a class="door" href="#volunteer">Volunteer</a><a class="door" href="#lab">Technology Lab</a></div>
+<div class="doors"><a class="door primary" href="#help">Request assistance</a><a class="door" href="#projects">Crime Victim &amp; Seniors Projects</a><a class="door" href="#audiences">For Clinics &amp; Advocates</a></div>
 
 </div>
 <div class="gcard" id="give-card">
@@ -163,6 +171,49 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <div><b>Insights</b><span>Fraud alerts and explainers</span></div>
 </div></div>
 
+
+<section id="audiences"><div class="wrap">
+<div class="eyebrow">One Intake &amp; Evidence Platform · Three Doors</div>
+<h2>Built for the Lab, clinic partners, and advocates — in service of clients.</h2>
+<p class="mut" style="max-width:48rem">White Knight Law is the field layer between a legal-technology lab and the clinics and advocates who serve people directly. Community intake, structured triage, evidence preparation, and aggregate outcome reporting — the same work, described honestly for grant funders and for the people requesting help. Free triage; an attorney decides next steps; no promise of representation or outcome; referrals are neutral, consent-based, and yours to choose or decline.</p>
+<div class="audTabs" role="tablist" aria-label="Audience">
+<button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="true" onclick="audTab('lab')">Technology Lab</button>
+<button role="tab" id="tab-clinic" aria-controls="panel-clinic" aria-selected="false" onclick="audTab('clinic')">Clinic Partners</button>
+<button role="tab" id="tab-advocate" aria-controls="panel-advocate" aria-selected="false" onclick="audTab('advocate')">Advocates</button>
+</div>
+<div class="audPanel" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab">
+<span class="tag">Lab</span><h3>Tools tested in the field, not just built</h3>
+<p class="mut">Guided intake interviews, evidence timelines, scam-alert kits, and senior safety checks — developed with security review, accessibility standards, and synthetic data only in public repositories. Licensing is selected case by case with legal review where reuse is appropriate. Victim data is never public.</p>
+<ul class="check"><li><strong>Field deployment:</strong> supervised use in community and clinic settings.</li><li><strong>Evidence standards:</strong> packets banks, law enforcement, and prosecutors can act on.</li><li><strong>Measured outcomes:</strong> aggregate intake, time-to-contact, referral acceptance, and results — methods and limits stated plainly.</li></ul>
+<p><a class="btn" href="#lab">Explore the Technology Lab</a></p></div>
+<div class="audPanel" role="tabpanel" id="panel-clinic" aria-labelledby="tab-clinic" hidden>
+<span class="tag">Clinic Partners</span><h3>Prepared referrals, under your standard</h3>
+<p class="mut">Medical-legal partnerships and legal clinics define eligibility and supervision. We find people in the community, screen factually, prepare evidence, and refer only with consent — never competing for your clients, cases, or credit. Partnerships are described in general terms until written agreements are in place; nothing here implies endorsement.</p>
+<ul class="check"><li><strong>Health-linked screening:</strong> insurance denials, medical debt, housing conditions, wage and work injury, elder money and nursing-home concerns.</li><li><strong>Safe contact:</strong> call/text choices, safe times, code word, preferred language, quick exit.</li><li><strong>Accountability:</strong> no live sensitive data in public systems; licensed attorneys make legal decisions.</li></ul>
+<p><a class="btn" href="mailto:sc@whiteknightlaw.org?subject=Clinic%20partnership%20inquiry">Discuss a clinic partnership</a></p></div>
+<div class="audPanel" role="tabpanel" id="panel-advocate" aria-labelledby="tab-advocate" hidden>
+<span class="tag">Advocates</span><h3>A warm hand-off for the people you serve</h3>
+<p class="mut">Libraries, senior centers, survivor advocates, and community groups can point people to one free, confidential intake. We help sequence freezes, reports, credit protection, and evidence — then connect people, with consent, to legal aid, clinics, advocates, or private counsel they choose.</p>
+<ul class="check"><li><strong>Plain language:</strong> large-print prevention materials and interpretation arranged where needed.</li><li><strong>Safety first:</strong> domestic-violence and senior-fraud protocols; in immediate danger, call 911.</li><li><strong>No cost to ask:</strong> triage and prevention help are free; any outside counsel costs are disclosed in advance.</li></ul>
+<p><a class="btn" href="#help">Send someone to intake</a></p></div>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
+<div class="eyebrow">Projects · 2026–2027</div>
+<h2>Two projects. One consistent promise.</h2>
+<p class="mut" style="max-width:48rem">Grant-funded field work and client intake use the same words everywhere: intake, evidence, triage, consent, follow-through within scope.</p>
+<div class="projGrid">
+<div class="card"><span class="tag">Project 1 · Crime Victim</span><h3>Crime Victim Intake &amp; Evidence</h3>
+<p class="mut">For survivors of domestic violence, fraud, identity theft, and financial abuse — including coerced debt and drained accounts. Safe intake, evidence preservation, recovery sequencing, and warm referral into licensed survivor and victim legal services.</p>
+<ul class="check"><li>First-72-hours containment, reporting, and credit protection</li><li>Evidence packets for banks, law enforcement, and prosecutors</li><li>Aggregate outcome reporting for funders; no victim stories used without consent</li></ul>
+<p><a class="btn" href="#help">Request free triage</a></p></div>
+<div class="card"><span class="tag">Project 2 · Seniors</span><h3>Seniors Fraud Prevention &amp; Clinics</h3>
+<p class="mut">Senior-clinic sessions as capacity allows at libraries and senior centers: fraud and identity-theft intake, account-freeze and credit-protection sequencing, nursing-home and elder-money screening, and printed prevention materials in large type.</p>
+<ul class="check"><li>Phone and email intake; interpretation arranged where needed</li><li>Family verification protocols and senior safety checks</li><li>Prevention alerts prepared for redistribution by community institutions</li></ul>
+<p><a class="btn" href="#help">Request senior intake</a></p></div>
+</div>
+<p class="micro" style="margin-top:16px">For funders: programs track intake, time-to-contact, referral acceptance, and outcomes in aggregate. For clients: submitting a request does not create an attorney-client relationship, and no outcome is promised.</p>
+</div></section>
 <section><div class="wrap">
 <div class="eyebrow">Statement of Need</div>
 <h2>Victims fall between systems</h2>
@@ -486,6 +537,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <details><summary>Why reusable tools?</summary><p class="mut">Where appropriate, tools developed for one clinic may be shared for reuse. Security review remains important — appropriate for software handling sensitive matters.</p></details>
 <details><summary>How can my organization partner?</summary><p class="mut">Email <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a> — libraries, senior centers, clinics, and community groups are welcome.</p></details>
 </div></section>
+
+<script>
+function audTab(id){['lab','clinic','advocate'].forEach(function(k){
+document.getElementById('panel-'+k).hidden=(k!==id);
+document.getElementById('tab-'+k).setAttribute('aria-selected',k===id?'true':'false');});}
+</script>
 </main>
 
 <footer><div class="wrap footGrid">
