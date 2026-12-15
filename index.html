@@ -127,7 +127,7 @@ table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{b
 <div class="amts" id="amts"></div>
 <div class="impactLine" id="impactLine"></div>
 <button class="bigBtn" id="giveBtn" onclick="give()">Make a sustaining contribution</button>
-<div class="setup show" id="setupNote"><strong>How to contribute.</strong> Secure online giving is being finalized. Until it launches, contributions are arranged directly: the button above opens a pre-addressed email with your selected amount, and payment instructions are sent in reply. Every contribution is acknowledged in writing with amount, date, and designation.</div>
+<div class="setup show" id="setupNote"><strong>How to contribute.</strong> Secure online giving through Zeffy — 100% of your contribution reaches White Knight Law, with no platform fees. Choose monthly or one-time on the secure form. Every contribution is acknowledged in writing with amount, date, and designation.</div>
 <p class="micro">White Knight Law is a 501(c)(3) nonprofit, EIN 42-1827954. Contributions are tax-deductible to the extent allowed by law. Designations are honored as restricted to the program selected.</p>
 </div>
 </div></div>
@@ -296,7 +296,7 @@ table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{b
 <div class="amts" id="amts2"></div>
 <div class="impactLine" id="impactLine2"></div>
 <button class="bigBtn" id="giveBtn2" onclick="give()">Make a sustaining contribution</button>
-<div class="setup show" id="setupNote2"><strong>How to contribute.</strong> Secure online giving is being finalized. Until it launches, the button above opens a pre-addressed email with your selected amount, and payment instructions are sent in reply.</div>
+<div class="setup show" id="setupNote2"><strong>How to contribute.</strong> Secure online giving through Zeffy — no platform fees. The button above opens the secure donation form.</div>
 <p class="micro">White Knight Law is a 501(c)(3) nonprofit, EIN 42-1827954. Contributions are tax-deductible to the extent allowed by law. Restricted designations are tracked and reported by program.</p>
 </div></div></div></section>
 
@@ -347,10 +347,7 @@ document.getElementById('giveBtn').textContent=label;document.getElementById('gi
 ['tabM','tabM2'].forEach(function(i){document.getElementById(i).className=freq==='m'?'on':''});
 ['tabO','tabO2'].forEach(function(i){document.getElementById(i).className=freq==='o'?'on':''});}
 function setFreq(f){freq=f;amt=f==='m'?25:50;sync()}
-function give(){var kind=freq==='m'?'monthly sustaining contribution':'one-time contribution';
-var subj=encodeURIComponent('Contribution — $'+amt+(freq==='m'?'/month':'')+' — White Knight Law');
-var body=encodeURIComponent('I would like to make a '+kind+' of $'+amt+' to White Knight Law (501(c)(3), EIN 42-1827954).\n\nPlease send payment instructions.\n\nName:\nDesignation (optional — intake / clinics / Open Source Lab / general):');
-location.href='mailto:sc@whiteknightlaw.org?subject='+subj+'&body='+body;}
+function give(){window.open('https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-31950','_blank','noopener');}
 function pickRole(r){document.getElementById('vRole').value=r;document.getElementById('vName').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('vName').focus()}
 function volunteer(){var s=encodeURIComponent('Volunteer application — '+document.getElementById('vRole').value);
 var b=encodeURIComponent('Name: '+document.getElementById('vName').value+'\nEmail: '+document.getElementById('vEmail').value+'\nTrack: '+document.getElementById('vRole').value+'\n\n'+document.getElementById('vMsg').value);
