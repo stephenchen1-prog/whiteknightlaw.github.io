@@ -112,7 +112,7 @@ footer{background:var(--navy);color:#c9d7ee;padding:44px 0 60px;border-top:4px s
 @media(max-width:900px){.heroGrid,.grid3,.grid2,.footGrid{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.strip div{border-left:0;padding-left:0}.pillars{grid-template-columns:1fr 1fr}.nav a.nl{display:none}.nav a.nl.keep{display:inline-block}
 table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{border:0;padding:6px 14px}tr{border-bottom:1px solid var(--line);padding:10px 0}}
 @media(max-width:560px){.pillars{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr}.nav a.nl.keep{display:none}.logo{font-size:1.12rem;min-width:0}.logo small{letter-spacing:.07em;font-size:.6rem}.giveBtn{margin-left:0;padding:9px 14px}.nav{gap:4px}.utility{font-size:.76rem}}
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"White Knight Law","foundingDate":"2026-08","founder":{"@type":"Person","name":"Stephen Chen"},"email":"sc@whiteknightlaw.org","taxID":"42-1827954","areaServed":"New York","slogan":"Intake, evidence, and legal pathways for health, home, and income."}</script><!-- White Knight Law funnel tags. Insert before </head>.
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"White Knight Law","foundingDate":"2026-08","founder":{"@type":"Person","name":"Stephen Chen"},"taxID":"42-1827954","areaServed":"New York","slogan":"Intake, evidence, and legal pathways for health, home, and income."}</script><!-- White Knight Law funnel tags. Insert before </head>.
      GA4 direct (MVP) + GTM + Clarity.
      IMPORTANT: do NOT also add a GA4 pageview tag inside GTM, or pageviews double-count.
      Either keep GA4 direct here, or remove the gtag block when GTM GA4 tag is published.
@@ -137,7 +137,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <!-- Insert immediately after <body> -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5894HCV2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<div class="utility"><div class="wrap"><span>Westbury, New York &nbsp;|&nbsp; Intake · Evidence Support · Legal Pathways</span><span>501(c)(3) nonprofit · EIN 42-1827954 &nbsp;|&nbsp; <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a></span></div></div>
+<div class="utility"><div class="wrap"><span>Westbury, New York &nbsp;|&nbsp; Intake · Evidence Support · Legal Pathways</span><span>501(c)(3) nonprofit · EIN 42-1827954</span></div></div>
 <header><div class="wrap nav">
 <a class="logo" href="#top">White Knight Law<small>Intake, Evidence &amp; Legal Pathways</small></a>
 <a class="nl keep" href="#help">Get Help</a><a class="nl" href="#audiences">Lab · Clinic · Advocate</a><a class="nl" href="#projects">Projects</a><a class="nl" href="#lab">Technology Lab</a><a class="nl" href="#volunteer">Volunteer</a><a class="nl" href="#blog">Insights</a>
@@ -190,7 +190,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <span class="tag">Clinic Partners</span><h3>Prepared referrals, under your standard</h3>
 <p class="mut">Medical-legal partnerships and legal clinics define eligibility and supervision. We find people in the community, screen factually, prepare evidence, and refer only with consent — never competing for your clients, cases, or credit. Partnerships are described in general terms until written agreements are in place; nothing here implies endorsement.</p>
 <ul class="check"><li><strong>Health-linked screening:</strong> insurance denials, medical debt, housing conditions, wage and work injury, elder money and nursing-home concerns.</li><li><strong>Safe contact:</strong> call/text choices, safe times, code word, preferred language, quick exit.</li><li><strong>Accountability:</strong> no live sensitive data in public systems; licensed attorneys make legal decisions.</li></ul>
-<p><a class="btn" href="mailto:sc@whiteknightlaw.org?subject=Clinic%20partnership%20inquiry">Discuss a clinic partnership</a></p></div>
+<p><a class="btn" href="#help">Discuss a clinic partnership — start with the intake form</a></p></div>
 <div class="audPanel" role="tabpanel" id="panel-advocate" aria-labelledby="tab-advocate" hidden>
 <span class="tag">Advocates</span><h3>A warm hand-off for the people you serve</h3>
 <p class="mut">Libraries, senior centers, survivor advocates, and community groups can point people to one free, confidential intake. We help sequence freezes, reports, credit protection, and evidence — then connect people, with consent, to legal aid, clinics, advocates, or private counsel they choose.</p>
@@ -209,7 +209,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <p><a class="btn" href="#help">Request screening</a></p></div>
 <div class="card"><span class="tag">Project 2 · Seniors &amp; Elder Health</span><h3>Seniors Fraud Prevention &amp; Clinics</h3>
 <p class="mut">Senior-clinic sessions as capacity allows at libraries and senior centers: fraud and identity-theft intake, account-freeze and credit-protection sequencing, nursing-home and elder-money screening, and printed prevention materials in large type.</p>
-<ul class="check"><li>Phone and email intake; interpretation arranged where needed</li><li>Family verification protocols and senior safety checks</li><li>Prevention alerts prepared for redistribution by community institutions</li></ul>
+<ul class="check"><li>Intake-form screening; interpretation arranged where needed</li><li>Family verification protocols and senior safety checks</li><li>Prevention alerts prepared for redistribution by community institutions</li></ul>
 <p><a class="btn" href="#help">Request senior intake</a></p></div>
 </div>
 <div class="card"><span class="tag">Project 3 · Crime Victim</span><h3>Crime Victim Intake &amp; Evidence</h3>
@@ -343,8 +343,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
     if (form.wkl_hp.value) return; /* honeypot */
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (FORM_ID.indexOf('__') === 0) {
-      status.innerHTML = 'Online form is not activated yet. Please email ' +
-        '<a href="mailto:sc@whiteknightlaw.org?subject=Request%20for%20assistance">sc@whiteknightlaw.org</a>.';
+      status.textContent = 'Online form is not activated yet. Please try again later. In immediate danger, call 911.';
       return;
     }
     var fd = new FormData(form);
@@ -378,16 +377,13 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
       status.textContent = 'Received. We will contact you at your safe time. Emergency: 911.';
     }).catch(function () {
       btn.disabled = false;
-      status.innerHTML = 'Could not send. Please email ' +
-        '<a href="mailto:sc@whiteknightlaw.org?subject=Request%20for%20assistance">sc@whiteknightlaw.org</a>.';
+      status.textContent = 'Could not send. Please try again. In immediate danger, call 911.';
     });
   });
 })();
 </script>
 
-<p class="micro">Prefer email?</p>
-<p><a class="btn" href="mailto:sc@whiteknightlaw.org?subject=Request%20for%20assistance%20—%20White%20Knight%20Law">Request assistance</a></p>
-<p class="micro">Do not transmit passwords, full account numbers, or Social Security numbers by email. Secure document-sharing instructions are provided at intake.</p></div>
+<p class="micro">All requests start with the intake form above. Do not enter passwords, full account numbers, or Social Security numbers. Secure document-sharing instructions are provided at intake.</p></div>
 </div></div></section>
 
 <section id="programs"><div class="wrap">
@@ -395,7 +391,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <h2>What we do</h2>
 <p class="mut" style="max-width:46rem">Three programs. Triage and prevention help are free; any outside counsel costs are disclosed in advance.</p>
 <div class="grid3">
-<div class="card"><span class="tag">Program 1</span><h3>Clinic-Aligned Screening</h3><p class="mut">Regular intake by phone and email screening for insurance and benefits denials, medical debt, housing conditions, wage and work-injury issues, and safety affecting health, with in-person sessions as capacity allows and interpretation arranged where needed.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
+<div class="card"><span class="tag">Program 1</span><h3>Clinic-Aligned Screening</h3><p class="mut">Regular intake-form screening for insurance and benefits denials, medical debt, housing conditions, wage and work-injury issues, and safety affecting health, with in-person sessions as capacity allows and interpretation arranged where needed.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
 <div class="card"><span class="tag">Program 2</span><h3>Senior &amp; Community Clinics</h3><p class="mut">Planned clinic sessions at libraries and senior centers in which trained volunteers and law students prepare evidence packets and next-step plans — including senior fraud and elder-money screening — under licensed-attorney supervision.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
 <div class="card"><span class="tag">Program 3</span><h3>E-Crime Evidence Toolkit</h3><p class="mut">Software in development for preserving messages, headers, and timelines in a form suitable for financial institutions and prosecutors, intended for reuse by legal-aid organizations.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
 </div></div></section>
@@ -444,7 +440,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <tr><td><strong>Docassemble</strong></td><td>Guided legal interviews; the standard intake platform in U.S. legal aid</td><td>Fraud-triage interviews; large-print, senior-accessible flows</td><td>Interview templates and accessibility improvements contributed upstream</td></tr>
 <tr><td><strong>Whisper</strong></td><td>Speech recognition converting victim accounts into written timelines</td><td>On-device processing so recordings remain under organizational control</td><td>Integration documentation and test material</td></tr>
 <tr><td><strong>Tesseract OCR</strong></td><td>Text extraction from photographed correspondence and statements</td><td>Senior-mail scanning presets for fraudulent correspondence</td><td>Redacted test cases and accuracy reporting</td></tr>
-<tr><td><strong>Chatwoot</strong></td><td>Multi-channel intake across phone, email, and chat</td><td>Scam-category intake protocols; older-user accessibility</td><td>Accessibility fixes and protocol documentation</td></tr>
+<tr><td><strong>Chatwoot</strong></td><td>Structured intake and triage workflows</td><td>Scam-category intake protocols; older-user accessibility</td><td>Accessibility fixes and protocol documentation</td></tr>
 <tr><td><strong>TheHive &amp; Cortex / MISP</strong></td><td>Case management and threat-intelligence sharing</td><td>Victim-matter templates; de-identified fraud-indicator sharing</td><td>Fraud-specific analyzers and indicator standards</td></tr>
 <tr><td><strong>PostgreSQL &amp; Supabase</strong></td><td>Data layer for case and intake systems</td><td>Row-level-security patterns for sensitive victim records</td><td>Security patterns and reference implementations, as published</td></tr>
 <tr><td><strong>ClamAV &amp; YARA</strong></td><td>Malware scanning and pattern matching for suspicious attachments</td><td>Safe-attachment verification for clinic workflows</td><td>Detection rules for fraud-document lures</td></tr>
@@ -454,7 +450,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <p class="mut" style="max-width:48rem">Policy: changes are proposed upstream first wherever feasible. A fork is created only where victim safety, accessibility, language access, or fraud-specific workflow requires it, and then managed as a documented, shrinking carry list — with a named owner, periodic upstream synchronization, and a defined exit when upstream incorporates the change. Public repositories are published at <a href="https://github.com/ai-wklaw" target="_blank" rel="noopener">github.com/ai-wklaw</a> as tools reach release readiness. Lineage is credited for each tool; upstream projects are named as technology dependencies, not as endorsing partners.</p>
 <div class="grid3">
 <div class="card"><h3>Contribution standards</h3><p class="mut">As repositories are published, each is expected to carry a README, CONTRIBUTING guide, and code of conduct. Contributions receive review against security and accessibility standards before merge, with public credit.</p></div>
-<div class="card"><h3>Security policy</h3><p class="mut">Vulnerabilities are reported privately to <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a>. Victim data is excluded from issues, tests, screenshots, and demonstrations without exception.</p></div>
+<div class="card"><h3>Security policy</h3><p class="mut">Vulnerabilities are reported privately through the <a href="#help">intake form</a> (select “Something else”; do not include victim data). Victim data is excluded from issues, tests, screenshots, and demonstrations without exception.</p></div>
 
 </div>
 
@@ -484,10 +480,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <div class="card"><h3>Volunteer application</h3>
 <label>Full name<input type="text" id="vName" autocomplete="name"></label>
 <label>Email<input type="email" id="vEmail" autocomplete="email"></label>
+<label>Phone *<input type="tel" id="vPhone" autocomplete="tel"></label>
 <label>Track<select id="vRole"><option>Legal Services</option><option>Technology — Technology Lab</option><option>Community Outreach</option></select></label>
 <label>Qualifications and availability<textarea id="vMsg" rows="3" placeholder="Credentials, languages, availability"></textarea></label>
-<button class="bigBtn" onclick="volunteer()">Submit application</button>
-<p class="micro">Submission opens your email application addressed to the volunteer coordinator.</p></div>
+<button class="bigBtn" id="vSubmit" onclick="volunteer()">Submit application</button>
+<p class="micro" id="vStatus" role="status" aria-live="polite"></p>
+<p class="micro">Applications are submitted through our intake system. By submitting, you agree we may contact you about volunteering.</p></div>
 </div></div></section>
 
 <section id="blog"><div class="wrap">
@@ -539,7 +537,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <details><summary>How are funds used?</summary><p class="mut">For victim intake, clinics, prevention materials, and the Technology Lab.</p></details>
 <details><summary>What does assistance cost a victim?</summary><p class="mut">Triage, evidence preparation, and prevention materials are provided without charge. Where a matter requires retained counsel beyond our scope, referral options and any associated costs are disclosed in advance.</p></details>
 <details><summary>Why reusable tools?</summary><p class="mut">Where appropriate, tools developed for one clinic may be shared for reuse. Security review remains important — appropriate for software handling sensitive matters.</p></details>
-<details><summary>How can my organization partner?</summary><p class="mut">Email <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a> — libraries, senior centers, clinics, and community groups are welcome.</p></details>
+<details><summary>How can my organization partner?</summary><p class="mut">Start with the <a href="#help">intake form</a> and select “Something else” — libraries, senior centers, clinics, and community groups are welcome.</p></details>
 </div></section>
 
 <script>
@@ -552,7 +550,7 @@ document.getElementById('tab-'+k).setAttribute('aria-selected',k===id?'true':'fa
 <footer><div class="wrap footGrid">
 <div><div class="logo" style="margin-bottom:10px">White Knight Law<small>Intake, Evidence &amp; Legal Pathways</small></div>
 <p>Westbury, New York · Founded August 2026<br>501(c)(3) nonprofit · EIN 42-1827954</p>
-<p><a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a></p></div>
+<p><a href="#help">Request assistance — intake form</a></p></div>
 <div><h3>Programs</h3><p><a href="#help">Victim services</a><br><a href="#programs">Programs</a><br><a href="#lab">Technology Lab</a><br><a href="#volunteer">Volunteer program</a></p></div>
 <div><h3>More</h3><p><a href="#blog">Insights &amp; alerts</a><br><a href="#donate">Support</a><br><a href="#about">About &amp; FAQ</a></p>
 <p style="font-size:.85rem">General information only; not legal advice. In an emergency, call 911.</p></div>
@@ -576,9 +574,14 @@ document.getElementById('giveBtn').textContent=label;document.getElementById('gi
 function setFreq(f){freq=f;amt=f==='m'?25:50;sync()}
 function give(){window.open('https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-31950','_blank','noopener');}
 function pickRole(r){document.getElementById('vRole').value=r;document.getElementById('vName').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('vName').focus()}
-function volunteer(){var s=encodeURIComponent('Volunteer application — '+document.getElementById('vRole').value);
-var b=encodeURIComponent('Name: '+document.getElementById('vName').value+'\nEmail: '+document.getElementById('vEmail').value+'\nTrack: '+document.getElementById('vRole').value+'\n\n'+document.getElementById('vMsg').value);
-location.href='mailto:sc@whiteknightlaw.org?subject='+s+'&body='+b}
+function volunteer(){var name=document.getElementById('vName').value.trim(),email=document.getElementById('vEmail').value.trim(),phone=document.getElementById('vPhone').value.trim(),role=document.getElementById('vRole').value,msg=document.getElementById('vMsg').value.trim(),status=document.getElementById('vStatus'),btn=document.getElementById('vSubmit');
+if(!name||!phone){status.textContent='Please add your name and phone.';return}
+var fields=[{name:'firstname',value:name},{name:'phone',value:phone},{name:'wkl_problem_categories',value:'other'},{name:'wkl_consent_contact',value:'yes'},{name:'wkl_utm_source',value:'volunteer-application'},{name:'wkl_safe_times',value:('Volunteer — '+role+(msg?': '+msg:'')).slice(0,500)}];
+if(email)fields.push({name:'email',value:email});
+btn.disabled=true;status.textContent='Sending…';
+fetch('https://api.hsforms.com/submissions/v3/integration/submit/248391497/a9ad3fb1-9aee-4e37-a475-81877486786e',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.origin+location.pathname,pageName:'Volunteer application'}})})
+.then(function(r){if(!r.ok)throw new Error('submit');status.textContent='Received. Thank you — we will contact you about volunteering.';})
+.catch(function(){btn.disabled=false;status.textContent='Could not send. Please try again.';});}
 
 var POSTS=[
 {cat:'Scam Alert',date:'Dec 2026',title:'The DMV address-change scam: a new license in your name, mailed to them',ex:'Scammers who get into an online DMV account can change the address, order a replacement license, and walk into stores as you. Here is how it works and how to lock it down.',body:['<p>It starts quietly. A scammer obtains enough of a senior\u2019s personal information — name, date of birth, license number — to get into their online motor-vehicle account. They don\u2019t change the name. They change the <strong>address</strong>, then order a replacement driver\u2019s license. The real license arrives, with the victim\u2019s real photo and details, at the scammer\u2019s address.</p>','<p>With a genuine government ID in hand, the ring can open bank accounts, form companies, and take out store credit in the victim\u2019s name — debt that may never appear on the victim\u2019s personal credit report, because it sits under business names. The victim finds out months later, if ever, and is told by every institution that it is someone else\u2019s problem.</p>','<h3>Lock it down this week</h3><ul class="check"><li>Log into your state DMV account yourself — or create it before someone else does — with a unique password and two-factor authentication.</li><li>Turn on mail and account-change alerts wherever they are offered.</li><li>Freeze your credit with all three bureaus; it is free and reversible.</li><li>If a replacement license you didn\u2019t order ever arrives — or yours stops arriving — treat it as identity theft that day, not a clerical error.</li></ul>','<p>If this has happened to you or a parent, preserve every letter and envelope, file a police report, and contact us for triage. This pattern is exactly what White Knight Law was founded to fight.</p>']},

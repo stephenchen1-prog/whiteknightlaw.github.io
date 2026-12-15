@@ -48,14 +48,14 @@ var fields=[f('firstname',fd.get('firstname')),f('phone',fd.get('phone')),f('ema
 var btn=document.getElementById('wklSubmit');btn.disabled=true;status.textContent='Sending…';
 fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+PORTAL_ID+'/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.origin+location.pathname,pageName:document.title}})})
 .then(function(r){if(!r.ok)throw new Error('submit');if(window.wklTrack)window.wklTrack('intake_submit');form.reset();status.textContent='Received. We will contact you at your safe time. Emergency: 911.';})
-.catch(function(){btn.disabled=false;status.innerHTML='Could not send. Please email <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a>.';});});})();</script></div></div></div></section>
+.catch(function(){btn.disabled=false;status.textContent='Could not send. Please try again. In immediate danger, call 911.';});});})();</script></div></div></div></section>
 <section class="steps"><div class="wrap"><h2>How it works</h2><div class="cols">
 <div><h3>1. Tell us safely</h3><p>One short form. Safe-contact choices, code word, preferred language.</p></div>
 <div><h3>2. Attorney triage</h3><p>A licensed attorney decides next steps. AI, if used, is factual screening only.</p></div>
 <div><h3>3. You choose</h3><p>Neutral, consent-based referral options — clinic, legal aid, advocate, or private counsel you choose or decline.</p></div></div></div></section>
 
 <section class="faq"><div class="wrap"><h2>Questions</h2><details><summary>What if I am in immediate danger?</summary><p>Call 911 first.</p></details><details><summary>Will you contact me unsafely?</summary><p>We use only the safe-contact choices you give us.</p></details><details><summary>Is this legal advice?</summary><p>No. This is free triage and general information, not legal advice about your case.</p></details></div></section></main>
-<footer><div class="wrap"><p><strong>White Knight Law</strong> · Intake, Evidence &amp; Legal Pathways · <a href="mailto:sc@whiteknightlaw.org">sc@whiteknightlaw.org</a></p><p class="micro" style="color:#d8dee8">Submitting a request does not create an attorney-client relationship. Partnerships are described in general terms until written agreements are in place; nothing here implies endorsement.</p></div></footer>
+<footer><div class="wrap"><p><strong>White Knight Law</strong> · Intake, Evidence &amp; Legal Pathways</p><p class="micro" style="color:#d8dee8">Submitting a request does not create an attorney-client relationship. Partnerships are described in general terms until written agreements are in place; nothing here implies endorsement.</p></div></footer>
 <button class="exit" type="button" id="wklQuickExit">Quick exit</button><script>
 (function(){function clean(v){return (v||'').replace(/[^A-Za-z0-9._-]/g,'').slice(0,60)}
 var q=new URLSearchParams(location.search);var utm={utm_source:clean(q.get('utm_source')),utm_medium:clean(q.get('utm_medium')),utm_campaign:clean(q.get('utm_campaign'))};
