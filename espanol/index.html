@@ -13,11 +13,11 @@
 <main><section class="hero"><div class="wrap"><p class="micro"><a href="/">Home</a> / Ayuda gratuita y confidencial en Nueva York.</p><div class="grid"><div>
 <div class="eyebrow">Free triage · Confidential · New York</div><h1>Ayuda gratuita y confidencial en Nueva York.</h1><p class="lede">Cuéntenos qué pasó y cómo contactarle de forma segura. Un abogado decide los próximos pasos; no se promete representación ni resultado.</p>
 <div class="alert"><strong>In immediate danger, call 911.</strong> If money is actively being transferred, call your bank's fraud department first and request a freeze and recall.</div>
-<ul class="check"><li>Evaluación gratuita</li><li>Contacto seguro y palabra clave</li><li>Referencias neutrales, con su consentimiento</li></ul>
+<ul class="check"><li>Evaluación gratuita</li><li>Contacto seguro y palabra clave</li><li>Ayuda con los próximos pasos</li></ul>
 <p class="micro">General information and triage only — not legal advice about an individual case. No representation or outcome is promised.</p></div>
 <div class="card" id="intake"><form id="wklIntake" data-clarity-mask="true" novalidate>
 <h2 style="margin-top:0">Solicitar evaluación gratuita</h2>
-<p class="micro">Free. Confidential. An attorney decides next steps — no promise of representation. <strong>Do not enter</strong> a Social Security number, passwords, full account numbers, or medical details.</p>
+<p class="micro">Free. Confidential. Screening and help with next steps — no promise of representation. <strong>Do not enter</strong> a Social Security number, passwords, full account numbers, or medical details.</p>
 <fieldset><legend><strong>Su solicitud</strong></legend>
 <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="other" checked> Necesito ayuda (español)</label>
 <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="other"> Otra cosa también</label></fieldset>
@@ -36,7 +36,7 @@
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave blank<input name="wkl_hp" tabindex="-1" autocomplete="off"></label></div>
 <p><button class="submit" type="submit" id="wklSubmit">Enviar solicitud</button></p>
 <p class="micro" id="wklStatus" role="status" aria-live="polite"></p>
-<p class="micro">Submitting does not create an attorney-client relationship. Referrals are neutral, consent-based, and yours to choose or decline. Se habla español — interpretation arranged where needed. In immediate danger call 911.</p></form>
+<p class="micro">Submitting does not create an attorney-client relationship. We help with screening and next steps. Se habla español — interpretation arranged where needed. In immediate danger call 911.</p></form>
 <script>(function(){var PORTAL_ID='248391497',FORM_ID='a9ad3fb1-9aee-4e37-a475-81877486786e',LANDING='/espanol/';
 var form=document.getElementById('wklIntake'),status=document.getElementById('wklStatus'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;if(window.wklTrack)window.wklTrack('intake_start');}});
@@ -51,8 +51,8 @@ fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+PORTAL_ID+'/'
 .catch(function(){btn.disabled=false;status.textContent='No se pudo enviar. Inténtelo de nuevo. En peligro inmediato, llame al 911.';});});})();</script></div></div></div></section>
 <section class="steps"><div class="wrap"><h2>How it works</h2><div class="cols">
 <div><h3>1. Tell us safely</h3><p>One short form. Safe-contact choices, code word, preferred language.</p></div>
-<div><h3>2. Attorney triage</h3><p>A licensed attorney decides next steps. AI, if used, is factual screening only.</p></div>
-<div><h3>3. You choose</h3><p>Neutral, consent-based referral options — clinic, legal aid, advocate, or private counsel you choose or decline.</p></div></div></div></section>
+<div><h3>2. Screening</h3><p>We review your information to understand the problem and help identify next steps.</p></div>
+<div><h3>3. You choose</h3><p>Help connecting with a clinic, legal aid, advocate, or other help that fits your situation.</p></div></div></div></section>
 
 <section class="faq"><div class="wrap"><h2>Questions</h2><details><summary>¿Es gratis?</summary><p>Sí, la evaluación es gratuita.</p></details><details><summary>¿Peligro inmediato?</summary><p>Llame al 911 primero.</p></details><details><summary>¿Se promete representación?</summary><p>No. Un abogado decide los próximos pasos.</p></details></div></section></main>
 <footer><div class="wrap"><p><strong>White Knight Law</strong> · Intake, Evidence &amp; Legal Pathways</p><p class="micro" style="color:#d8dee8">Submitting a request does not create an attorney-client relationship. Partnerships are described in general terms until written agreements are in place; nothing here implies endorsement.</p></div></footer>
