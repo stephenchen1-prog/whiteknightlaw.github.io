@@ -1,35 +1,23 @@
-# White Knight Law — Technology Lab
+# White Knight Law: website
 
-Open tools for legal intake, evidence, and community legal help.
+Source for whiteknightlaw.org.
 
-White Knight Law is a 501(c)(3) nonprofit building practical technology for the legal problems that fall between clinic and court: insurance and benefits denials, medical debt, unsafe housing, withheld wages and work injury, senior fraud, and safety at home.
+White Knight Law is a 501(c)(3) nonprofit that helps people in our community reach the legal help they're entitled to. We work alongside legal clinics: we find people who need help, connect them to the clinic, and check in after their case closes.
 
-Our Technology Lab builds reusable tools with clinics, advocates, law students, and volunteer technologists — then shares what works so other legal-aid and community organizations can use it too.
+## What we do
 
-## What we build
+- **Outreach:** libraries, senior centers, faith communities, and community groups.
+- **Connection:** a warm, consented hand-off to a legal clinic, legal aid, or an advocate.
+- **Follow-up:** with consent, check-ins after a case closes, shared with partners in de-identified form.
 
-- **Intake tools** — accessible, multilingual screening forms with safe-contact options, designed for people in difficult circumstances.
-- **Evidence toolkits** — checklists and templates that help people preserve messages, documents, and timelines in a form banks, agencies, and advocates can act on.
-- **Clinic workflows** — screening questions and referral workflows for medical-legal partnerships and community clinics.
-- **Guides** — plain-language explainers (English and Spanish) for common legal problems and deadlines.
-
-## Releases
-
-We publish regular releases as tools are tested with clinics and community partners. Watch this repository for new tools, templates, and guides.
-
-## Get involved
-
-- **Technologists:** help build and review accessible, privacy-conscious tools.
-- **Law students and advocates:** help test intake questions and plain-language guides.
-- **Clinics and legal-aid organizations:** tell us what would help your clients.
+We don't give legal advice, and we don't build legal software for partner projects. We use the tools our clinic and university partners build, under their rules.
 
 ## Principles
 
-- Free screening and help with next steps; no outcome is promised.
+- Free help getting connected; no outcome is promised.
 - Privacy first: collect only what is needed, protect it carefully.
 - Accessible by design: plain language, multilingual, mobile-friendly.
-- Built with the community, shared with the community.
 
 ## Learn more
 
-Visit [whiteknightlaw.org](https://whiteknightlaw.org) to learn about our programs or request help.
+Visit [whiteknightlaw.org](https://whiteknightlaw.org) to learn about our programs or ask for help.
