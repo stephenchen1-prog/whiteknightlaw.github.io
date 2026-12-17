@@ -15,7 +15,7 @@
 <div class="alert"><strong>In immediate danger, call 911.</strong> If money is actively being transferred, call your bank's fraud department first and request a freeze and recall.</div>
 <ul class="check"><li>Quick-exit button and safe-contact choices</li><li>Code word so you know it is us</li><li>No promise of representation; screening for next steps</li></ul>
 <p class="micro">General information and referral only — not legal advice about an individual case. No representation or outcome is promised.</p></div>
-<div class="card" id="intake"><form id="wklIntake" data-clarity-mask="true" novalidate>
+<div class="card" id="intake"><form method="post" id="wklIntake" data-clarity-mask="true" novalidate>
 <h2 style="margin-top:0">Connect me with help</h2>
 <p class="micro">Free. Confidential. Screening and help with next steps — no promise of representation. <strong>Do not enter</strong> a Social Security number, passwords, full account numbers, or medical details.</p>
 <fieldset><legend><strong>Your request</strong></legend>
@@ -40,7 +40,7 @@
 <script>(function(){var PORTAL_ID='248391497',FORM_ID='a9ad3fb1-9aee-4e37-a475-81877486786e',LANDING='/victim-services/domestic-violence/';
 var form=document.getElementById('wklIntake'),status=document.getElementById('wklStatus'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;if(window.wklTrack)window.wklTrack('intake_start');}});
-document.getElementById('wklQuickExit').addEventListener('click',function(){location.replace('https://www.google.com/search?q=weather');});
+document.addEventListener('click',function(ev){if(!(ev.target&&ev.target.closest&&ev.target.closest('#wklQuickExit')))return;location.replace('https://www.google.com/search?q=weather');});
 form.addEventListener('submit',function(e){e.preventDefault();if(form.wkl_hp.value)return;if(!form.checkValidity()){form.reportValidity();return;}
 var fd=new FormData(form),utm=window.wklUtm||{};
 function f(n,v){return v?{name:n,value:String(v)}:null}
