@@ -263,7 +263,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 
 <button class="wkl-exit" type="button" id="wklQuickExit">Quick exit</button>
 
-<form class="wkl-form" id="wklIntake" data-clarity-mask="true" novalidate>
+<form method="post" class="wkl-form" id="wklIntake" data-clarity-mask="true" novalidate>
   <h3>Connect me with help</h3>
   <p class="micro">Free. Confidential. Screening and help with next steps — no promise of representation.
   <strong>Do not enter</strong> a Social Security number, passwords, full account numbers, or medical details.</p>
@@ -335,7 +335,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
   form.addEventListener('focusin', function () {
     if (!started) { started = true; if (window.wklTrack) window.wklTrack('intake_start'); }
   });
-  document.getElementById('wklQuickExit').addEventListener('click', function () {
+  document.addEventListener('click',function(ev){if(!(ev.target&&ev.target.closest&&ev.target.closest('#wklQuickExit')))return;
     location.replace('https://www.google.com/search?q=weather');
   });
   form.addEventListener('submit', function (e) {
