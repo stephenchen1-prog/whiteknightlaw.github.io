@@ -37,6 +37,21 @@
   <div class="wrap sheet">
     <div class="notice"><strong>Simulation only.</strong> The enforced version lives in the Loomio fork on the server (a proposal POST returns 403 until mutual recognition is verified). This page shows the same state machine in the browser with fictional data. Not legal advice; not a mediation.</div>
 
+    <div id="step0" class="gate" style="margin-top:24px">
+      <h3 style="margin-top:0">0 · Create your sitting account</h3>
+      <p class="mut">Demo-only account: saved in this browser, no password, nothing sent to a server.</p>
+      <div class="row2">
+        <div><label class="f" for="pAName">Party A name</label><input class="f" id="pAName" placeholder="Alex Rivera"></div>
+        <div><label class="f" for="pAEmail">Party A email</label><input class="f" id="pAEmail" type="email" placeholder="alex@example.com"></div>
+      </div>
+      <div class="row2">
+        <div><label class="f" for="pBName">Party B name</label><input class="f" id="pBName" placeholder="Jordan Lee"></div>
+        <div><label class="f" for="pBEmail">Party B email</label><input class="f" id="pBEmail" type="email" placeholder="jordan@example.com"></div>
+      </div>
+      <div class="actions"><button class="primary" id="btnAccount">Create account</button></div>
+      <div class="result" id="msg0" aria-live="polite"></div>
+    </div>
+
     <div class="gate" style="margin-top:24px">
       <div class="eyebrow">Stage</div>
       <p style="margin:.3em 0 0"><strong id="stageName">deep_listening</strong> <span class="mut" id="stageHint">— proposals are locked.</span></p>
@@ -120,7 +135,14 @@
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var state={stage:'deep_listening',terms:null,agreement:''};
+  var state={stage:'deep_listening',terms:null,agreement:'',A:'Party A',B:'Party B'};
+  $('btnAccount').addEventListener('click',function(){
+    var an=$('pAName').value.trim(),ae=$('pAEmail').value.trim(),bn=$('pBName').value.trim(),be=$('pBEmail').value.trim();
+    if(!an||!ae||!bn||!be||ae.indexOf('@')<0||be.indexOf('@')<0){$('msg0').textContent='Enter a name and a valid email for both parties.';$('msg0').className='result bad';return}
+    state.A=an;state.B=bn;
+    try{localStorage.setItem('rf_account',JSON.stringify({a:{name:an,email:ae},b:{name:bn,email:be}}))}catch(e){}
+    $('msg0').textContent='Account created in this browser: '+an+' and '+bn+'. Now run the listening stage below.';$('msg0').className='result ok';
+  });
   function stage(){
     $('stageName').textContent=state.stage;
     $('stageHint').textContent=state.stage==='deep_listening'?'— proposals are locked.':state.stage==='discernment_proposals'?'— proposals are open.':'— agreement assembled.';
@@ -150,7 +172,7 @@
     state.agreement='COMMERCIAL SETTLEMENT AGREEMENT (TEMPLATE)\n\n'+
       'This is a demonstration draft generated in the browser. It is not legal advice; '+
       'have counsel review it before use.\n\n'+
-      'Parties. Party A and Party B (the "Parties").\n\n'+
+      'Parties. '+state.A+' and '+state.B+' (the "Parties").\n\n'+
       'Recitals. The Parties have completed a Recognition-First process: each side gave an Impact and Needs '+
       'narrative, received a reflective summary, and confirmed that summary was accurate before any proposal '+
       'was considered.\n\n'+
@@ -173,7 +195,7 @@
   $('btnApi').addEventListener('click',function(){
     if(!state.terms){return}
     var t=state.terms;
-    var payload={event:'proposal_passed',discussion_id:1,title:'Recognition-First settlement (demo)',terms:{party_a:'Party A',party_b:'Party B',summary:t.summary,amount:Number(t.amount),currency:t.currency,due_date:t.due,sla_extension_days:Number(t.sla)},passed_at:new Date().toISOString()};
+    var payload={event:'proposal_passed',discussion_id:1,title:'Recognition-First settlement (demo)',terms:{party_a:state.A,party_b:state.B,summary:t.summary,amount:Number(t.amount),currency:t.currency,due_date:t.due,sla_extension_days:Number(t.sla)},passed_at:new Date().toISOString()};
     $('apiLinks').className='result';$('apiLinks').textContent='Generating…';
     fetch(API+'/api/webhook/loomio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json()})
