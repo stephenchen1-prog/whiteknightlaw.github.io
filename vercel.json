@@ -1,1 +1,1 @@
-{"cleanUrls":true,"trailingSlash":false,"rewrites":[{"source":"/api/committee","destination":"https://sitting-in-clearness.vercel.app/api/committee"}]}
+{"cleanUrls":true,"trailingSlash":false,"rewrites":[{"source":"/","has":[{"type":"host","value":"clearness.whiteknightlaw.org"}],"destination":"/odr"},{"source":"/api/committee","destination":"https://sitting-in-clearness.vercel.app/api/committee"}]}
