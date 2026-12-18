@@ -70,6 +70,8 @@ section.alt{background:var(--soft)}
 blockquote{margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--gold);background:var(--soft);border-radius:3px;font-size:1.02rem}
 .refs{font-size:.92rem;line-height:1.6}
 .refs li{margin-bottom:.55em}
+.table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+.table-scroll table.simple{margin:0;min-width:100%}
 table.simple{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0}
 table.simple th,table.simple td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
 table.simple th{color:var(--mut);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
