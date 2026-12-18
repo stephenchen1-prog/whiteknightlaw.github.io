@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="index.html">White Knight Law<small>Recognition-First Protocol</small></a>
+    <a class="logo" href="index.html">Recognition First<small>Med-Arb Protocol</small></a>
     <a class="nl" href="index.html">Thesis</a>
     <a class="nl" href="research.html">Research</a>
     <a class="nl" href="governance.html">Governance</a>
@@ -79,6 +79,10 @@
         <div><label class="f" for="sla">SLA extension (days)</label><input class="f" id="sla" type="number" min="0" value="30"></div>
       </div>
       <div class="row2">
+        <div><label class="f" for="escAmt">Escrow amount (optional)</label><input class="f" id="escAmt" type="number" min="0" step="0.01" placeholder="e.g. 25000"></div>
+        <div><label class="f" for="escBy">Who deposits into escrow</label><select class="f" id="escBy"><option value="">— no escrow —</option><option>Party A</option><option>Party B</option><option>Both parties</option></select></div>
+      </div>
+      <div class="row2">
         <div><label class="f" for="consA">Party A</label><select class="f" id="consA"><option value="">— choose —</option><option value="Unity / Agree">Unity / Agree</option><option value="Stand Aside">Stand Aside</option><option value="Needs refinement">Needs refinement</option></select></div>
         <div><label class="f" for="consB">Party B</label><select class="f" id="consB"><option value="">— choose —</option><option value="Unity / Agree">Unity / Agree</option><option value="Stand Aside">Stand Aside</option><option value="Needs refinement">Needs refinement</option></select></div>
       </div>
@@ -105,10 +109,11 @@
 
 <footer class="site">
   <div class="wrap cols">
-    <div><strong>White Knight Law</strong> · Recognition-First Med-Arb Protocol<br><span class="smallprint" style="color:#9fb4d6">Adapted from the Quaker clearness committee · open protocol · demo</span></div>
+    <div><strong>Recognition First</strong> · Med-Arb Protocol<br><span class="smallprint" style="color:#9fb4d6">Adapted from the Quaker clearness committee · built on White Knight Law's open protocol · demo</span></div>
     <div><a href="index.html">Thesis</a> · <a href="research.html">Research</a> · <a href="governance.html">Governance</a> · <a href="portal.html">Portal</a></div>
   </div>
   <div class="wrap"><p class="smallprint" style="color:#9fb4d6">Simulation only; nothing is sent or saved. General information only — not legal advice. No attorney-client relationship. Do not enter real confidential information.</p></div>
+  <div class="wrap"><p class="smallprint" style="color:#9fb4d6">Published by White Knight Law Inc. as an open protocol. The commercial service is separately operated by Recognition First LLC (in formation).</p></div>
 </footer>
 
 <script>
@@ -139,7 +144,7 @@
       $('msg2').textContent='A Needs refinement signal sends the proposal back for revision — it is not a veto. Revise and record again.';$('msg2').className='result bad';return;
     }
     state.stage='legal_crystallization';stage();
-    var t={summary:$('summary').value.trim(),amount:$('amount').value,currency:$('currency').value,due:$('due').value,sla:$('sla').value||'0'};
+    var t={summary:$('summary').value.trim(),amount:$('amount').value,currency:$('currency').value,due:$('due').value,sla:$('sla').value||'0',escAmt:$('escAmt').value,escBy:$('escBy').value};
     state.terms=t;
     state.agreement='COMMERCIAL SETTLEMENT AGREEMENT (TEMPLATE)\n\n'+
       'This is a demonstration draft generated in the browser. It is not legal advice; '+
@@ -154,6 +159,7 @@
       '- Due date: '+t.due+' \n'+
       '- SLA extension: '+t.sla+' days\n\n'+
       'Consent recorded. Party A: '+$('consA').value+'. Party B: '+$('consB').value+'.\n\n'+
+      (t.escBy&&t.escAmt?('ESCROW. '+t.currency+' '+t.escAmt+' is held by an independent escrow agent (never by the platform). Release occurs only when both Parties record Unity or Stand Aside on this settlement and the neutral of record signs the Release Minute. If no signed minute is reached, the funds return to the depositor '+t.escBy+' under the agreed fallback. The platform takes no custody and no share of the funds.\n\n'):'')+
       'Confidentiality and privilege. This process is confidential by agreement. Mediation communications may '+
       'be protected only as the law and the Parties\' written agreement provide; do not assume privilege.\n\n'+
       'Voluntary. The Parties enter this agreement voluntarily and may seek counsel.\n\n'+
@@ -162,7 +168,7 @@
     $('step2').style.display='none';$('step3').style.display='block';$('msg2').textContent='';
     window.scrollTo&&window.scrollTo({top:$('step3').offsetTop-90,behavior:'smooth'});
   });
-  var API=(location.hostname.indexOf('whiteknightlaw.org')>=0)?'/recognition-first/api':'https://recognition-first-settlement.vercel.app/api';
+  var API='https://recognition-first-settlement.vercel.app';
   $('btnApi').addEventListener('click',function(){
     if(!state.terms){return}
     var t=state.terms;
@@ -183,9 +189,9 @@
   });
   $('btnPrint').addEventListener('click',function(){window.print()});
   $('btnReset').addEventListener('click',function(){
-    ['narA','refA','narB','refB','summary','amount','due','sla'].forEach(function(k){if($(k))$(k).value=''});
+    ['narA','refA','narB','refB','summary','amount','due','sla','escAmt'].forEach(function(k){if($(k))$(k).value=''});
     ['confA','confB'].forEach(function(k){$(k).checked=false});
-    $('consA').value='';$('consB').value='';
+    $('consA').value='';$('consB').value='';$('escBy').value='';
     state={stage:'deep_listening'};stage();
     $('locked').style.display='block';$('step1').style.display='block';$('step2').style.display='none';$('step3').style.display='none';
     $('apiLinks').innerHTML='';
