@@ -6,7 +6,15 @@
     <title>White Knight Law ODR Tools</title>
     <script type="module" crossorigin src="/odr/tools/assets/index-C1N5Jrk9.js"></script>
     <link rel="stylesheet" crossorigin href="/odr/tools/assets/index-DDblNr8h.css">
-  </head>
+  <script id="mediation-data-clear">
+(function(){
+  try { Object.keys(localStorage).filter(function(k){return k.indexOf("mediation-")===0;}).forEach(function(k){localStorage.removeItem(k);}); } catch(e) {}
+  window.addEventListener("pagehide", function(){
+    try { Object.keys(localStorage).filter(function(k){return k.indexOf("mediation-")===0;}).forEach(function(k){localStorage.removeItem(k);}); } catch(e) {}
+  });
+})();
+</script>
+</head>
   <body>
     <div id="root"></div>
   </body>

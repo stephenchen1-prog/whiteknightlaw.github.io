@@ -12,6 +12,7 @@ White Knight Law modifications:
 - Rebranded the gallery header and title to White Knight Law ODR Tools.
 - Added the **Quakerly Practices** tool as a layer over the standards-based tools.
 - Added this attribution and source link.
+- Clears this toolkit's localStorage keys on page load and pagehide; sensitive drafts do not survive leaving White Knight Law.
 
 The tools are educational practice resources, not legal advice. Confirm anything
 important with the official source or a licensed professional.
