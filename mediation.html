@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>Mediation help | White Knight Law</title>
+<meta name="description" content="White Knight Law is a 501(c)(3) nonprofit. Free help getting connected to a legal clinic for mediation or a dispute. We do not give legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f6;--card:#fff;--ink:#14213a;--mut:#4b5568;--navy:#12294d;--navy2:#1b3a66;--steel:#1b3a66;--gold:#c5a880;--gold-dark:#8a6d3b;--line:#ddd8ce;--soft:#f1eee7;--notice:#f7f1e3}
+@media(prefers-color-scheme:dark){:root{--bg:#061631;--card:#0b2450;--ink:#e9eef8;--mut:#b3c2da;--steel:#9fc0e8;--gold-dark:#c5a880;--line:#2a4a82;--soft:#123064;--notice:#2a2a12}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--steel)}@media(prefers-color-scheme:dark){a{color:#9fc0e8}}
+button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}::selection{background:var(--gold);color:var(--navy)}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+.utility{background:#0e2038;color:#c9d7ee;border-bottom:1px solid #2a4a82;font-size:.82rem;padding:7px 0}
+.utility .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.utility a{color:#fff}
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.nav{display:flex;align-items:center;gap:6px;min-height:66px;flex-wrap:wrap;padding:8px 0}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:1.32rem;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:.01em}
+.logo small{display:block;font-family:"Public Sans",sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.nav a.nl{color:#dbe6f5;text-decoration:none;font-weight:600;font-size:.9rem;padding:10px 8px}
+.nav a.nl:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.giveBtn{background:var(--gold);color:var(--navy)!important;border:1px solid var(--gold);border-radius:3px;padding:10px 20px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-left:8px}
+.hero{background:linear-gradient(180deg,#00245d 0%,#003591 130%);color:#fff;padding:52px 0 56px;border-bottom:4px solid var(--gold)}
+.heroGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:start}
+.eyebrow{font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.74rem;color:var(--gold-dark)}
+.hero .eyebrow{color:var(--gold)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.12;margin:.35em 0}
+h2{font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.18;margin:.25em 0 .5em;color:var(--navy)}
+@media(prefers-color-scheme:dark){h2{color:#dbe7f7}}
+h3{margin:.2em 0 .45em;font-size:1.08rem;color:var(--navy)}
+@media(prefers-color-scheme:dark){h3{color:#dbe7f7}.num{color:var(--gold)}}
+.lede{font-size:1.12rem;color:#dbe6f5;max-width:37rem}
+.doors{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 6px}
+.door{border:1px solid #8fb0dd;color:#fff;text-decoration:none;border-radius:3px;padding:12px 18px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.door.primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.heroNote{color:#b9cbe6;font-size:.9rem;max-width:34rem}
+.gcard{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:4px;padding:24px}
+.gcard h3{font-size:1.25rem;font-family:"Source Serif 4",Georgia,serif}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:14px 0}
+.tabs button{border:0;background:var(--soft);padding:12px;font-weight:700;color:var(--mut);min-height:44px}
+.tabs button.on{background:var(--navy2);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amts button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:14px 4px;font-weight:700;font-size:1.02rem;min-height:52px}
+.amts button.on{border-color:var(--gold-dark);background:var(--notice);box-shadow:inset 0 0 0 1px var(--gold)}
+.impactLine{background:var(--notice);border:1px solid var(--line);border-radius:3px;padding:13px 15px;font-weight:600;margin:14px 0}
+.bigBtn{width:100%;background:var(--navy2);border:1px solid var(--navy2);border-bottom:3px solid var(--gold);border-radius:3px;padding:15px;font-weight:700;font-size:1rem;color:#fff;min-height:52px}
+.micro{font-size:.82rem;color:var(--mut);margin-top:10px}
+.setup{display:none;background:var(--notice);border:1px solid var(--line);border-radius:3px;padding:13px;margin-top:12px}
+.setup.show{display:block}
+label.fee{display:flex;gap:9px;align-items:center;padding:10px 0;font-weight:600;cursor:pointer}
+label.fee input{width:20px;height:20px}
+.strip{background:var(--card);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:0;padding-bottom:0}
+.strip div{padding:20px 18px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;color:var(--navy)}
+@media(prefers-color-scheme:dark){.strip b{color:#dbe7f7}}
+.strip span{font-size:.88rem;color:var(--mut)}
+section{padding:56px 0}.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:22px}
+.alt .card{background:var(--bg)}
+.num{font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--navy2);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:12px}
+.mut{color:var(--mut)}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:3px 10px;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:2px 4px 8px 0}
+.goalRow{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--navy2);color:#fff;border:1px solid var(--navy2);border-bottom:3px solid var(--gold);border-radius:3px;padding:10px 18px;font-weight:600;text-decoration:none}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lab{background:var(--navy);color:#e9eef8;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}.lab h2,.lab h3{color:#fff}.lab .mut{color:#b9cbe6}
+.lab .card{background:#12294d;border-color:#33507e;border-top-color:var(--gold);color:#e9eef8}
+.lab .tag{background:#12407e;color:#fde9a8;border-color:#33507e}
+.lab a{color:#bcd2ee}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}
+th{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.lab table{background:#12294d}.lab th{background:#0e2038}.lab td{border-color:#33507e;color:#e9eef8}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:10px 16px;font-weight:600;min-height:44px}
+.filters button.on{background:var(--navy2);color:#fff;border-color:var(--navy2);box-shadow:inset 0 -3px 0 var(--gold)}
+.post{cursor:pointer;text-align:left;width:100%}
+.post:hover{border-color:var(--steel)}
+dialog{border:1px solid var(--line);border-radius:4px;max-width:760px;width:calc(100% - 28px);max-height:88vh;overflow:auto;padding:28px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,26,66,.74)}
+.close{float:right;border:1px solid var(--line);background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:3px;font-size:1.1rem}
+input[type=text],input[type=email],select,textarea{width:100%;border:1px solid var(--line);border-radius:3px;padding:12px;background:var(--card);color:var(--ink);min-height:48px;margin:5px 0 14px}
+details{border:1px solid var(--line);border-radius:3px;padding:6px 18px;margin:10px 0;background:var(--card)}
+summary{font-weight:700;padding:14px 0;cursor:pointer;min-height:44px}
+.check{list-style:none;padding:0;margin:.4em 0}.check li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check li:before{content:"—";position:absolute;left:4px;color:var(--gold-dark);font-weight:700}
+.alert{background:var(--notice);border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:3px;padding:16px;font-weight:600}
+footer{background:var(--navy);color:#c9d7ee;padding:44px 0 60px;border-top:4px solid var(--gold)}footer a{color:#fff}footer h3{color:var(--gold)}
+.footGrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.pillars div{background:#12294d;border:1px solid #33507e;border-top:3px solid var(--gold);border-radius:4px;padding:18px}
+.pillars b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;color:#fff;margin-bottom:6px}
+.pillars span{color:#b9cbe6;font-size:.92rem}
+.wall{display:flex;flex-wrap:wrap;gap:8px}.wall span{border:1px solid var(--line);border-radius:3px;padding:9px 14px;font-weight:600;color:var(--mut);background:var(--card)}
+.lab .wall span{border-color:#33507e;color:#dbe6f5;background:#12294d}
+
+.audTabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.audTabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:12px 18px;font-weight:700;min-height:48px}
+.audTabs button[aria-selected="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2);box-shadow:inset 0 -3px 0 var(--gold)}
+.audPanel{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px;background:var(--card);padding:26px}
+.audPanel[hidden]{display:none}
+.projGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.projGrid{grid-template-columns:1fr}}
+@media(max-width:900px){.heroGrid,.grid3,.grid2,.footGrid{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}.strip div{border-left:0;padding-left:0}.pillars{grid-template-columns:1fr 1fr}.nav a.nl{display:none}.nav a.nl.keep{display:inline-block}
+table,thead,tbody,tr,td,th{display:block}thead{display:none}th{display:none}td{border:0;padding:6px 14px}tr{border-bottom:1px solid var(--line);padding:10px 0}}
+@media(max-width:560px){.pillars{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr}.nav a.nl.keep{display:none}.logo{font-size:1.12rem;min-width:0}.logo small{letter-spacing:.07em;font-size:.6rem}.giveBtn{margin-left:0;padding:9px 14px}.nav{gap:4px}.utility{font-size:.76rem}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"White Knight Law","foundingDate":"2026-08","founder":{"@type":"Person","name":"Stephen Chen"},"taxID":"42-1827954","slogan":"Outreach, connection, and follow-up for health, home, and income."}</script><!-- White Knight Law funnel tags. Insert before </head>.
+     GA4 direct (MVP) + GTM + Clarity.
+     IMPORTANT: do NOT also add a GA4 pageview tag inside GTM, or pageviews double-count.
+     Either keep GA4 direct here, or remove the gtag block when GTM GA4 tag is published.
+     No form values / PHI are sent to analytics. Events: see funnel-events.js -->
+<script>window.dataLayer=window.dataLayer||[];</script>
+<!-- Google Tag Manager GTM-5894HCV2 -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5894HCV2');</script>
+<!-- GA4 G-NJPLYB61RC (direct, MVP) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJPLYB61RC"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-NJPLYB61RC',{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
+<!-- Microsoft Clarity ztmb7zcsrn (inputs masked by default; form also data-clarity-mask) -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztmb7zcsrn");
+</script>
+</head><body>
+<!-- Insert immediately after <body> -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5894HCV2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="utility"><div class="wrap"><span>Outreach · Connection · Follow-up</span><span>501(c)(3) nonprofit · EIN 42-1827954</span></div></div>
+<header><div class="wrap nav">
+<a class="logo" href="#top">White Knight Law<small>Outreach, Connection &amp; Follow-up</small></a>
+<a class="nl keep" href="#help">Get connected</a><a class="nl" href="#audiences">Clinics · Advocates</a><a class="nl" href="#projects">Projects</a><a class="nl" href="/clearness">Clearness</a><a class="nl" href="/odr">ODR</a><a class="nl" href="#lab">How we use technology</a><a class="nl" href="#volunteer">Volunteer</a><a class="nl" href="#blog">Insights</a>
+<a class="giveBtn" href="#donate">Support</a></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap heroGrid">
+<div>
+<div class="eyebrow">Nonprofit · Mediation &amp; dispute resolution help</div>
+<h1>Have a dispute? Free help getting connected to mediation.</h1>
+<p class="lede">White Knight Law is a nonprofit that helps people reach the legal help they're entitled to. If you have a dispute (a lease, a bill, a contract, a workplace problem, a family matter), we help you get organized and connect you, with your consent, to a legal clinic or a mediation resource. We work alongside legal clinics. We don't give legal advice. Privacy first.</p>
+<div class="doors"><a class="door primary" href="#help">Connect me with help</a><a class="door" href="#projects">Community Projects</a><a class="door" href="#audiences">For Clinics &amp; Advocates</a></div>
+
+</div>
+<div class="gcard" id="give-card">
+<h3>Support community outreach</h3>
+<p class="mut" style="margin:0">Sustaining contributions fund community outreach, check-ins after a case closes, prevention education, and volunteer training.</p>
+<div class="tabs" role="tablist"><button id="tabM" class="on" onclick="setFreq('m')">Monthly</button><button id="tabO" onclick="setFreq('o')">One-time</button></div>
+<div class="amts" id="amts"></div>
+<div class="impactLine" id="impactLine"></div>
+<button class="bigBtn" id="giveBtn" onclick="give()">Make a sustaining contribution</button>
+<div class="setup show" id="setupNote"><strong>How to contribute.</strong> Secure online giving through Zeffy — 100% of your contribution reaches White Knight Law, with no platform fees. Choose monthly or one-time on the secure form. Every contribution is acknowledged in writing with amount, date, and designation.</div>
+<p class="micro">White Knight Law is a 501(c)(3) nonprofit, EIN 42-1827954. Contributions are tax-deductible to the extent allowed by law. Designations are honored as restricted to the program selected.</p>
+</div>
+</div></div>
+
+<div class="strip"><div class="wrap">
+<div><b>Housing &amp; Neighbors</b><span>Leases, repairs, shared walls</span></div>
+<div><b>Work &amp; Pay</b><span>Wages, contracts, workplace conflict</span></div>
+<div><b>Consumer &amp; Small Claims</b><span>Bills, refunds, deposits</span></div>
+<div><b>Community &amp; Family</b><span>Neighbors, congregations, families</span></div>
+</div></div>
+
+
+<section id="audiences"><div class="wrap">
+<div class="eyebrow">Who We Work With</div>
+<h2>Built for clinic partners, advocates, and the people they serve.</h2>
+<p class="mut" style="max-width:48rem">We're the field team for our clinic partners: outreach before people need help, and follow-up after. We find people in the community, connect them to a legal clinic with their consent, and check in after the case closes. The technology we use is built by our clinic and university partners. Help getting connected is free; no promise of representation or outcome.</p>
+<div class="audTabs" role="tablist" aria-label="Audience">
+<button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="true" onclick="audTab('lab')">Our Approach</button>
+<button role="tab" id="tab-clinic" aria-controls="panel-clinic" aria-selected="false" onclick="audTab('clinic')">Clinic Partners</button>
+<button role="tab" id="tab-advocate" aria-controls="panel-advocate" aria-selected="false" onclick="audTab('advocate')">Advocates</button>
+</div>
+<div class="audPanel" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab">
+<span class="tag">Approach</span><h3>People, not software</h3>
+<p class="mut">We don't build legal software for partner projects. Our outreach uses the tools and materials our clinic and university partners approve, and any client information is handled under their rules, with the client's consent.</p>
+<ul class="check"><li><strong>Outreach:</strong> libraries, senior centers, faith communities, and community groups.</li><li><strong>Connection:</strong> a warm hand-off to the clinic, only with the person's consent.</li><li><strong>Follow-up:</strong> consented check-ins after the case closes, shared with partners in de-identified form.</li></ul>
+<p><a class="btn" href="#lab">How we use technology</a></p></div>
+<div class="audPanel" role="tabpanel" id="panel-clinic" aria-labelledby="tab-clinic" hidden>
+<span class="tag">Clinic Partners</span><h3>Prepared referrals, under your standard</h3>
+<p class="mut">Medical-legal partnerships and legal clinics define eligibility, intake, and supervision. We find people in the community, help them gather the papers your clinic asks for, and refer only with consent. We never compete for your clients, cases, funding, or credit. Partnerships are described in general terms until written agreements are in place; nothing here implies endorsement.</p>
+<ul class="check"><li><strong>Health-linked outreach:</strong> insurance denials, medical debt, housing conditions, wage and work injury, elder money and nursing-home concerns.</li><li><strong>Safe contact:</strong> call/text choices, safe times, code word, preferred language, quick exit.</li><li><strong>Accountability:</strong> no live sensitive data in public systems; clear next steps.</li></ul>
+<p><a class="btn" href="#help">Discuss a clinic partnership</a></p></div>
+<div class="audPanel" role="tabpanel" id="panel-advocate" aria-labelledby="tab-advocate" hidden>
+<span class="tag">Advocates</span><h3>A warm hand-off for the people you serve</h3>
+<p class="mut">Libraries, senior centers, survivor advocates, and community groups can point people to one free, confidential request. We help people sort deadlines and documents, and then, with permission, connect them to a legal clinic or legal-aid office.</p>
+<ul class="check"><li><strong>Plain language:</strong> large-print prevention materials and interpretation arranged where needed.</li><li><strong>Safety first:</strong> domestic-violence and senior-safety protocols; in immediate danger, call 911.</li><li><strong>No cost to ask:</strong> help getting connected and prevention materials are free; any outside counsel costs are disclosed in advance.</li></ul>
+<p><a class="btn" href="#help">Send someone to us</a></p></div>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
+<div class="eyebrow">Projects · 2026–2027</div>
+<h2>Several projects. One consistent promise.</h2>
+<p class="mut" style="max-width:48rem">Help getting connected, for health, housing, benefits, insurance, medical debt, wages, and safety, is the front door. Crime-victim services are one project, not the whole organization. Every project works the same way: outreach, consent, a warm hand-off to a clinic or legal-aid partner, and follow-up afterward.</p>
+<div class="projGrid">
+<div class="card"><span class="tag">Project 1 · Health, Home &amp; Income</span><h3>Health, Home &amp; Income Screening</h3>
+<p class="mut">Clinic-aligned screening for legal problems affecting health, housing, and income — insurance and benefits denials, medical debt and collections, lead, mold, heat and unsafe housing, eviction risk, withheld wages, sick time and work injury, foreclosure and debt, and domestic-violence safety where health is at risk — with evidence preparation and consent-based referral to clinic, legal-aid, or counsel options.</p>
+<ul class="check"><li>Examples clinics screen for: denied care or medicine, benefits cut off, medical bills in collections, a child sick from housing conditions, pay withheld</li><li>Same free help getting connected</li><li>Help finding the right next steps</li></ul>
+<p><a class="btn" href="#help">Get connected</a></p></div>
+<div class="card"><span class="tag">Project 2 · Seniors &amp; Elder Health</span><h3>Seniors &amp; Elder Health Clinics</h3>
+<p class="mut">Senior-clinic sessions as capacity allows at libraries and senior centers: benefits and care-access screening, housing and nursing-home concerns, elder-money safety, and printed materials in large type.</p>
+<ul class="check"><li>Request-form outreach; interpretation arranged where needed</li><li>Family verification protocols and senior safety checks</li><li>Plain-language materials prepared for redistribution by community institutions</li></ul>
+<p><a class="btn" href="#help">Request senior help</a></p></div>
+</div>
+<div class="card"><span class="tag">Project 3 · Crime Victim</span><h3>Crime Victim Support &amp; Referral</h3>
+<p class="mut">For survivors and people harmed by crime or abuse. Safe contact, help keeping records, clear next steps, and a warm referral to licensed survivor and victim legal services.</p>
+<ul class="check"><li>Safe contact — call/text choices, safe times, code word, quick exit</li><li>Help gathering records the clinic or agency asks for</li><li>Aggregate outcome reporting for funders; no victim stories used without consent</li></ul>
+<p><a class="btn" href="#help">Connect me with help</a></p></div>
+<p class="micro" style="margin-top:16px">For funders: programs track outreach, time-to-contact, referrals accepted by partners, and follow-up results in aggregate. For clients: submitting a request does not create an attorney-client relationship, and no outcome is promised.</p>
+</div></section>
+<section><div class="wrap">
+<div class="eyebrow">Statement of Need</div>
+<h2>Legal problems fall between clinic and court</h2>
+<div class="grid3">
+<div class="card"><div class="num">01</div><h3>Health-harming legal needs</h3><p class="mut">A denied medicine, a benefits cutoff, mold or lead at home, or withheld wages shows up first as a health problem. Without legal screening, the cause goes untreated and the harm compounds.</p></div>
+<div class="card"><div class="num">02</div><h3>Fragmented help</h3><p class="mut">Insurance appeals, benefits hearings, housing repairs, medical-debt disputes, and wage claims each live in a different system, with different deadlines and evidence. People navigate that sequence largely without guidance.</p></div>
+<div class="card"><div class="num">03</div><h3>Clinic capacity gap</h3><p class="mut">Medical-legal clinics can act on health-linked legal needs, but only for people who reach them, screened and prepared. Community outreach and follow-up are what's missing. White Knight Law does that work for its clinic partners.</p></div>
+</div></div></section>
+
+<section class="alt" id="help"><div class="wrap">
+<div class="eyebrow">Get Help · Mediation &amp; Dispute Resolution</div>
+<h2>Have a dispute? Start here.</h2>
+<p class="mut" style="max-width:46rem">Examples: a lease or repair dispute, an unpaid invoice or refund, a contract problem, a workplace conflict, a family or elder-care decision, or a disagreement inside a congregation or community group. The priorities are deadlines, records, and the right next step. This page provides general information, not legal advice about an individual case.</p>
+<div class="alert">In immediate danger, call 911. If a deadline, hearing, eviction, or safety concern is urgent, tell us in the request form so we can connect you quickly.</div>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h3>First steps</h3><ul class="check">
+<li><strong>Safety first:</strong> tell us safe call/text choices, safe times, and a code word so you know it is us.</li>
+<li><strong>Watch deadlines:</strong> appeal, hearing, eviction, shutoff, and filing dates can change options — share any date you have.</li>
+<li><strong>Preserve records:</strong> letters, notices, bills, pay records, photos, messages, and call logs. Retain originals.</li>
+<li><strong>Note the health link:</strong> denied care or medicine, benefits stopped, housing making someone sick, or work affecting health.</li>
+<li><strong>Document:</strong> a short dated timeline of what happened, who you contacted, and what they said.</li></ul></div>
+<div class="card"><h3>Services provided</h3><ul class="check">
+<li><strong>Outreach:</strong> we meet people where they already go and explain where to get help.</li>
+<li><strong>Getting ready:</strong> help gathering the letters, bills, and records a clinic will ask for.</li>
+<li><strong>Connection:</strong> a warm, consented hand-off to a legal clinic, legal aid, or an advocate.</li>
+<li><strong>Follow-up:</strong> with your consent, we check in after your case closes to see how you're doing.</li></ul>
+<div class="card"><h3>Quick check — tell us if any apply</h3><ul class="check">
+<li>Do you have a dispute over a lease, a repair, or a deposit?</li>
+<li>Has a bill, invoice, or refund gone unpaid or been disputed?</li>
+<li>Is a contract, a workplace problem, or a family decision stuck?</li>
+<li>Do you want a neutral conversation instead of a fight?</li>
+<li>Do you need help finding a mediator or a legal clinic?</li></ul>
+<p class="micro">Any yes helps us connect you to the right help. No promise of representation.</p></div>
+<!-- Request form. Analytics event names only, no values. Form masked. -->
+<style>
+.wkl-form label{display:block;font-weight:600;margin:14px 0 4px}
+.wkl-form input[type=text],.wkl-form input[type=tel],.wkl-form input[type=email],.wkl-form select,.wkl-form textarea{width:100%;border:1px solid var(--line,#ddd8ce);border-radius:3px;padding:12px;min-height:48px;background:var(--card,#fff);color:inherit}
+.wkl-form fieldset{border:1px solid var(--line,#ddd8ce);border-radius:3px;margin:16px 0;padding:12px 16px}
+.wkl-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0}
+.wkl-form .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.wkl-exit{position:fixed;right:14px;bottom:14px;z-index:99;background:#12294d;color:#fff;border:2px solid #c5a880;border-radius:3px;padding:12px 16px;font-weight:700;min-height:48px}
+</style>
+
+<button class="wkl-exit" type="button" id="wklQuickExit">Quick exit</button>
+
+<form method="post" class="wkl-form" id="wklIntake" data-clarity-mask="true" novalidate>
+  <h3>Connect me with help</h3>
+  <p class="micro"><strong>Requesting mediation or a dispute referral?</strong> Choose &ldquo;Something else&rdquo; in the list below and, when we call, tell us what the dispute is about. We will connect you to a legal clinic or a mediation resource.</p>
+  <p class="micro">Free. Confidential. Screening and help with next steps — no promise of representation.
+  <strong>Do not enter</strong> a Social Security number, passwords, full account numbers, or medical details.</p>
+
+  <fieldset>
+    <legend><strong>Does any of this apply? (check all)</strong></legend>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="insurance_denial"> Insurance denied care, medicine, or a claim in the last year</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="medical_debt"> Medical bills I cannot pay, or collection calls</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="housing_conditions"> Someone at home sick from lead, mold, heat, or no heat/hot water</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="wage_work"> Employer withheld pay/overtime/sick time, or I was hurt at work</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="elder_money_nursing"> Money taken from me or an older relative, or nursing-home neglect</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="dv_financial"> Partner/ex controlling money, coerced debt, or drained accounts</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="senior_fraud"> Fraud, scam, or identity theft</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="work_construction_injury"> Hurt at work or on a construction site</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="car_truck_injury"> Car, truck, pedestrian, or serious injury</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="hospital_negligence"> Hospital or medical negligence concern</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="foreclosure_bankruptcy_debt"> Foreclosure, bankruptcy, debt, or creditor harassment</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="family_safety"> Family safety, custody, support, or protective order</label>
+    <label class="chk"><input type="checkbox" name="wkl_problem_categories" value="other"> Something else</label>
+  </fieldset>
+
+  <label for="wklFirst">First name (or alias) *</label>
+  <input id="wklFirst" name="firstname" type="text" autocomplete="given-name" required maxlength="60">
+  <label for="wklPhone">Phone *</label>
+  <input id="wklPhone" name="phone" type="tel" autocomplete="tel" required maxlength="25">
+  <label for="wklEmail">Email (optional)</label>
+  <input id="wklEmail" name="email" type="email" autocomplete="email" maxlength="120">
+  <label for="wklZip">ZIP code</label>
+  <input id="wklZip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10">
+
+  <fieldset>
+    <legend><strong>Safe contact</strong></legend>
+    <label class="chk"><input type="checkbox" name="wkl_safe_to_call" value="yes"> Safe to call this number</label>
+    <label class="chk"><input type="checkbox" name="wkl_safe_to_text" value="yes"> Safe to text this number</label>
+    <label for="wklTimes">Safe times to contact you</label>
+    <input id="wklTimes" name="wkl_safe_times" type="text" maxlength="120" placeholder="e.g. weekdays after 5pm">
+    <label for="wklCode">Code word (optional — we use it so you know it is us)</label>
+    <input id="wklCode" name="wkl_code_word" type="text" maxlength="40">
+    <label for="wklLang">Preferred language</label>
+    <input id="wklLang" name="wkl_language" type="text" maxlength="40" placeholder="English">
+  </fieldset>
+
+  <label for="wklUrgency">How urgent is this?</label>
+  <select id="wklUrgency" name="wkl_urgency">
+    <option value="routine">Not urgent</option>
+    <option value="deadline_30d">Deadline within 30 days</option>
+    <option value="money_moving">Money is being taken now</option>
+    <option value="danger_now">I am in danger now — call 911 first</option>
+  </select>
+
+  <label class="chk"><input type="checkbox" name="wkl_consent_contact" value="yes" required>
+    <span>White Knight Law may contact me about this request using my safe-contact choices above. *</span></label>
+
+  <!-- honeypot: humans leave blank -->
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave blank<input type="text" name="wkl_hp" tabindex="-1" autocomplete="off"></label></div>
+
+  <p><button class="btn" type="submit" id="wklSubmit">Send request</button></p>
+  <p class="micro" id="wklStatus" role="status" aria-live="polite"></p>
+  <p class="micro">Submitting does not create an attorney-client relationship. No fee is charged for screening and no outcome is promised. We are here to help with next steps. Se habla español — interpretation arranged where needed. In immediate danger call 911.</p>
+</form>
+
+<script>
+(function () {
+  var PORTAL_ID = '248391497';
+  var FORM_ID = 'a9ad3fb1-9aee-4e37-a475-81877486786e'; 
+  var form = document.getElementById('wklIntake');
+  var status = document.getElementById('wklStatus');
+  var started = false;
+  form.addEventListener('focusin', function () {
+    if (!started) { started = true; if (window.wklTrack) window.wklTrack('intake_start'); }
+  });
+  document.addEventListener('click',function(ev){if(!(ev.target&&ev.target.closest&&ev.target.closest('#wklQuickExit')))return;
+    location.replace('https://www.google.com/search?q=weather');
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.wkl_hp.value) return; /* honeypot */
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (FORM_ID.indexOf('__') === 0) {
+      status.textContent = 'Online form is not activated yet. Please try again later. In immediate danger, call 911.';
+      return;
+    }
+    var fd = new FormData(form);
+    var cats = fd.getAll('wkl_problem_categories').join(';');
+    var utm = window.wklUtm || {};
+    function field(name, value) { return value ? { name: name, value: String(value) } : null; }
+    var fields = [
+      field('firstname', fd.get('firstname')), field('phone', fd.get('phone')),
+      field('email', fd.get('email')), field('zip', fd.get('zip')),
+      field('wkl_problem_categories', cats),
+      field('wkl_safe_to_call', fd.get('wkl_safe_to_call') ? 'yes' : 'no'),
+      field('wkl_safe_to_text', fd.get('wkl_safe_to_text') ? 'yes' : 'no'),
+      field('wkl_safe_times', fd.get('wkl_safe_times')),
+      field('wkl_code_word', fd.get('wkl_code_word')),
+      field('wkl_language', fd.get('wkl_language')),
+      field('wkl_urgency', fd.get('wkl_urgency')),
+      field('wkl_consent_contact', fd.get('wkl_consent_contact') ? 'yes' : 'no'),
+      field('wkl_utm_source', utm.utm_source), field('wkl_utm_medium', utm.utm_medium),
+      field('wkl_utm_campaign', utm.utm_campaign),
+      field('wkl_landing_page', location.pathname)
+    ].filter(Boolean);
+    var btn = document.getElementById('wklSubmit');
+    btn.disabled = true; status.textContent = 'Sending…';
+    fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + PORTAL_ID + '/' + FORM_ID, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields, context: { pageUri: location.origin + location.pathname, pageName: 'Intake' } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('submit failed');
+      if (window.wklTrack) window.wklTrack('intake_submit');
+      form.reset();
+      status.textContent = 'Received. We will contact you at your safe time. Emergency: 911.';
+    }).catch(function () {
+      btn.disabled = false;
+      status.textContent = 'Could not send. Please try again. In immediate danger, call 911.';
+    });
+  });
+})();
+</script>
+
+<p class="micro">All requests start with the request form above. Do not enter passwords, full account numbers, or Social Security numbers. Secure document-sharing instructions are provided after we reach you.</p></div>
+</div></div></section>
+
+<section id="programs"><div class="wrap">
+<div class="eyebrow">Programs</div>
+<h2>What we do</h2>
+<p class="mut" style="max-width:46rem">Three programs. Help getting connected and prevention materials are free; any outside counsel costs are disclosed in advance.</p>
+<div class="grid3">
+<div class="card"><span class="tag">Program 1</span><h3>Community Outreach &amp; Referral</h3><p class="mut">Community outreach and referral, under clinic attorney standards, for insurance and benefits denials, medical debt, housing conditions, wage and work-injury issues, and safety affecting health, with in-person sessions as capacity allows and interpretation arranged where needed.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
+<div class="card"><span class="tag">Program 2</span><h3>Senior &amp; Community Clinics</h3><p class="mut">Planned clinic sessions at libraries and senior centers in which trained volunteers and law students help people gather their papers and connect to legal help, including elder health, benefits, care-access, and money-safety screening — under licensed-attorney supervision.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
+<div class="card"><span class="tag">Program 3</span><h3>Follow-up After the Case</h3><p class="mut">Consented check-in calls 3 and 6 months after a case closes, so clinics and funders can see whether people kept their housing, benefits, and coverage. Results are shared with partners in de-identified form.</p><p><a class="btn" href="#donate">Support this work</a></p></div>
+</div></div></section>
+
+<section class="alt" id="focus"><div class="wrap">
+<div class="eyebrow">2026–2027 Focus</div>
+<h2>Health, home, and income — screened where people already go.</h2>
+<p class="mut" style="max-width:48rem">This year the field work concentrates where community and clinic settings show sharp need: health-linked legal problems where evidence, sequencing, and follow-through change outcomes most.</p>
+<div class="grid2">
+<div class="card"><span class="tag">Focus 1</span><h3>Insurance, benefits &amp; medical debt</h3><p class="mut">Denied care, medicine, or claims; benefits stopped or reduced; medical bills in collections. Deadline-aware outreach, help gathering records, and warm referral into clinic and legal-aid help. Domestic-violence safety screening is built in where health is at risk — safe contact, code word, quick exit.</p></div>
+<div class="card"><span class="tag">Focus 2</span><h3>Housing, wages &amp; senior health</h3><p class="mut">Lead, mold, heat, and unsafe housing; withheld wages, sick time, and work injury; senior clinics screening elder health, nursing-home, and money-safety concerns alongside benefits and care access. Printed materials in large type; interpretation arranged where needed.</p></div>
+</div></div></section>
+
+<section class="alt" id="model"><div class="wrap">
+<div class="eyebrow">Operating Model</div>
+<h2>The field team for our clinic partners.</h2>
+<p class="mut" style="max-width:48rem">Legal clinics do the legal work. Our university and technology partners build the technology. White Knight Law does the work in the community that neither is set up to do: finding people before they need help, connecting them to the clinic, and checking in after their case closes.</p>
+<div class="grid3">
+<div class="card"><span class="tag">Clinic Partners</span><h3>Clinic legal services</h3><p class="mut">Licensed attorneys define eligibility, intake, supervision, and every standard we work to. We never compete with this work; we bring people to it.</p></div>
+<div class="card"><span class="tag">Technology Partners</span><h3>Tools and research</h3><p class="mut">Our university and technology partners build the tools and run the analysis. We use their tools in the community and share de-identified follow-up results for their research, with credit to them.</p></div>
+<div class="card"><span class="tag">White Knight Law</span><h3>Outreach, connection, follow-up</h3><p class="mut">Outreach through libraries, senior centers, and community groups; a warm, consented hand-off to the clinic; and follow-up calls after the case closes.</p></div>
+</div>
+<div class="grid3" style="margin-top:20px">
+<div class="card"><h3>How it sustains itself</h3><p class="mut">Grants, sustaining contributions, and volunteer and student time. Funds go to outreach, follow-up, and volunteer training. On shared projects, we don't compete with our partners for the same funders.</p></div>
+<div class="card"><h3>How it grows</h3><p class="mut">Each partnership produces outreach materials, training, and follow-up results, so the next community starts from a proven approach instead of from zero.</p></div>
+<div class="card"><h3>How it stays accountable</h3><p class="mut">No client data in public systems. Referrals only with consent. Partners approve anything public. Results reported in aggregate, with methods stated.</p></div>
+</div>
+<p class="micro" style="margin-top:16px">For funders and partners: we track outreach, time-to-contact, referrals accepted, and follow-up results in aggregate, and report methods and limits plainly. Partnerships are described in general terms until written agreements are in place. Nothing here implies endorsement by any institution or individual.</p>
+</div></section>
+
+<section class="lab" id="lab"><div class="wrap">
+<div class="eyebrow" style="color:var(--gold)">Technology</div>
+<h2>How we use technology</h2>
+<p class="mut" style="max-width:48rem;font-size:1.05rem">We use tools built by our clinic and university partners to reach people and follow up with them. We don't build legal software of our own for partner projects. Any client information is handled under our partners' rules, with consent.</p>
+<p style="margin-top:18px"><a class="btn ghost" style="color:#fff;border-color:#8fb0dd" href="#volunteer">Volunteer with us</a></p>
+</div></section>
+
+<section class="alt" id="volunteer"><div class="wrap">
+<div class="eyebrow">Volunteer Program</div>
+<h2>Professional volunteers, structured roles</h2>
+<p class="mut" style="max-width:44rem">Service is organized in three tracks, each with a defined role description, training, supervision, and confidentiality obligations. We aim to respond to applicants within two business days.</p>
+<div class="grid3">
+<div class="card"><h3>Legal Services</h3><p class="mut"><strong>Attorneys and law students · 2–4 hours monthly.</strong> Helping people gather their papers, reviewing referrals, clinic service, and research, under licensed-attorney supervision.</p><button class="btn" onclick="pickRole('Legal Services')">Apply — Legal Services</button></div>
+<div class="card"><h3>Technology Support</h3><p class="mut"><strong>Volunteers comfortable with technology · 1–2 hours monthly.</strong> Helping clients and community members use our partners' tools, under our partners' rules.</p><button class="btn" onclick="pickRole('Technology Support')">Apply — Technology Support</button></div>
+<div class="card"><h3>Community Outreach</h3><p class="mut"><strong>Ambassadors and interpreters · 1–2 hours monthly.</strong> Health and legal-prevention education through libraries, senior centers, and faith communities, including language access.</p><button class="btn" onclick="pickRole('Community Outreach')">Apply — Outreach</button></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h3>Onboarding process</h3><ul class="check"><li><strong>Application</strong> — track, qualifications, availability.</li><li><strong>Introductory meeting</strong> — role fit and supervision assignment.</li><li><strong>Training &amp; confidentiality</strong> — protocol, privacy, and escalation procedures.</li><li><strong>Initial assignment</strong> — supervised, scoped, and reviewed.</li><li><strong>Recognition</strong> — credited in organizational reporting, with consent.</li></ul></div>
+<div class="card"><h3>Volunteer application</h3>
+<label>Full name<input type="text" id="vName" autocomplete="name"></label>
+<label>Email<input type="email" id="vEmail" autocomplete="email"></label>
+<label>Phone *<input type="tel" id="vPhone" autocomplete="tel"></label>
+<label>Track<select id="vRole"><option>Legal Services</option><option>Technology Support</option><option>Community Outreach</option></select></label>
+<label>Qualifications and availability<textarea id="vMsg" rows="3" placeholder="Credentials, languages, availability"></textarea></label>
+<button class="bigBtn" id="vSubmit" onclick="volunteer()">Submit application</button>
+<p class="micro" id="vStatus" role="status" aria-live="polite"></p>
+<p class="micro">Applications are submitted through our secure form. By submitting, you agree we may contact you about volunteering.</p></div>
+</div></div></section>
+
+<section id="blog"><div class="wrap">
+<div class="eyebrow">Insights &amp; Alerts</div>
+<h2>Health, safety, and Lab reporting</h2>
+<p class="mut" style="max-width:44rem">Plain-language explainers, safety alerts, and partner updates, prepared for redistribution by libraries, senior centers, and community institutions.</p>
+<div class="filters" id="filters"></div>
+<div class="grid3" id="posts"></div>
+</div></section>
+
+<section class="alt" id="donate"><div class="wrap">
+<div class="eyebrow">Support</div>
+<h2>Support this work</h2>
+<div class="grid2">
+<div>
+<p class="mut" style="font-size:1.05rem">Monthly support keeps outreach, follow-up, and prevention materials going. Help getting connected and prevention materials are free; outside counsel costs, if any, are disclosed in advance.</p>
+<ul class="check">
+<li><strong>$10 monthly</strong> — prevention materials for libraries and senior centers.</li>
+<li><strong>$25 monthly</strong> — regular outreach and follow-up calls.</li>
+<li><strong>$50 monthly</strong> — training and supervision of clinic volunteers.</li>
+<li><strong>$100 monthly</strong> — volunteer training and interpretation.</li></ul>
+<p class="mut">Contributions by check, donor-advised fund (EIN 42-1827954), stock, and employer matching can be arranged directly — contact us for instructions.</p>
+</div>
+<div class="card">
+<h3>Make a contribution</h3>
+<div class="tabs"><button id="tabM2" class="on" onclick="setFreq('m')">Monthly</button><button id="tabO2" onclick="setFreq('o')">One-time</button></div>
+<div class="amts" id="amts2"></div>
+<div class="impactLine" id="impactLine2"></div>
+<button class="bigBtn" id="giveBtn2" onclick="give()">Make a sustaining contribution</button>
+<div class="setup show" id="setupNote2"><strong>How to contribute.</strong> Secure online giving through Zeffy — no platform fees. The button above opens the secure donation form.</div>
+<p class="micro">White Knight Law is a 501(c)(3) nonprofit, EIN 42-1827954. Contributions are tax-deductible to the extent allowed by law. Restricted designations are tracked and reported by program.</p>
+</div></div></div></section>
+
+<section id="about"><div class="wrap">
+<div class="eyebrow">About</div>
+<h2>Founded August 2026</h2>
+<div class="grid2">
+<div><p class="mut" style="font-size:1.05rem">White Knight Law was founded by <strong>Stephen Chen</strong> after a family member's identity theft showed how hard recovery becomes when each institution treats the matter as another party's responsibility.</p>
+<p class="mut">A former NYPD Auxiliary Police Officer, Chen established White Knight Law to provide the outreach, connection, and follow-through that people currently must supply themselves, with particular attention to seniors and underserved communities.</p></div>
+<div class="card"><h3>Operating principles</h3><ul class="check">
+<li><strong>Help without charge.</strong> Assistance is never conditioned on a contribution.</li>
+<li><strong>Protected data.</strong> Personal information is not public.</li>
+<li><strong>Accountability.</strong> Clear records and plain reporting.</li>
+<li><strong>Designed for reuse.</strong> Some tools and materials may be licensed for adoption by peer organizations.</li>
+<li><strong>Follow-through.</strong> Next steps tracked within scope; licensed counsel engaged by referral where needed.</li></ul></div>
+</div>
+<h3 style="margin-top:34px;font-size:1.4rem;font-family:'Source Serif 4',Georgia,serif">Frequently asked questions</h3>
+<details><summary>How are contributions documented?</summary><p class="mut">Every contribution is acknowledged in writing with amount, date, and designation. White Knight Law is a 501(c)(3) nonprofit, EIN 42-1827954; the determination letter is provided to funders on request.</p></details>
+<details><summary>How are funds used?</summary><p class="mut">For community outreach, clinics, follow-up, and prevention materials.</p></details>
+<details><summary>What does assistance cost a victim?</summary><p class="mut">Help getting connected, help gathering records, and prevention materials are provided without charge. Where a matter requires retained counsel beyond our scope, referral options and any associated costs are disclosed in advance.</p></details>
+<details><summary>Do you build legal software?</summary><p class="mut">No. For partner projects we use the tools our clinic and university partners build, under their rules. Our part is people: outreach, connection, and follow-up.</p></details>
+<details><summary>How can my organization partner?</summary><p class="mut">Start with the <a href="#help">request form</a> and select “Something else” — libraries, senior centers, clinics, and community groups are welcome.</p></details>
+</div></section>
+
+<script>
+function audTab(id){['lab','clinic','advocate'].forEach(function(k){
+document.getElementById('panel-'+k).hidden=(k!==id);
+document.getElementById('tab-'+k).setAttribute('aria-selected',k===id?'true':'false');});}
+</script>
+</main>
+
+<footer><div class="wrap footGrid">
+<div><div class="logo" style="margin-bottom:10px">White Knight Law<small>Outreach, Connection &amp; Follow-up</small></div>
+<p>Founded August 2026<br>501(c)(3) nonprofit · EIN 42-1827954</p>
+<p><a href="#help">Connect me with help</a></p></div>
+<div><h3>Programs</h3><p><a href="#help">Victim services</a><br><a href="#programs">Programs</a><br><a href="/clearness">Clearness</a><br><a href="/odr">White Knight Law ODR</a><br><a href="#lab">How we use technology</a><br><a href="#volunteer">Volunteer program</a></p></div>
+<div><h3>More</h3><p><a href="#blog">Insights &amp; alerts</a><br><a href="#donate">Support</a><br><a href="#about">About &amp; FAQ</a></p>
+<p style="font-size:.85rem">General information only; not legal advice. In an emergency, call 911.</p></div>
+</div></footer>
+
+<dialog id="postDlg"><button class="close" onclick="document.getElementById('postDlg').close()" aria-label="Close">✕</button><div id="postBody"></div></dialog>
+
+<script>
+var freq='m',amt=25;
+var ladders={m:[10,25,50,100],o:[25,50,100,250]};
+var lines={m:{10:'$10 monthly helps fund prevention materials for libraries and senior centers.',25:'$25 monthly helps fund regular outreach and follow-up calls.',50:'$50 monthly helps fund training and supervision of clinic volunteers.',100:'$100 monthly helps fund volunteer training and interpretation.'},
+o:{25:'$25 helps fund a distribution of community prevention materials.',50:'$50 helps fund materials for a supervised community clinic session.',100:'$100 helps fund volunteer training.',250:'$250 helps fund a designated program objective — outreach, clinics, or follow-up.'}};
+function renderAmts(id){var el=document.getElementById(id);el.innerHTML='';ladders[freq].forEach(function(a){var b=document.createElement('button');b.textContent='$'+a;if(a===amt)b.className='on';b.onclick=function(){amt=a;sync()};el.appendChild(b)})}
+function sync(){renderAmts('amts');renderAmts('amts2');
+document.getElementById('impactLine').textContent=lines[freq][amt];
+document.getElementById('impactLine2').textContent=lines[freq][amt];
+var label=freq==='m'?('Contribute $'+amt+' monthly'):('Contribute $'+amt);
+document.getElementById('giveBtn').textContent=label;document.getElementById('giveBtn2').textContent=label;
+['tabM','tabM2'].forEach(function(i){document.getElementById(i).className=freq==='m'?'on':''});
+['tabO','tabO2'].forEach(function(i){document.getElementById(i).className=freq==='o'?'on':''});}
+function setFreq(f){freq=f;amt=f==='m'?25:50;sync()}
+function give(){window.open('https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-31950','_blank','noopener');}
+function pickRole(r){document.getElementById('vRole').value=r;document.getElementById('vName').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('vName').focus()}
+function volunteer(){var name=document.getElementById('vName').value.trim(),email=document.getElementById('vEmail').value.trim(),phone=document.getElementById('vPhone').value.trim(),role=document.getElementById('vRole').value,msg=document.getElementById('vMsg').value.trim(),status=document.getElementById('vStatus'),btn=document.getElementById('vSubmit');
+if(!name||!phone){status.textContent='Please add your name and phone.';return}
+var fields=[{name:'firstname',value:name},{name:'phone',value:phone},{name:'wkl_problem_categories',value:'other'},{name:'wkl_consent_contact',value:'yes'},{name:'wkl_utm_source',value:'volunteer-application'},{name:'wkl_safe_times',value:('Volunteer — '+role+(msg?': '+msg:'')).slice(0,500)}];
+if(email)fields.push({name:'email',value:email});
+btn.disabled=true;status.textContent='Sending…';
+fetch('https://api.hsforms.com/submissions/v3/integration/submit/248391497/a9ad3fb1-9aee-4e37-a475-81877486786e',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.origin+location.pathname,pageName:'Volunteer application'}})})
+.then(function(r){if(!r.ok)throw new Error('submit');status.textContent='Received. Thank you — we will contact you about volunteering.';})
+.catch(function(){btn.disabled=false;status.textContent='Could not send. Please try again.';});}
+
+var POSTS=[
+{cat:'Scam Alert',date:'Dec 2026',title:'The DMV address-change scam: a new license in your name, mailed to them',ex:'Scammers who get into an online DMV account can change the address, order a replacement license, and walk into stores as you. Here is how it works and how to lock it down.',body:['<p>It starts quietly. A scammer obtains enough of a senior\u2019s personal information — name, date of birth, license number — to get into their online motor-vehicle account. They don\u2019t change the name. They change the <strong>address</strong>, then order a replacement driver\u2019s license. The real license arrives, with the victim\u2019s real photo and details, at the scammer\u2019s address.</p>','<p>With a genuine government ID in hand, the ring can open bank accounts, form companies, and take out store credit in the victim\u2019s name — debt that may never appear on the victim\u2019s personal credit report, because it sits under business names. The victim finds out months later, if ever, and is told by every institution that it is someone else\u2019s problem.</p>','<h3>Lock it down this week</h3><ul class="check"><li>Log into your state DMV account yourself — or create it before someone else does — with a unique password and two-factor authentication.</li><li>Turn on mail and account-change alerts wherever they are offered.</li><li>Freeze your credit with all three bureaus; it is free and reversible.</li><li>If a replacement license you didn\u2019t order ever arrives — or yours stops arriving — treat it as identity theft that day, not a clerical error.</li></ul>','<p>If this has happened to you or a parent, preserve every letter and envelope, file a police report, and contact us for help. This pattern is exactly what White Knight Law was founded to fight.</p>']},
+{cat:'Scam Alert',date:'Dec 2026',title:'“Grandma, it\u2019s me”: AI voice-clone calls and the family code word',ex:'A few seconds of audio is now enough to clone a grandchild\u2019s voice. One family habit defeats the whole scam.',body:['<p>The call sounds exactly like your grandson. He\u2019s in trouble, he needs bail money or gift cards, and please don\u2019t tell Mom. Voice-cloning tools can now imitate a person from a few seconds of audio pulled from social media — and urgency does the rest.</p>','<h3>The defense is one sentence</h3><p>Agree on a <strong>family code word</strong> — something never posted online — and a rule: any emergency money request gets the code word and a callback to the number you already have. Real grandchildren can answer. Clones cannot.</p>','<ul class="check"><li>Hang up and call back on the known number, even if the caller ID looks right.</li><li>Never pay bail, taxes, or “bank security” with gift cards or wire transfers.</li><li>Slow down: scammers manufacture urgency; legitimate emergencies survive a ten-minute check.</li></ul>','<p>Share this with a parent today, and set the code word at the next family dinner. It takes two minutes and it works.</p>']},
+{cat:'Explainer',date:'Dec 2026',title:'The first 72 hours after fraud: a checklist that actually helps',ex:'Banks, police, credit bureaus, evidence — in the right order, with the exact words to use.',body:['<p>The first three days decide most recoveries. Money can sometimes be recalled, accounts frozen, and evidence preserved — or all of it can evaporate while a victim waits on hold in the wrong queue.</p>','<h3>Hour one</h3><ul class="check"><li>Call your bank\u2019s fraud line. Say: “I am reporting fraud. Freeze the account and attempt a recall of the transfer.” Write down the representative\u2019s name and the case number.</li><li>Change passwords from a clean device, starting with email — email resets everything else.</li></ul>','<h3>Day one</h3><ul class="check"><li>File a police report and keep the number. Report to the FTC and, for internet crime, the FBI\u2019s IC3.</li><li>Freeze credit with Equifax, Experian, and TransUnion.</li><li>Screenshot everything before accounts or threads disappear: messages, profiles, receipts, call logs.</li></ul>','<h3>Days two and three</h3><p>Write the timeline while it is fresh — dates, names used, phone numbers, amounts, promises made. That document is what turns a sympathetic hearing into an investigation. We help victims gather these records and connect them to legal help, at no cost to the victim.</p>']},
+{cat:'Explainer',date:'Dec 2026',title:'Why seniors don\u2019t report scams — and what actually helps',ex:'Shame, not gullibility, is the scammer\u2019s shield. Families and institutions can dismantle it.',body:['<p>Ask a room of seniors who has received a scam call and every hand goes up. Ask who reported one and the hands vanish. The gap is not intelligence — it is shame, fear of losing independence, and the belief that reporting changes nothing.</p>','<p>Scammers design for that silence. Scripts isolate: don\u2019t tell your family, don\u2019t tell the bank, act now. Every unreported scam is market research for the next one, and rings reuse the same numbers and scripts across victims who never learn they were one of dozens.</p>','<h3>What helps</h3><ul class="check"><li><strong>Normalize it:</strong> “These are professional criminals. Reporting is how we catch them.”</li><li><strong>Make reporting useful:</strong> victims report when someone visibly does something with the report.</li><li><strong>Protect independence:</strong> frame freezes and alerts as the senior\u2019s own security settings, not a family takeover.</li></ul>','<p>Our community outreach program is structured for exactly this conversation — in libraries, senior centers, and houses of worship, in the languages seniors actually speak.</p>']},
+{cat:'Explainer',date:'Dec 2026',title:'What makes evidence usable: screenshots, headers, and timelines',ex:'Prosecutors and banks don\u2019t need more paper. They need a packet. Here is what goes in it.',body:['<p>Victims arrive with a phone full of screenshots and a story that jumps between months. Banks and prosecutors arrive with fifteen minutes. The evidence packet bridges that gap.</p>','<ul class="check"><li><strong>Screenshots with context:</strong> the full thread, profile names, phone numbers, and dates visible — not cropped fragments.</li><li><strong>Email headers:</strong> the routing metadata behind a message, which shows where it really came from.</li><li><strong>Money trail:</strong> statements, wire confirmations, gift-card numbers and receipts, in chronological order.</li><li><strong>One timeline:</strong> a single dated page — first contact, each payment, each promise, each report filed.</li></ul>','<p>Our Evidence Vault is being built to assemble this packet automatically, so a victim and a volunteer can produce in an hour what used to take a lawyer a day. Release terms will be stated when ready.</p>']}];
+var cats=['All','Scam Alert','Explainer'];
+var fEl=document.getElementById('filters');
+cats.forEach(function(c,i){var b=document.createElement('button');b.textContent=c;if(i===0)b.className='on';b.onclick=function(){fEl.querySelectorAll('button').forEach(function(x){x.className=''});b.className='on';renderPosts(c)};fEl.appendChild(b)});
+function renderPosts(c){var el=document.getElementById('posts');el.innerHTML='';
+POSTS.forEach(function(p,i){if(c!=='All'&&p.cat!==c)return;
+var d=document.createElement('button');d.className='card post';
+d.innerHTML='<span class="tag">'+p.cat+'</span><span class="tag">'+p.date+'</span><h3>'+p.title+'</h3><p class="mut">'+p.ex+'</p><strong style="color:var(--navy)">Read the full article</strong>';
+d.onclick=function(){openPost(i)};el.appendChild(d)})}
+function openPost(i){var p=POSTS[i];
+document.getElementById('postBody').innerHTML='<span class="tag">'+p.cat+'</span><span class="tag">'+p.date+'</span><h2 style="font-size:1.9rem">'+p.title+'</h2>'+p.body.join('')+'<hr style="border:1px solid var(--line);margin:24px 0"><p><strong>Support victim services.</strong> Sustaining contributions and professional volunteers maintain outreach, clinics, follow-up, and prevention education.</p><p><a class="btn" href="#donate" onclick="document.getElementById(\'postDlg\').close()">Support the mission</a> <a class="btn ghost" href="#volunteer" onclick="document.getElementById(\'postDlg\').close()">Volunteer</a></p>';
+document.getElementById('postDlg').showModal()}
+renderPosts('All');sync();
+</script><script>
+/* White Knight Law funnel events — NO PHI, NO form values, ever.
+   Allowed params only: sanitized utm_source/medium/campaign + page path (no query).
+   Never send: name, phone, email, ZIP, problem category, urgency, free text. */
+(function () {
+  function clean(v) { return (v || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 60); }
+  var q = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: clean(q.get('utm_source')),
+    utm_medium: clean(q.get('utm_medium')),
+    utm_campaign: clean(q.get('utm_campaign'))
+  };
+  try { sessionStorage.setItem('wkl_utm', JSON.stringify(utm)); } catch (e) {}
+  window.wklUtm = utm;
+  function track(name) {
+    var params = { page_path: location.pathname };
+    if (utm.utm_source) params.utm_source = utm.utm_source;
+    if (utm.utm_medium) params.utm_medium = utm.utm_medium;
+    if (utm.utm_campaign) params.utm_campaign = utm.utm_campaign;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: name }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  }
+  window.wklTrack = track;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) track('click_call');
+  });
+})();
+</script>
+</body></html>
