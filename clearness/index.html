@@ -203,7 +203,7 @@ h1,h2,h3{font-family:var(--serif)}
   <a class="nl" href="/#help">Get connected</a>
   <a class="nl" href="/#projects">Projects</a>
   <a class="nl" href="/clearness" aria-current="page">Clearness</a>
-  <a class="nl" href="https://clearness.whiteknightlaw.org/">ODR</a>
+  <a class="nl" href="/odr">ODR</a>
   <a class="nl" href="/#lab">How we use technology</a>
   <a class="nl" href="/#volunteer">Volunteer</a>
   <a class="nl" href="/#blog">Insights</a>
@@ -213,7 +213,7 @@ h1,h2,h3{font-family:var(--serif)}
   <div class="wk-eyebrow">Clearness · A quiet practice</div>
   <h1>Clearness for a hard decision or a dispute.</h1>
   <p>One honest, open question at a time, with room to pause. Adapted from the Quaker clearness committee. It can help you prepare for mediation or another alternative dispute resolution process. It does not decide your dispute, give legal advice, or take sides.</p>
-  <div class="wk-actions"><a class="wk-btn primary" href="#app">Start with a concern</a><a class="wk-btn" href="#adr">How this fits alternative dispute resolution</a><a class="wk-btn" href="/conflictresolution">Conflict Resolution</a><a class="wk-btn" href="https://clearness.whiteknightlaw.org/">Clearness ODR</a></div>
+  <div class="wk-actions"><a class="wk-btn primary" href="#app">Start with a concern</a><a class="wk-btn" href="#adr">How this fits alternative dispute resolution</a><a class="wk-btn" href="/conflictresolution">Conflict Resolution</a><a class="wk-btn" href="/odr">White Knight Law ODR</a></div>
 </div></section>
 <main class="wk-main">
 <div class="wrap app-wrap">
@@ -223,7 +223,7 @@ h1,h2,h3{font-family:var(--serif)}
     <h2>About</h2>
     <p>Sitting in Clearness was made by Stephen Chen as part of the work of White Knight Law Inc., a nonprofit that builds open-source tools to serve people. He makes AI that supports human judgment rather than replacing it.</p>
     <p>Questions, a correction, or a quotation we got wrong? Write to <b style="user-select:all">ai@whiteknightlaw.org</b>.</p>
-    <p><b>Where your words go.</b> What you write is kept on this device. To form each question, your words are sent through Vercel’s AI Gateway to an AI model from a company such as Google. Our code stores and logs nothing, but those companies handle what is sent to them under their own policies. So please leave out names and anything you would not want seen. “Lay this down” erases everything from this device.</p>
+    <p><b>Where your words go.</b> What you write is kept only in this tab while you use it, and is erased when you leave or refresh. To form each question, your words are sent through Vercel’s AI Gateway to an AI model from a company such as Google. Our code stores and logs nothing, but those companies handle what is sent to them under their own policies. So please leave out names and anything you would not want seen. “Lay this down” erases everything from this device.</p>
     <p>This is not a clearness committee and cannot replace one. For a weighty matter, ask your meeting.</p>
   </footer>
 </div>
@@ -281,7 +281,7 @@ h1,h2,h3{font-family:var(--serif)}
   <div><div class="wk-logo" style="margin-bottom:10px">White Knight Law<small>Outreach, Connection &amp; Follow-up</small></div>
     <p>Founded August 2026<br>501(c)(3) nonprofit · EIN 42-1827954</p>
     <p><a href="/#help">Connect me with help</a></p></div>
-  <div><h3>Programs</h3><p><a href="/#help">Victim services</a><br><a href="/#programs">Programs</a><br><a href="/clearness">Clearness</a><br><a href="https://clearness.whiteknightlaw.org/">Clearness ODR</a><br><a href="/#lab">How we use technology</a><br><a href="/#volunteer">Volunteer program</a></p></div>
+  <div><h3>Programs</h3><p><a href="/#help">Victim services</a><br><a href="/#programs">Programs</a><br><a href="/clearness">Clearness</a><br><a href="/odr">White Knight Law ODR</a><br><a href="/#lab">How we use technology</a><br><a href="/#volunteer">Volunteer program</a></p></div>
   <div><h3>More</h3><p><a href="/#blog">Insights &amp; alerts</a><br><a href="/#donate">Support</a><br><a href="/#about">About &amp; FAQ</a></p>
     <p style="font-size:.85rem">General information only; not legal advice. In an emergency, call 911.</p></div>
 </div></div>
@@ -533,6 +533,7 @@ function vStart(){
       <button class="big" data-act="mode" data-v="governance">A matter for our meeting<span>Season a hard question before business meeting</span></button>
     </div>
     <p class="plain small">This is not a clearness committee and cannot replace one. For a weighty matter, ask your meeting.</p>
+    <div><button class="link" data-act="clear-all">Clear this sitting</button></div>
     <details class="card"><summary>The hardest questions meetings carry</summary><div class="inner">
       <p class="small muted">Tap one to sit with it. These are general examples, not about any one meeting.</p>
       <div class="example-list">${GOV_EXAMPLES.map((g, i) => `<button data-act="gov-example" data-i="${i}">${esc(g)}</button>`).join("")}</div>
@@ -554,7 +555,7 @@ function vConcern(){
     <h2 tabindex="-1">${gov() ? "The matter before the meeting" : dispute() ? "The dispute" : "Your concern"}</h2>
     <div class="field">
       <label for="concern">${gov() ? "What is the meeting trying to discern?" : dispute() ? "What is the dispute, and what part of it is yours to discern?" : "What are you trying to discern?"}<span class="hint">A few lines is plenty. Leave out names and private details; an AI service reads this to form questions.</span></label>
-      <textarea id="concern" data-f="concern" rows="5">${esc(S.concern)}</textarea>
+      <textarea id="concern" data-f="concern" autocomplete="off" autocapitalize="sentences" spellcheck="true" rows="5">${esc(S.concern)}</textarea>
     </div>
     <details class="card"><summary>Or start from an example</summary><div class="inner"><div class="example-list">
       ${ex.map((t, i) => `<button data-act="use-example" data-i="${i}">${esc(t)}</button>`).join("")}</div></div></details>
@@ -591,6 +592,7 @@ function vConcern(){
       <div class="field"><label for="roundsWanted">Rounds</label><select id="roundsWanted" data-f="roundsWanted">${[1,2,3].map(v => `<option value="${v}" ${S.roundsWanted == v ? "selected" : ""}>${v}</option>`).join("")}</select></div>
     </div></details>
     <p class="plain small">Only honest, open questions will be asked. You may pass on any of them. Nothing here is shared.</p>
+    <div><button class="link" data-act="clear-all">Clear this sitting</button></div>
   </section>`;
 }
 
@@ -629,7 +631,7 @@ function vQuestion(){
     <div class="stack reveal" id="answer-area" style="text-align:left">
       <div class="field">
         <label for="answer">Your answer <span class="hint">Optional, and only you will read it. Leave it empty to just sit with the question.</span></label>
-        <textarea id="answer" rows="3">${esc(S.draftAnswer || "")}</textarea>
+        <textarea id="answer" rows="3" autocomplete="off">${esc(S.draftAnswer || "")}</textarea>
       </div>
       <div class="choices row">
         <button class="primary" data-act="answered">Continue</button>
@@ -836,11 +838,15 @@ app.addEventListener("click", async e => {
       <div class="choices row"><button class="primary" data-act="lay-yes">Yes, lay it down</button><button data-act="lay-no">Not yet</button></div>`;
   }
   else if (act === "lay-no") render();
-  else if (act === "lay-yes"){ try { localStorage.removeItem(KEY); } catch(err) {} const keep = {openMin:S.openMin, pauseSec:S.pauseSec, roundsWanted:S.roundsWanted}; S = Object.assign(fresh(), keep, {screen:"laid"}); render(); }
+  else if (act === "lay-yes"){ try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch(err) {} const keep = {openMin:S.openMin, pauseSec:S.pauseSec, roundsWanted:S.roundsWanted}; S = Object.assign(fresh(), keep, {screen:"laid"}); render(); }
+  else if (act === "clear-all"){ try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch(err) {} S = fresh(); S.concern = ""; S.context = ""; S.isExample = false; S.screen = "start"; S.rounds = []; S.quotes = null; S.affirm = null; S.queries = null; S.notes = ""; S.started = null; save(); render(); }
   else if (act === "again") go("start");
 });
 const homeBtn = document.querySelector("[data-home]"); if (homeBtn) homeBtn.addEventListener("click", () => {
   if (["start","concern","carry","laid"].includes(S.screen)) go("start");
+});
+window.addEventListener("pagehide", () => {
+  try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch(e) {}
 });
 render();
 })();
