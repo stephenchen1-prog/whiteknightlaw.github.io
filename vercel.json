@@ -1,1 +1,1 @@
-{"cleanUrls": true, "trailingSlash": false}
+{"cleanUrls":true,"trailingSlash":false,"rewrites":[{"source":"/api/committee","destination":"https://sitting-in-clearness.vercel.app/api/committee"}]}
