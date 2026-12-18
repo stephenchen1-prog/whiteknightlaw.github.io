@@ -44,6 +44,8 @@
           <div class="actions"><button id="btnOut">Sign out</button></div>
         </div>
         <div id="authForms">
+          <div class="actions" style="margin:0 0 8px"><button id="btnGoogle" class="primary">Continue with Google</button></div>
+          <p class="mut" style="margin:0 0 14px">Google sign-in will also ask permission to create files in your Google Drive — only files this app creates. Without it you can still use email and password.</p>
           <div class="actions" style="margin:0 0 10px">
             <button id="tabIn" class="primary">Sign in</button>
             <button id="tabUp">Create account</button>
@@ -107,6 +109,10 @@ if (!URL || !KEY) {
     say('', true);
   }
   $('tabIn').onclick=()=>tab('in'); $('tabUp').onclick=()=>tab('up');
+  $('btnGoogle').onclick=async ()=>{
+    const { error } = await supabase.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + '/recognition-first/account', scopes:'https://www.googleapis.com/auth/drive.file', queryParams:{ access_type:'offline', prompt:'consent' } } });
+    if (error) say(error.message,false);
+  };
   $('fSignIn').onsubmit=async (e)=>{ e.preventDefault();
     const { error } = await supabase.auth.signInWithPassword({ email:$('inEmail').value.trim(), password:$('inPass').value });
     if (error) say(error.message,false); else { say('Signed in.',true); await showSession(); }

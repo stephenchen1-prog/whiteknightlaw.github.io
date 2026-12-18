@@ -112,8 +112,10 @@
       <div class="agreement" id="agreement"></div>
       <p class="mut" id="apiNote" style="margin:12px 0 0">The agreement above is generated in the browser. Press <strong>Generate .docx + .pdf</strong> to send the terms to the hosted settlement generator (a serverless stand-in for docassemble) and download the formatted files.</p>
       <div id="apiLinks" class="result" aria-live="polite"></div>
+      <div id="driveMsg" class="result" aria-live="polite"></div>
       <div class="actions">
         <button class="primary" id="btnApi">Generate .docx + .pdf</button>
+        <button id="btnDrive">Save to Google Drive</button>
         <button id="btnTxt">Download .txt</button>
         <button id="btnPrint">Print / Save PDF</button>
         <button id="btnReset">Start over</button>
@@ -132,6 +134,7 @@
   <div class="wrap"><p class="smallprint" style="color:#9fb4d6">Published by White Knight Law Inc. as an open protocol. The commercial service is separately operated by Recognition First LLC (in formation).</p></div>
 </footer>
 
+<script src="auth-config.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -221,6 +224,42 @@
   });
   stage();
 })();
+</script>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+async function getClient(){
+  if(!window.WKL_SUPABASE_URL||!window.WKL_SUPABASE_ANON_KEY) return null;
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  return createClient(window.WKL_SUPABASE_URL, window.WKL_SUPABASE_ANON_KEY, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } });
+}
+function say(m,ok){const el=$('driveMsg'); el.textContent=m; el.className='result '+(ok?'ok':'bad');}
+$('btnDrive').addEventListener('click', async ()=>{
+  const sb = await getClient();
+  if(!sb){ say('Google sign-in is not switched on yet — the site needs its Supabase project URL and anon key in auth-config.js.',false); return; }
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){ say('Sign in with Google first. Opening the account page…',false); setTimeout(()=>location.href='account.html',1200); return; }
+  const token = session.provider_token;
+  if(!token){ say('Your Google session has expired or lacks Drive permission. Sign out and sign in with Google again on the account page.',false); return; }
+  const val = id => (($(id)&&$(id).value)||'').trim();
+  const data = {
+    app:'Recognition First (prototype)',
+    saved_at:new Date().toISOString(),
+    parties:{a:val('pAName'),b:val('pBName')},
+    terms:{summary:val('summary'),amount:val('amount'),currency:val('currency'),due_date:val('due'),sla_extension_days:val('sla'),escrow_amount:val('escAmt'),escrow_depositor:val('escBy')},
+    consent:{party_a:val('consA'),party_b:val('consB')},
+    agreement:($('agreement')&&$('agreement').textContent)||''
+  };
+  try{
+    const boundary='-------rf'+Date.now();
+    const metadata={name:'Recognition First — '+new Date().toISOString().slice(0,10)+'.json', mimeType:'application/json'};
+    const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(data,null,2)+'\r\n--'+boundary+'--';
+    const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'multipart/related; boundary='+boundary},body});
+    const out=await res.json();
+    if(!res.ok){ throw new Error(out.error&&out.error.message||('Drive returned '+res.status)); }
+    say('Saved to your Google Drive: '+out.name,true);
+  }catch(e){ say('Could not save to Google Drive: '+(e.message||e),false); }
+});
 </script>
 </body>
 </html>
