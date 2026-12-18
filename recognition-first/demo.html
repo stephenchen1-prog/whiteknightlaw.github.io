@@ -191,7 +191,7 @@
     $('step2').style.display='none';$('step3').style.display='block';$('msg2').textContent='';
     window.scrollTo&&window.scrollTo({top:$('step3').offsetTop-90,behavior:'smooth'});
   });
-  var API='https://recognition-first-settlement.vercel.app';
+  var API=(location.hostname.indexOf('whiteknightlaw.org')>=0)?'/recognition-first/api':'https://recognition-first-settlement.vercel.app/api';
   $('btnApi').addEventListener('click',function(){
     if(!state.terms){return}
     var t=state.terms;
