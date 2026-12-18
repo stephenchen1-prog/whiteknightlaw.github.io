@@ -4,8 +4,8 @@
 <base href="/recognition-first/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Research — Recognition-First Med-Arb Protocol</title>
-<meta name="description" content="Whitepaper: The Recognition-First Med-Arb Protocol — integrating Quaker discernment, deep listening and open-source architecture in commercial dispute resolution. With verified references and open verification notes.">
+<title>Research — Recognition First</title>
+<meta name="description" content="The Recognition-First Med-Arb Protocol: a short summary and the full working paper as a PDF. Quaker clearness listening, consent-based proposals, open-source software.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,141 +14,69 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap nav">
-    <a class="logo" href="index.html">Recognition First<small>Med-Arb Protocol</small></a>
+    <a class="logo" href="index.html">White Knight Law<small>Recognition-First Protocol</small></a>
     <a class="nl" href="index.html">Thesis</a>
     <a class="nl" href="research.html" aria-current="page">Research</a>
     <a class="nl" href="governance.html">Governance</a>
     <a class="nl" href="portal.html">Portal</a>
     <a class="nl" href="demo.html">Demo</a>
+    <a class="nl" href="pricing.html">Pricing</a>
+    <a class="nl" href="pilot.html">Pilot</a>
     <a class="nl" href="account.html">Account</a>
-    <a class="nl" href="https://whiteknightlaw.org/">White Knight Law ↗</a>
   </div>
 </header>
 
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Research &amp; whitepaper · v0.2 (corrected)</div>
+    <div class="eyebrow">Research &amp; whitepaper · v0.3</div>
     <h1>The Recognition-First Med-Arb Protocol</h1>
-    <p class="lede">Integrating Quaker discernment, deep listening, and open-source architecture in commercial dispute resolution.</p>
+    <p class="lede">Quaker discernment, deep listening, and open-source software in commercial dispute resolution.</p>
+    <a class="btn primary" href="assets/recognition-first-whitepaper.pdf" download>Download the full paper (PDF, 5 pages)</a>
+    <a class="btn" href="demo.html">Try the demo</a>
   </div>
 </section>
 
 <section>
   <div class="wrap sheet">
-    <div class="notice"><strong>Readers' note.</strong> This is a working paper accompanying a prototype, not a peer-reviewed study. Every quantitative claim below is either cited or explicitly labelled as a design target. Section “Verification notes” records corrections made to an earlier draft circulated internally.</div>
+    <h2>The argument in five sentences</h2>
+    <p>Commercial arbitration and evaluative mediation move toward settlement quickly, people do not feel heard, and the working relationship is gone by the time an agreement is signed. This protocol puts a listening stage first: each side writes an account, the other side writes a summary of it, and the author confirms the summary is accurate before any proposal about money is made. It takes the question-only discipline of the Quaker clearness committee and the consent vocabulary of the Quaker meeting for business, and it builds on transformative mediation (Bush and Folger, 2005). The prototype is a fork of Loomio joined to docassemble for document assembly. The paper also states the claim that still needs testing, the paradox of deliberate pace: time spent listening at the start may reduce the total time and cost of a case.</p>
 
-    <h2>Abstract</h2>
-    <p>Legacy commercial arbitration and evaluative mediation prioritise speed-to-bargaining over relational understanding. The result is costly discovery, hardened positions, and commercial relationships that do not survive the process. This paper introduces a <strong>Recognition-First Med-Arb Protocol</strong> adapted from two distinct Quaker practices — clearness-committee listening and business-meeting unity — and grounded in Transformative Mediation theory (Bush &amp; Folger, 2005). The protocol modifies open-source consensus software (a Loomio fork) and pairs it with automated document assembly (docassemble) so that a structured deep-listening phase is enforced <em>by the software</em> before financial negotiation opens. The paper also states the central claim that still requires testing — the “paradox of deliberate pace”: deliberate time spent listening at intake may reduce total resolution time and cost by preventing protracted discovery and post-settlement fallout.</p>
-
-    <h2 id="clearness">Relationship to the clearness committee</h2>
-    <div class="notice">
-      <p style="margin-top:0"><strong>What this is.</strong> A two-party, commercial med-arb process that borrows the clearness committee's question-only listening discipline, and the business meeting's consent vocabulary, for negotiation.</p>
-      <p><strong>What it is not.</strong> It is not a clearness committee and cannot replace one. A clearness committee is a group of Friends, convened at the request of one focus person and held under the care of a Monthly Meeting, who help that person discern a leading — questions only, no advice, grounded in worship, with no outcome the committee decides for them. Recognition First has two parties, money, a settlement agreement, software that gates the process, and no Meeting oversight. It does not claim spiritual discernment, and no AI here sits as a committee.</p>
-      <p style="margin-bottom:0"><strong>How we say it.</strong> “Adapted from the Quaker clearness committee” and “built on Quaker listening practice” are accurate. “The clearness committee for the modern era”, “a digital clearness committee” or any wording implying Quaker endorsement is not. Where the commercial process uses “Concern”, a Friend hears a leading — so this page's consent label is being renamed “Needs refinement” to leave that word to the tradition.</p>
-    </div>
-
-    <h2>1. Theoretical foundation</h2>
-    <p>Quaker practice treats speech as secondary to listening for the truth in the other person. Modern negotiation research points in a compatible direction: when a speaker experiences high-quality listening — attention, empathy, non-judgment — defensive processing drops and the speaker's attitude becomes less extreme (Itzchakov, Kluger, &amp; Castro, 2017). Four Quaker-derived practices carry into the protocol:</p>
-    <ol>
-      <li><strong>Deep, uninterrupted listening.</strong> Parties are asked to understand before they are asked to be understood. The platform makes that sequence procedural rather than aspirational.</li>
-      <li><strong>Discernment over debate.</strong> Instead of cross-examination, parties ask open, non-leading questions and separate what they need from what they demand.</li>
-      <li><strong>Seeking unity.</strong> This comes from Quaker <em>business</em> meetings, not from the clearness committee. Proposals are not voted up or down. Each party signals <em>Unity / Agree</em>, <em>Stand Aside</em> (consent with a recorded reservation), or <em>Needs refinement</em> (formerly &ldquo;Concern&rdquo;, a word reserved for its Quaker use).</li>
-      <li><strong>Empowerment and recognition.</strong> In transformative mediation, parties' capacity to make their own decisions is as important as the settlement itself (Bush &amp; Folger, 2005).</li>
-    </ol>
-    <p>The largest longitudinal field test of transformative mediation in the United States is the Postal Service's REDRESS programme. It used a transformative model by design; national exit surveys reported that over 90% of both complainants and supervisors were satisfied with the process, and the programme has been associated with a reported 17% annual decrease in formal EEO complaints after nationwide implementation (Bingham, 2012; Bingham, 2010; Programme on Negotiation summary). These are process-satisfaction and case-volume results, not proof that a mediation-first protocol always saves money — a distinction an earlier draft of this paper blurred.</p>
-
-    <h2 id="paradox">2. The paradox of deliberate pace</h2>
-    <p>The objection from commercial litigators is predictable: mandatory deep listening slows the first days of a dispute. The protocol's hypothesis is that it shortens the whole. Three mechanisms:</p>
+    <h2>What the evidence supports, and what it does not</h2>
     <ul>
-      <li><strong>Front-loaded listening can prevent back-loaded discovery.</strong> If the parties define the dispute clearly at intake, the factual issues in dispute shrink. Design target: 7–14 days.</li>
-      <li><strong>Consent-based settlements travel better.</strong> Agreements co-authored after recognition are hypothesised to be more durable than settlements extracted under evaluative pressure — lower default and re-litigation rates.</li>
-      <li><strong>Narrowing deadlock.</strong> If the parties do not settle fully, the listening phase should isolate one stipulated issue for an expedited, documents-only proceeding.</li>
+      <li><strong>Established:</strong> arbitration takes a long time and costs a lot. The LCIA's 2015 analysis found a median of 16 months to a final award; in the 2015 Queen Mary / White &amp; Case survey, more than 68% of respondents named cost as a criticism.</li>
+      <li><strong>Established:</strong> early ADR can shorten disputes. One widely cited estimate puts savings at about 88 hours and six months of litigation time per case (Bingham et al., 2009).</li>
+      <li><strong>Established:</strong> high-quality listening reduces defensive processing and makes attitudes less extreme (Itzchakov, Kluger and Castro, 2017).</li>
+      <li><strong>Not established:</strong> that a 7 to 14 day listening stage causes shorter total resolutions for commercial disputes, at what cost, or for which disputes. That is what a pilot has to test.</li>
     </ul>
-    <p><strong>What is established.</strong> Long arbitration timelines and cost are well documented. The LCIA's 2015 analysis found a median duration of 16 months for arbitrations that reached a final award (January 2013–June 2015). In the 2015 Queen Mary / White &amp; Case international arbitration survey, cost was the most-cited criticism of arbitration, and a majority of respondents identified it as a concern. Early ADR can reduce public-sector staff time; one widely cited estimate puts savings at about 88 hours and six months of litigation time per case (Bingham et al., 2009).</p>
-    <p><strong>What is not yet established.</strong> That a 7–14 day listening stage <em>causes</em> shorter total resolutions for commercial disputes, at what cost, and for which kinds of disputes. That is the pilot's job. The chart below shows the design contrast, not a measured result.</p>
 
-    <svg class="chart" viewBox="0 0 900 300" role="img" aria-label="Chart comparing a legacy arbitration timeline of about 16 months with the recognition-first design target of about 3 weeks.">
-      <text x="20" y="30" font-family="Public Sans,sans-serif" font-size="13" font-weight="700" fill="#14213a">TIMELINE COMPARISON — ILLUSTRATIVE, NOT TO THE SAME SCALE</text>
-      <text x="20" y="66" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#14213a">Legacy arbitration</text>
-      <text x="20" y="84" font-family="Public Sans,sans-serif" font-size="12" fill="#4b5568">LCIA median to final award: 16 months (2015 analysis)</text>
-      <rect x="20" y="96" width="140" height="34" fill="#12294d"></rect>
-      <rect x="160" y="96" width="540" height="34" fill="#1b3a66"></rect>
-      <rect x="700" y="96" width="160" height="34" fill="#12294d"></rect>
-      <text x="30" y="118" font-family="Public Sans,sans-serif" font-size="12" fill="#fff">Demand &amp; pleadings</text>
-      <text x="170" y="118" font-family="Public Sans,sans-serif" font-size="12" fill="#fff">Discovery, motions, hearing — the bulk of the time</text>
-      <text x="710" y="118" font-family="Public Sans,sans-serif" font-size="12" fill="#fff">Award</text>
+    <h2>What this is, and what it is not</h2>
+    <p>It is a two-party commercial med-arb process adapted from the Quaker clearness committee and the meeting for business. It is not a clearness committee and cannot replace one. A clearness committee is a group of Friends, convened at the request of one person under a Monthly Meeting's care, who ask open questions and offer no advice. No claim of spiritual discernment is made, and no AI sits as a committee. In the prototype the consent label "Concern" was renamed "Needs refinement", so the Quaker word keeps its proper meaning.</p>
 
-      <text x="20" y="172" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#14213a">Recognition-first (design target)</text>
-      <text x="20" y="190" font-family="Public Sans,sans-serif" font-size="12" fill="#4b5568">Proposed: ~3 weeks from intake to signed agreement — to be tested</text>
-      <rect x="20" y="202" width="420" height="34" fill="#c5a880"></rect>
-      <rect x="440" y="202" width="260" height="34" fill="#8a6d3b"></rect>
-      <rect x="700" y="202" width="160" height="34" fill="#12294d"></rect>
-      <text x="30" y="224" font-family="Public Sans,sans-serif" font-size="12" fill="#12294d">Deep listening &amp; discernment (target 7–14 days)</text>
-      <text x="450" y="224" font-family="Public Sans,sans-serif" font-size="12" fill="#fff">Crystallize &amp; assemble</text>
-      <text x="710" y="224" font-family="Public Sans,sans-serif" font-size="12" fill="#fff">Settlement</text>
+    <h2>The full paper</h2>
+    <p>The complete working paper (about 1,600 words, 5 pages, with references and a revision note) is a PDF:</p>
+    <p><a class="btn dark" href="assets/recognition-first-whitepaper.pdf" download>Download the full paper (PDF)</a></p>
+    <p class="cite">Chen, S. (2026). <em>The Recognition-First Med-Arb Protocol: Quaker listening, open-source software, and commercial dispute resolution</em> (Working paper v0.3). White Knight Law Inc.</p>
+    <p class="mut">Corrections and sources are recorded in the paper's revision note. Write to <a href="mailto:ai@whiteknightlaw.org">ai@whiteknightlaw.org</a>.</p>
 
-      <text x="20" y="272" font-family="Public Sans,sans-serif" font-size="11" fill="#4b5568">Sources: LCIA (2015); Queen Mary / White &amp; Case (2015); Bingham (2012). The protocol bars are design targets, not measurements.</text>
-    </svg>
-
-    <h2>3. Open-source architecture</h2>
-    <p>The protocol is operationalised by forking <strong>Loomio</strong> (Ruby on Rails, Vue.js) as the listening and discernment engine and connecting it to <strong>docassemble</strong> (Python, Flask) as the document-assembly and legal-finalisation engine.</p>
-    <div class="table-scroll">
-    <table class="simple">
-      <thead><tr><th>Modification</th><th>What it does</th><th>Where it lives</th></tr></thead>
-      <tbody>
-        <tr><td>Case stage</td><td><code>deep_listening → discernment_proposals → legal_crystallization</code>. Prevents proposals before recognition.</td><td>Rails migration + Discussion model</td></tr>
-        <tr><td>Reflective verification loop</td><td>Narrative → reflection → author confirms accuracy. Both directions required before the gate opens.</td><td>Recognition statements table + API controller</td></tr>
-        <tr><td>Consent labels (from Quaker business practice)</td><td>Unity / Agree, Stand Aside, Needs refinement replace binary voting.</td><td>Poll stance presentation</td></tr>
-        <tr><td>Webhook</td><td>On unity, POST the agreed terms to docassemble; failure never blocks the poll.</td><td>Poll-passed event + Net::HTTP service</td></tr>
-        <tr><td>Settlement agreement</td><td>docassemble interview compiles the agreed terms into a .docx/.pdf agreement.</td><td>docassemble interview + local Flask receiver</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <h2>4. References</h2>
-    <ol class="refs" id="refs">
-      <li>Bingham, L. B. (2012). Transformative Mediation at the United States Postal Service. <em>Negotiation and Conflict Management Research, 5</em>(4), 354–366. <a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1750-4716.2012.00112.x">doi:10.1111/j.1750-4716.2012.00112.x</a></li>
-      <li>Bingham, L. B. (2010). Mediation in employment and creeping legalism: Implications for dispute systems design. <em>Journal of Dispute Resolution, 2010</em>(1). <a href="https://scholarship.law.missouri.edu/jdr/vol2010/iss1/7/">Missouri Law Scholarship Repository</a></li>
-      <li>Bingham, L. B., Hallberlin, C. J., Walker, D. A., &amp; Chung, W. T. (2009). Dispute system design and justice in employment dispute resolution: Mediation at the workplace. <em>Harvard Negotiation Law Review, 14</em>, 1–37. (Time-savings estimate as summarised by The World Bank, <em>Viewpoint</em> 329, “Setting out of court.”)</li>
-      <li>Bush, R. A. B., &amp; Folger, J. P. (2005). <em>The Promise of Mediation: The Transformative Approach to Conflict</em> (2nd ed.). Jossey-Bass.</li>
-      <li>Fisher, R., Ury, W., &amp; Patton, B. (2011). <em>Getting to Yes: Negotiating Agreement Without Giving In</em> (3rd ed.). Penguin Books.</li>
-      <li>Itzchakov, G., Kluger, A. N., &amp; Castro, D. R. (2017). I am aware of my inconsistencies but can tolerate them: The effect of high quality listening on speakers' attitude ambivalence. <em>Personality and Social Psychology Bulletin, 43</em>(1), 105–120. <a href="https://doi.org/10.1177/0146167216673348">doi:10.1177/0146167216673348</a></li>
-      <li>London Court of International Arbitration. (2015). <em>LCIA releases costs and duration data</em> (analysis of cases with a final award, 1 January 2013 – 15 June 2015). <a href="https://www.lcia.org/media/download.aspx?MediaId=528">lcia.org</a></li>
-      <li>Queen Mary University of London &amp; White &amp; Case. (2015). <em>2015 International Arbitration Survey: Improvements and Innovations in International Arbitration</em>. <a href="https://www.whitecase.com/insight-our-thinking/2015-international-arbitration-survey">whitecase.com</a></li>
-      <li>Winslade, J., &amp; Monk, G. (2000). <em>Narrative Mediation: A New Approach to Conflict Resolution</em>. Jossey-Bass.</li>
-      <li>Palmer, P. J. (2004). <em>A Hidden Wholeness: The Journey Toward an Undivided Life</em>. Jossey-Bass. (Clearness committees.)</li>
-      <li>Britain Yearly Meeting. <em>Quaker Faith &amp; Practice</em>, 12.22–12.25 (clearness committees).</li>
-      <li>National Conference of Commissioners on Uniform State Laws. (2001, amended 2003). <em>Uniform Mediation Act</em>. See Governance page for adoption status.</li>
-      <li>Federal Arbitration Act, 9 U.S.C. §§ 1–16; Convention on the Recognition and Enforcement of Foreign Arbitral Awards (New York, 1958).</li>
+    <h2>Selected references</h2>
+    <ol class="refs">
+      <li>Bingham, L. B. (2012). Transformative Mediation at the United States Postal Service. <em>Negotiation and Conflict Management Research, 5</em>(4), 354–366.</li>
+      <li>Bush, R. A. B., &amp; Folger, J. P. (2005). <em>The Promise of Mediation</em> (2nd ed.). Jossey-Bass.</li>
+      <li>Itzchakov, G., Kluger, A. N., &amp; Castro, D. R. (2017). I am aware of my inconsistencies but can tolerate them: The effect of high quality listening on speakers' attitude ambivalence. <em>Personality and Social Psychology Bulletin, 43</em>(1), 105–120.</li>
+      <li>London Court of International Arbitration. (2015). <em>LCIA releases costs and duration data</em>.</li>
+      <li>Queen Mary University of London &amp; White &amp; Case. (2015). <em>2015 International Arbitration Survey</em>.</li>
     </ol>
-
-    <h2>Verification notes</h2>
-    <div class="notice">
-      <p style="margin-top:0"><strong>Corrections from the earlier draft.</strong></p>
-      <ul>
-        <li><strong>Itzchakov et al. (2017) citation fixed.</strong> The earlier draft gave the title as “Listening to Understand…” — the paper's actual title is “I am aware of my inconsistencies but can tolerate them: The effect of high quality listening on speakers' attitude ambivalence.” The finding is about reduced defensiveness, greater awareness of one's own contradictions, and less extreme attitudes — not a finding about “defensive threat responses subside.”</li>
-        <li><strong>REDRESS results restated.</strong> The earlier draft claimed “significantly higher rates of durable agreement and relational repair.” The published evidence supports high process satisfaction and a reported 17% annual drop in formal complaints; the stronger durability claim is not established by the sources read and has been removed.</li>
-        <li><strong>“Empirical data proves the opposite” removed.</strong> The paradox of deliberate pace is stated as a hypothesis with named mechanisms and proposed measures, not as a proven law.</li>
-        <li><strong>“12 to 18 months” and “7 to 14 days” labelled.</strong> The first is consistent with institutional data but is institution-specific (LCIA median was 16 months); the second is a protocol design target.</li>
-        <li><strong>Uniform Mediation Act.</strong> It is a model act, not a federal statute; adoption varies by state. New York does not currently have a statewide mediation-confidentiality statute; the UMA has been proposed there (2008, and again in the 2025 CPLR committee report). The Governance page states this rather than claiming “compliance.”</li>
-      </ul>
-      <p style="margin-bottom:0">This note is itself part of the record. If you find a source we have misstated, write to <a href="mailto:ai@whiteknightlaw.org">ai@whiteknightlaw.org</a>.</p>
-    </div>
-
-    <h2>Suggested citation</h2>
-    <p class="cite">Chen, S. (2026). <em>The Recognition-First Med-Arb Protocol: Integrating Quaker Discernment, Deep Listening, and Open-Source Architecture in Commercial Dispute Resolution</em> (Working paper v0.2). White Knight Law Inc.</p>
   </div>
 </section>
 </main>
 
 <footer class="site">
   <div class="wrap cols">
-    <div><strong>Recognition First</strong> · Med-Arb Protocol<br><span class="smallprint" style="color:#9fb4d6">Adapted from the Quaker clearness committee · built on White Knight Law's open protocol · prototype</span></div>
-    <div><a href="index.html">Thesis</a> · <a href="research.html">Research</a> · <a href="governance.html">Governance</a> · <a href="portal.html">Portal</a></div>
+    <div><strong>White Knight Law</strong> · Recognition-First Med-Arb Protocol<br><span class="smallprint" style="color:#9fb4d6">Adapted from the Quaker clearness committee · open protocol · prototype</span></div>
+    <div><a href="index.html">Thesis</a> · <a href="research.html">Research</a> · <a href="governance.html">Governance</a> · <a href="portal.html">Portal</a> · <a href="demo.html">Demo</a> · <a href="pricing.html">Pricing</a> · <a href="pilot.html">Pilot</a></div>
   </div>
-  <div class="wrap"><p class="smallprint" style="color:#9fb4d6">General information only; not legal advice. No attorney-client relationship. This is a prototype and is not yet accepting live disputes.</p></div>
-  <div class="wrap"><p class="smallprint" style="color:#9fb4d6">Published by White Knight Law Inc. as an open protocol. The commercial service is separately operated by Recognition First LLC (in formation).</p></div>
+  <div class="wrap"><p class="smallprint" style="color:#9fb4d6">General information only; not legal advice. This prototype is not yet accepting live disputes.</p></div>
 </footer>
 </body>
 </html>
