@@ -28,7 +28,7 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Live application · local prototype</div>
+    <div class="eyebrow">Live application · hosted prototype</div>
     <h1>Open the prototype.</h1>
     <p class="lede">The Recognition-First process is split across two services: a Loomio fork that gates proposals behind mutual recognition, and a settlement generator that compiles agreed terms into a document.</p>
   </div>
@@ -40,14 +40,14 @@
       <div class="card">
         <div class="eyebrow">Portal</div><h3>Recognition-First process</h3>
         <p class="mut">Loomio fork, branch <code>recognition-gate</code> — state machine, narrative/reflection endpoints, consent labels, unity webhook.</p>
-        <p><span class="pill local">local</span></p>
+        <p><span class="pill local">code ready · not hosted</span></p>
         <p class="mut">Run instructions: see <code>loomio-fork/RECOGNITION_GATE.md</code>.</p>
       </div>
       <div class="card">
         <div class="eyebrow">Documents</div><h3>Settlement generator</h3>
         <p class="mut">Flask receiver implementing the docassemble webhook contract using the same interview terms and .docx template.</p>
-        <p><span class="pill local">local</span></p>
-        <p class="mut">Hosted serverless: <a href="https://recognition-first-settlement.vercel.app/api/health">recognition-first-settlement.vercel.app</a> — the demo calls it to build .docx/.pdf. Local <code>receiver.py</code> mirrors the same contract.</p>
+        <p><span class="pill live">hosted</span></p>
+        <p class="mut">Hosted serverless under this site: <a href="api/health">whiteknightlaw.org/recognition-first/api/health</a> — the demo calls it to build .docx/.pdf. Local <code>receiver.py</code> mirrors the same contract.</p>
         <p class="mut">Start: <code>python3 docassemble/receiver.py</code></p>
       </div>
       <div class="card">
@@ -72,21 +72,21 @@
       <thead><tr><th>Piece</th><th>State</th><th>Where</th></tr></thead>
       <tbody>
         <tr><td>Deep-listening gate &amp; state machine</td><td><span class="pill live">implemented</span> tested at the logic layer</td><td><code>loomio-fork</code> (branch <code>recognition-gate</code>)</td></tr>
-        <tr><td>Webhook receiver + settlement .docx/.pdf</td><td><span class="pill live">implemented</span> pytest passing</td><td><code>docassemble/receiver.py</code></td></tr>
+        <tr><td>Webhook receiver + settlement .docx/.pdf</td><td><span class="pill live">implemented</span> pytest passing; hosted serverless</td><td><code>docassemble/receiver.py</code> + <code>/recognition-first/api</code></td></tr>
         <tr><td>This cited website</td><td><span class="pill live">built</span></td><td><code>site/</code></td></tr>
-        <tr><td>Full Loomio instance booted with Postgres</td><td><span class="pill local">not run here</span></td><td>run per <code>loomio-fork/DEVSETUP.md</code></td></tr>
-        <tr><td>docassemble server (jhpyle/docassemble)</td><td><span class="pill local">stand-in only</span></td><td><code>docassemble/README.md</code></td></tr>
-        <tr><td>Production hosting, auth, encryption at rest</td><td><span class="pill local">not done</span></td><td>—</td></tr>
+        <tr><td>Full Loomio instance booted with Postgres</td><td><span class="pill local">code ready · not hosted</span></td><td>run per <code>loomio-fork/DEVSETUP.md</code></td></tr>
+        <tr><td>docassemble server (jhpyle/docassemble)</td><td><span class="pill local">serverless stand-in live</span></td><td><code>docassemble/README.md</code></td></tr>
+        <tr><td>Hosting, accounts, encryption at rest</td><td><span class="pill live">site + API live</span> · accounts built, off until configured · encryption not done</td><td><code>account.html</code> · <code>auth-config.js</code></td></tr>
       </tbody>
     </table>
     </div>
-    <div class="notice"><strong>No live disputes.</strong> The demo database has fixture accounts with known passwords. Do not enter anything you would not want read. This is review-grade software, not a service.</div>
+    <div class="notice"><strong>No live disputes.</strong> The demo keeps your sitting in your browser only. Do not enter anything you would not want read. This is review-grade software, not a service.</div>
   </div>
 </section>
 
 <section>
   <div class="wrap sheet">
-    <h2>API surface (local build)</h2>
+    <h2>API surface</h2>
     <pre><code># Loomio fork — branch recognition-gate (JSON, authenticated like Loomio's API)
 POST /api/v1/discussions/:discussion_id/recognition/narratives
 POST /api/v1/discussions/:discussion_id/recognition/reflections
