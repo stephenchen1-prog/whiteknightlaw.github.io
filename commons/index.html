@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="description" content="A free, plain-language organizer for small disputes. Not legal advice, not a court."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Commons: a courtroom of the future (concept)</title>
+<style>
+:root{--bg:#fbfbfd;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--card:#fff;--soft:#f5f5f7}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--ink:#f5f5f7;--mute:#a1a1a6;--line:#38383a;--card:#1c1c1e;--soft:#111}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.hero{text-align:center;padding:72px 0 36px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px}
+.lead{font-size:clamp(18px,2.4vw,24px);line-height:1.3;color:var(--mute);max-width:720px;margin:0 auto}
+.tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:980px;padding:3px 12px;margin-bottom:16px}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;justify-content:center;flex-wrap:wrap}
+.steps button{font:inherit;font-size:15px;background:var(--soft);color:var(--ink);border:0;border-radius:980px;padding:10px 18px;cursor:pointer}
+.steps button.on{background:var(--blue);color:#fff}
+.steps button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.stage{background:var(--card);border-radius:24px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:36px;margin:22px 0}
+.stage h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:22px}
+.cols h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.cols p{margin:0}
+.table{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{background:var(--soft);border-radius:980px;padding:8px 16px;font-size:15px}
+.chip.h{outline:2px solid var(--blue)}
+.band{background:var(--soft);padding:48px 0;margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border-radius:20px;padding:24px}.card b{display:block;font-size:19px;margin-bottom:4px}
+footer{padding:28px 0;color:var(--mute);font-size:12px}
+</style><meta name="theme-color" content="#fbfbfd"><style id="polish">
+html{scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg,#fff) 72%,transparent);border-bottom:1px solid var(--line,#d2d2d7)}
+.card{transition:transform .2s ease}@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}.rv.in{opacity:1;transform:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0071e3;outline-offset:2px;border-radius:6px}
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:#0071e3;z-index:60}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:70;border-radius:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.card{transition:none}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><span id="main"></span>
+<div class="wrap">
+<div class="hero"><span class="tag">Concept for review. Not a court, not legal advice, not live.</span>
+<h1>The Commons.</h1>
+<p class="lead">A courtroom of the future has no bench. It is a round table, open any hour, where people find clarity, get ready, talk, and, only if they must, hand the matter to a court.</p></div>
+
+<div class="steps" id="steps" role="tablist"></div>
+<div class="stage" id="stage" aria-live="polite"></div>
+</div>
+
+<div class="band"><div class="wrap">
+<h2 style="font-size:32px;letter-spacing:-.02em;margin:0">What makes it different</h2>
+<div class="grid">
+<div class="card"><b>People first, software second</b>Software organizes and asks. Humans listen, mediate and decide. No AI judge.</div>
+<div class="card"><b>The round table</b>Everyone is invited into the same room, with the same plain language. No login for the invited party; phone, text and mail work too.</div>
+<div class="card"><b>Silence built in</b>One honest question at a time, then quiet. Time-boxed steps. Cooling-off before any message sends.</div>
+<div class="card"><b>Your file travels with you</b>The one-page record goes with you to a mediator, clinic or court. You decide who sees it.</div>
+<div class="card"><b>Open numbers</b>Publish how many matters resolve at each step, like the BC tribunal does, so the public can check.</div>
+<div class="card"><b>Experts where it counts</b>Commercial matters (contracts, arbitration clauses, damages, deadlines, enforcement) need licensed professionals. The tool prepares and refers; it does not decide or advise.</div>
+<div class="card"><b>Safe exits</b>Safety screen at the start. Abuse or threats go to human help, not the tool. Any step can end in a referral to a licensed attorney.</div>
+</div>
+<p class="lead" style="margin:28px 0 0;text-align:left;font-size:17px">Built on a proven shape. British Columbia's Civil Resolution Tribunal runs four stages (information, negotiation, facilitation, decision); its site reports 334,702 free Solution Explorer sessions and 22,687 disputes withdrawn or resolved by consent out of 50,332 closed. Source: civilresolutionbc.ca, cumulative figures.</p>
+</div></div>
+<div class="wrap"><div class="stage"><h2>Built on research.</h2><p class="lead" style="margin:0;text-align:left;font-size:17px">Design rules come from studies of online courts and tribunals: the BC Civil Resolution Tribunal; the Civil Justice Council ODR report (England and Wales, 2015); RAND (2021); the Harvard Access to Justice Lab; the University of Arizona usability study of Utah's platform; IAALS on self-represented litigants (2016); Pew (2019). Findings are summarized from excerpts and are being checked against the full papers. [HOLD before publishing.]</p></div></div>
+<div class="wrap"><footer>Concept illustration. The Commons is not a court or tribunal and does not give legal advice. Clearness Circles are not mediation. Figures are from the sources named and should be re-checked before public use.</footer></div>
+
+<script>
+const S=[
+{n:"1  Clear",t:"Find your footing.",d:"You answer one honest question at a time, with silence between, or sit with trained volunteers in a Clearness Circle.",who:["You","Circle volunteers (human)","Convener (human)"],h:[0,1,2],tool:"Sitting in Clearness tool; safety screen; Prep Checklist",out:"You know what matters and what you can accept."},
+{n:"2  Prepare",t:"Put it on one page.",d:"The Prep Pass organizes your facts, dates and documents into a single record that you own.",who:["You","Records assistant (software)"],h:[0,3],tool:"Prep Pass; Litigation-Ready File add-on",out:"A one-page plan and a clean file."},
+{n:"3  Talk",t:"Invite the other person to the table.",d:"A calm, structured conversation with a cooling-off pause. The other person joins by link, text or letter, with no account.",who:["You","The other person","Facilitation prompts (software)"],h:[0,4],tool:"Structured negotiation; agreement drafter (a template, not legal advice)",out:"Most matters can end here, in a written agreement."},
+{n:"4  Facilitate",t:"Bring in a human neutral.",d:"A community mediator helps when talking stalls. Free or low cost through partner centers.",who:["You","The other person","Community mediator (human)"],h:[0,4,5],tool:"Referral to community dispute centers and partner mediators at cost",out:"A mediated agreement."},
+{n:"5  Decide or refer",t:"When the table is not enough.",d:"Hand the file to a licensed attorney, a clinic, small claims or arbitration. Your record goes with you.",who:["You","Attorney or clinic (human)","Court or arbitrator (human)"],h:[0,6,7],tool:"Referral partners; portable file",out:"A decision made by people, with your record ready."}
+];
+const st=document.getElementById('steps'),box=document.getElementById('stage');
+function show(i){[...st.children].forEach((b,j)=>b.classList.toggle('on',i===j));const s=S[i];
+ box.innerHTML=`<h2>${s.t}</h2><p class="lead" style="margin:0;text-align:left;font-size:19px">${s.d}</p>
+ <div class="table">${s.who.map(w=>`<span class="chip h">${w}</span>`).join('')}</div>
+ <div class="cols"><div><h3>Tool</h3><p>${s.tool}</p></div><div><h3>Outcome</h3><p>${s.out}</p></div></div>`}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.setAttribute('role','tab');b.onclick=()=>show(i);st.appendChild(b)});show(0);
+</script><div style="max-width:980px;margin:24px auto;padding:0 22px 40px;font:12px/1.5 -apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif;color:#6e6e73" id="notices"><b>Important notices</b><ol style="padding-left:18px"><li>Not a law firm and no attorney-client relationship. Nothing here is legal advice. Talk to a licensed attorney about your situation.</li><li>Not a court, tribunal, arbitration or mediation. A Clearness Circle is a way to find your own clarity. It is not mediation and no one decides your dispute.</li><li>Not confidential or privileged. What you type or say may not be protected and could be requested in a legal case. Do not share anything you would not want others to read.</li><li>AI notice. Some questions are generated by an AI model, and your text may be sent to an AI service to do so. No AI makes decisions about your matter. A human leads every circle.</li><li>No guarantee. We cannot promise any result, payment, savings or settlement. Statistics come from the sources named, some are vendor surveys, and they may be out of date or not apply to you.</li><li>Prices and comparisons come from published schedules checked on the date shown and may change. We are not affiliated with AAA, JAMS, CEDR or any other provider named.</li><li>Safety. If you are in danger or facing threats or abuse, contact emergency services. This tool is not for emergencies.</li><li>Forms and templates are general and may not fit your state or facts. Deadlines and rules vary by place.</li><li>Relationship notice. White Knight Law is a nonprofit. Any paid service is run separately by Halcyon LLC. Related-party arrangements are subject to board approval.</li><li>Research summaries are drawn from excerpts and are being checked against the full papers. Not for public use until verified.</li><li>Legal help comes only from our partner law clinic, not from us. We help you get organized and follow up.</li></ol></div><div id="pbar"></div><script id="polishjs">
+(function(){var b=document.getElementById('pbar');addEventListener('scroll',function(){var h=document.documentElement;b.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('section .wrap>*,.card');els.forEach(function(e){e.classList.add('rv')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});
+if(!rm){document.querySelectorAll('.num').forEach(function(n){var m=n.textContent.trim().match(/^(\D*)(\d[\d,]*)(\D*)$/);if(!m||/ in /.test(n.textContent))return;var end=parseInt(m[2].replace(/,/g,''),10),done=false;
+var o=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-p,3)));n.textContent=m[1]+v.toLocaleString('en-US')+m[3];if(p<1)requestAnimationFrame(f)})(t0)}});o.observe(n)})}
+})();</script></body></html>
