@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recognition-First Med-Arb Protocol — White Knight Law</title>
+<meta name="description" content="A Quaker-grounded, open-source protocol for commercial dispute resolution: deep listening before financial negotiation, with a working Loomio and docassemble prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">White Knight Law<small>Recognition-First Protocol</small></a>
+    <a class="nl" href="index.html" aria-current="page">Thesis</a>
+    <a class="nl" href="research.html">Research</a>
+    <a class="nl" href="governance.html">Governance</a>
+    <a class="nl" href="portal.html">Portal</a>
+    <a class="nl" href="demo.html">Demo</a>
+    <a class="nl" href="https://whiteknightlaw.org/">White Knight Law ↗</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Recognition-First Med-Arb Protocol · working prototype</div>
+    <h1>Resolve the dispute.<br>Keep the relationship.</h1>
+    <p class="lede">A commercial dispute process that makes both sides feel genuinely heard before money is named. Adapted from the Quaker clearness committee and grounded in transformative mediation, running on an open-source Loomio fork and docassemble.</p>
+    <a class="btn primary" href="demo.html">Try the demo</a>
+    <a class="btn" href="research.html">Read the whitepaper</a>
+    <p class="smallprint" style="color:#a9c2e6">Prototype status. No live disputes. General information only — not legal advice.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The problem</div>
+    <h2>Legacy arbitration treats conflict as a bill.</h2>
+    <div class="grid three">
+      <div class="card"><div class="stat">16 months<small>Median time to final award in LCIA arbitrations reaching an award (Jan 2013 – Jun 2015). <a href="research.html#refs">LCIA, 2015</a></small></div></div>
+      <div class="card"><div class="stat">&gt;68%<small>Of users surveyed named cost as a concern in international arbitration. <a href="research.html#refs">Queen Mary / White &amp; Case, 2015</a></small></div></div>
+      <div class="card"><div class="stat">17%<small>Annual drop in formal USPS EEO complaints once the REDRESS mediation programme was implemented nationwide. <a href="research.html#refs">Bingham &amp; Pitts, 2010</a></small></div></div>
+    </div>
+    <p class="mut" style="margin-top:18px">Demands are filed in days; discovery and motions run for months. Parties harden, relationships die, and the settlement has to be policed afterwards. Speed-to-bargaining is fast at the start and slow everywhere else.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">The protocol</div>
+    <h2>Three stages. Money stays locked until listening is real.</h2>
+    <ol class="steps">
+      <li>
+        <h3>Deep listening <span class="pill local">gated</span></h3>
+        <p>Party A posts an Impact &amp; Needs Narrative. Party B responds with a Reflective Summary — a summary, not a rebuttal. Party A confirms the reflection is accurate. Then the roles reverse. Proposals are blocked by the platform until both confirmations exist.</p>
+      </li>
+      <li>
+        <h3>Discernment</h3>
+        <p>Proposals open. Each side marks a proposal <strong>Unity / Agree</strong>, <strong>Stand Aside</strong>, or <strong>Needs refinement</strong>. A &ldquo;Needs refinement&rdquo; sends the proposal back for revision without killing it. (The word &ldquo;Concern&rdquo; is reserved for its Quaker use.) The record shows every holdout, numbered and kept.</p>
+      </li>
+      <li>
+        <h3>Legal crystallization</h3>
+        <p>When the proposal reaches unity, a webhook carries the agreed terms to docassemble, which assembles a Commercial Settlement Agreement — and, where the parties have agreed to arbitrate, an arbitral consent award under the FAA and the New York Convention.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Try the gate</div>
+    <h2>The Deep-Listening Gate, live preview.</h2>
+    <p class="lede">This is the state machine the Loomio fork enforces server-side. Tick the confirmations to unlock proposals — nothing leaves your browser.</p>
+    <div class="gate" id="gate">
+      <p style="margin-top:0"><strong>Stage 1 — Deep listening.</strong> Neither party can post a dollar figure yet.</p>
+      <div class="lock">
+        <span aria-hidden="true">🔒</span>
+        <div><strong>Proposals are locked until mutual recognition is verified.</strong><br><span class="mut">POST /api/v1/proposals → 403 Forbidden while <code>case_stage = deep_listening</code>.</span></div>
+      </div>
+      <div class="check"><input type="checkbox" id="c1"><label for="c1"><strong>Party A</strong> posted an Impact &amp; Needs Narrative.</label></div>
+      <div class="check"><input type="checkbox" id="c2"><label for="c2"><strong>Party B</strong> posted a Reflective Summary of Party A's narrative, and <strong>Party A confirmed it is accurate</strong>.</label></div>
+      <div class="check"><input type="checkbox" id="c3"><label for="c3"><strong>Party B</strong> posted an Impact &amp; Needs Narrative.</label></div>
+      <div class="check"><input type="checkbox" id="c4"><label for="c4"><strong>Party A</strong> posted a Reflective Summary of Party B's narrative, and <strong>Party B confirmed it is accurate</strong>.</label></div>
+      <div class="actions"><button id="propose" disabled>Post a proposal</button><button id="reset">Reset</button></div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+    <p class="smallprint">Stage 2 consent labels: <strong>Unity / Agree</strong> · <strong>Stand Aside</strong> (consent with a recorded reservation) · <strong>Needs refinement</strong> (formerly labelled Concern — reserved for Quaker usage). This preview is a simulation; the enforced version lives in the Loomio fork.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">The paradox of deliberate pace</div>
+    <h2>Taking more time at the front saves time and money overall.</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>What we claim</h3>
+        <p>Seven to fourteen days of structured listening can prevent twelve to eighteen months of document discovery, motions and hardened positions — and produce settlements that hold, so nobody litigates the same dispute twice.</p>
+        <p class="mut">This is a <strong>hypothesis we intend to test</strong>, not an established finding. The route to proving it is a pilot with pre-registered measures: time to resolution, total cost, settlement durability, and relationship survival.</p>
+      </div>
+      <div class="card">
+        <h3>What the evidence already supports</h3>
+        <p>Early mediation, when it works, shortens disputes. In one U.S. federal study, ADR saved about 88 hours of staff time and roughly six months of litigation time per case (<a href="research.html#refs">Bingham et al., 2009</a>). The REDRESS programme found high satisfaction and a 17% annual fall in formal complaints after implementation.</p>
+      </div>
+    </div>
+    <p><a class="btn dark" href="research.html#paradox">See the full analysis and sources →</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Under the hood</div>
+    <h2>An open-source fork, not a black box.</h2>
+    <div class="grid three">
+      <div class="card"><h3>Loomio fork</h3><p class="mut">Ruby on Rails + Vue. Adds <code>case_stage</code>, recognition statements, the reflective verification loop, Quaker consent labels, and a fail-safe webhook.</p></div>
+      <div class="card"><h3>docassemble</h3><p class="mut">Python + Flask. Receives the <code>proposal_passed</code> webhook and assembles the settlement agreement (.docx/.pdf) from the agreed terms.</p></div>
+      <div class="card"><h3>This portal</h3><p class="mut">Plain HTML/CSS/JS, no build step and no trackers. Every claim on the Research page carries a source or is flagged as a design target.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong>White Knight Law</strong> · Recognition-First Med-Arb Protocol<br><span class="smallprint" style="color:#9fb4d6">Adapted from the Quaker clearness committee · open protocol · prototype</span></div>
+    <div><a href="index.html">Thesis</a> · <a href="research.html">Research</a> · <a href="governance.html">Governance</a> · <a href="portal.html">Portal</a></div>
+  </div>
+  <div class="wrap"><p class="smallprint" style="color:#9fb4d6">General information only; not legal advice. No attorney-client relationship. This is a prototype and is not yet accepting live disputes. If you are in danger, call 911.</p></div>
+</footer>
+
+<script>
+(function(){
+  var boxes=['c1','c2','c3','c4'].map(function(id){return document.getElementById(id)});
+  var btn=document.getElementById('propose'), out=document.getElementById('result');
+  function update(){
+    var all=boxes.every(function(b){return b.checked});
+    btn.disabled=!all;
+    if(all){out.textContent='Mutual recognition verified. case_stage → discernment_proposals. Proposals unlocked.';out.className='result ok';}
+    else{out.textContent='';out.className='result';}
+  }
+  boxes.forEach(function(b){b.addEventListener('change',update)});
+  document.getElementById('reset').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false});update();
+  });
+  btn.addEventListener('click',function(){
+    if(btn.disabled)return;
+    out.textContent='Proposal draft opened. Choose a consent signal: Unity / Agree, Stand Aside, or Needs refinement.';out.className='result ok';
+  });
+})();
+</script>
+</body>
+</html>
