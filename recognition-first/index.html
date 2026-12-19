@@ -4,7 +4,7 @@
 <base href="/recognition-first/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recognition First — a med-arb protocol adapted from Quaker clearness practice</title>
+<title>Recognition First: a med-arb protocol adapted from Quaker clearness practice</title>
 <meta name="description" content="An open-source protocol for commercial dispute resolution, adapted from Quaker clearness practice: deep listening before financial negotiation, with a working Loomio and docassemble prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
     <div class="eyebrow">The problem</div>
     <h2>Legacy arbitration treats conflict as a bill.</h2>
     <div class="grid three">
-      <div class="card"><div class="stat">16 months<small>Median time to final award in LCIA arbitrations reaching an award (Jan 2013 – Jun 2015). <a href="research.html#refs">LCIA, 2015</a></small></div></div>
+      <div class="card"><div class="stat">16 months<small>Median time to final award in LCIA arbitrations reaching an award (Jan 2013 to Jun 2015). <a href="research.html#refs">LCIA, 2015</a></small></div></div>
       <div class="card"><div class="stat">&gt;68%<small>Of users surveyed named cost as a concern in international arbitration. <a href="research.html#refs">Queen Mary / White &amp; Case, 2015</a></small></div></div>
       <div class="card"><div class="stat">17%<small>Annual drop in formal USPS EEO complaints once the REDRESS mediation programme was implemented nationwide. <a href="research.html#refs">Bingham &amp; Pitts, 2010</a></small></div></div>
     </div>
@@ -59,7 +59,7 @@
     <ol class="steps">
       <li>
         <h3>Deep listening <span class="pill local">gated</span></h3>
-        <p>Party A posts an Impact &amp; Needs Narrative. Party B responds with a Reflective Summary — a summary, not a rebuttal. Party A confirms the reflection is accurate. Then the roles reverse. Proposals are blocked by the platform until both confirmations exist.</p>
+        <p>Party A posts an Impact &amp; Needs Narrative. Party B responds with a Reflective Summary: a summary, not a rebuttal. Party A confirms the reflection is accurate. Then the roles reverse. Proposals are blocked by the platform until both confirmations exist.</p>
       </li>
       <li>
         <h3>Discernment</h3>
@@ -67,7 +67,7 @@
       </li>
       <li>
         <h3>Legal crystallization</h3>
-        <p>When the proposal reaches unity, a webhook carries the agreed terms to docassemble, which assembles a Commercial Settlement Agreement — and, where the parties have agreed to arbitrate, an arbitral consent award under the FAA and the New York Convention.</p>
+        <p>When the proposal reaches unity, a webhook carries the agreed terms to docassemble, which assembles a Commercial Settlement Agreement and, where the parties have agreed to arbitrate, an arbitral consent award under the FAA and the New York Convention.</p>
       </li>
     </ol>
   </div>
@@ -77,9 +77,9 @@
   <div class="wrap">
     <div class="eyebrow">Try the gate</div>
     <h2>The Deep-Listening Gate, live preview.</h2>
-    <p class="lede">This is the state machine the Loomio fork enforces server-side. Tick the confirmations to unlock proposals — nothing leaves your browser.</p>
+    <p class="lede">This is the state machine the Loomio fork enforces server-side. Tick the confirmations to open proposals. Nothing leaves your browser.</p>
     <div class="gate" id="gate">
-      <p style="margin-top:0"><strong>Stage 1 — Deep listening.</strong> Neither party can post a dollar figure yet.</p>
+      <p style="margin-top:0"><strong>Stage 1: Deep listening.</strong> Neither party can post a dollar figure yet.</p>
       <div class="lock">
         <span aria-hidden="true">🔒</span>
         <div><strong>Proposals are locked until mutual recognition is verified.</strong><br><span class="mut">POST /api/v1/proposals → 403 Forbidden while <code>case_stage = deep_listening</code>.</span></div>
@@ -91,7 +91,7 @@
       <div class="actions"><button id="propose" disabled>Post a proposal</button><button id="reset">Reset</button></div>
       <div class="result" id="result" aria-live="polite"></div>
     </div>
-    <p class="smallprint">Stage 2 consent labels: <strong>Unity / Agree</strong> · <strong>Stand Aside</strong> (consent with a recorded reservation) · <strong>Needs refinement</strong> (formerly labelled Concern — reserved for Quaker usage). This preview is a simulation; the enforced version lives in the Loomio fork.</p>
+    <p class="smallprint">Stage 2 consent labels: <strong>Unity / Agree</strong> · <strong>Stand Aside</strong> (consent with a recorded reservation) · <strong>Needs refinement</strong> (formerly labelled Concern; reserved for Quaker usage). This preview is a simulation; the enforced version lives in the Loomio fork.</p>
   </div>
 </section>
 
@@ -110,7 +110,7 @@
     <div class="grid two">
       <div class="card">
         <h3>What we claim</h3>
-        <p>Seven to fourteen days of structured listening can prevent twelve to eighteen months of document discovery, motions and hardened positions — and produce settlements that hold, so nobody litigates the same dispute twice.</p>
+        <p>Seven to fourteen days of structured listening can prevent twelve to eighteen months of document discovery, motions and hardened positions, and produce settlements that hold, so nobody litigates the same dispute twice.</p>
         <p class="mut">This is a <strong>hypothesis we intend to test</strong>, not an established finding. The route to proving it is a pilot with pre-registered measures: time to resolution, total cost, settlement durability, and relationship survival.</p>
       </div>
       <div class="card">
