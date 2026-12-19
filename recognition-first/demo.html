@@ -29,7 +29,7 @@
   <div class="wrap">
     <div class="eyebrow">Interactive demo · runs in your browser</div>
     <h1>Try the flow.</h1>
-    <p class="lede">Both sides write, reflect, confirm, then — and only then — a proposal opens. Nothing you type leaves this page; nothing is saved or sent.</p>
+    <p class="lede">Both sides write, reflect, confirm, then — and only then — a proposal opens. Your input stays in this browser unless you press Generate, Save to Google Drive, or Save to my account.</p>
   </div>
 </section>
 
@@ -113,9 +113,11 @@
       <p class="mut" id="apiNote" style="margin:12px 0 0">The agreement above is generated in the browser. Press <strong>Generate .docx + .pdf</strong> to send the terms to the hosted settlement generator (a serverless stand-in for docassemble) and download the formatted files.</p>
       <div id="apiLinks" class="result" aria-live="polite"></div>
       <div id="driveMsg" class="result" aria-live="polite"></div>
+      <div id="saveMsg" class="result" aria-live="polite"></div>
       <div class="actions">
         <button class="primary" id="btnApi">Generate .docx + .pdf</button>
         <button id="btnDrive">Save to Google Drive</button>
+        <button id="btnSave">Save to my account</button>
         <button id="btnTxt">Download .txt</button>
         <button id="btnPrint">Print / Save PDF</button>
         <button id="btnReset">Start over</button>
@@ -139,6 +141,7 @@
 (function(){
   var $=function(id){return document.getElementById(id)};
   var state={stage:'deep_listening',terms:null,agreement:'',A:'Party A',B:'Party B'};
+  window.__rfState=function(){return state};
   $('btnAccount').addEventListener('click',function(){
     var an=$('pAName').value.trim(),ae=$('pAEmail').value.trim(),bn=$('pBName').value.trim(),be=$('pBEmail').value.trim();
     if(!an||!ae||!bn||!be||ae.indexOf('@')<0||be.indexOf('@')<0){$('msg0').textContent='Enter a name and a valid email for both parties.';$('msg0').className='result bad';return}
@@ -259,6 +262,29 @@ $('btnDrive').addEventListener('click', async ()=>{
     if(!res.ok){ throw new Error(out.error&&out.error.message||('Drive returned '+res.status)); }
     say('Saved to your Google Drive: '+out.name,true);
   }catch(e){ say('Could not save to Google Drive: '+(e.message||e),false); }
+});
+
+// Save to the signed-in account (Supabase table `sittings`, row-level security: owner only).
+$('btnSave').addEventListener('click', async ()=>{
+  const el=$('saveMsg'); const say=(m,ok)=>{el.textContent=m; el.className='result '+(ok?'ok':'bad');};
+  const sb=await getClient();
+  if(!sb){ say('Accounts are not switched on yet.', false); return; }
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){ say('Sign in first at the account page, then press Save again.', false); return; }
+  const val=id=>(($(id)&&$(id).value)||'').trim();
+  const st=(window.__rfState&&window.__rfState())||{};
+  const data={
+    stage:st.stage||'',
+    parties:{a:val('pAName'),b:val('pBName')},
+    narratives:{a_narrative:val('narA'),a_reflection:val('refA'),b_narrative:val('narB'),b_reflection:val('refB')},
+    confirmations:{a:!!($('confA')&&$('confA').checked),b:!!($('confB')&&$('confB').checked)},
+    terms:{summary:val('summary'),amount:val('amount'),currency:val('currency'),due_date:val('due'),sla_extension_days:val('sla'),escrow_amount:val('escAmt'),escrow_depositor:val('escBy')},
+    consent:{a:val('consA'),b:val('consB')},
+    agreement:($('agreement')&&$('agreement').textContent)||''
+  };
+  const title=(val('pAName')||'Party A')+' and '+(val('pBName')||'Party B')+' — '+new Date().toISOString().slice(0,10);
+  const { error } = await sb.from('sittings').insert({ owner_id: session.user.id, title, data });
+  if(error) say('Could not save: '+error.message, false); else say('Saved to your account.', true);
 });
 </script>
 </body>

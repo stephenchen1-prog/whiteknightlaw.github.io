@@ -43,6 +43,10 @@
         <h3 id="authTitle" style="margin-top:0">Sign in</h3>
         <div id="signedIn" style="display:none">
           <p>Signed in as <strong id="who"></strong>.</p>
+          <div id="mySittings" style="margin:12px 0 0">
+            <h3 style="margin-bottom:6px">Your saved sittings</h3>
+            <div id="sittingList" class="mut">Loading…</div>
+          </div>
           <div class="actions"><button id="btnOut">Sign out</button></div>
         </div>
         <div id="authForms">
@@ -96,10 +100,20 @@ if (!URL || !KEY) {
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
   const supabase = createClient(URL, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 
+  async function loadSittings(){
+    const box=$('sittingList'); if(!box) return;
+    const { data, error } = await supabase.from('sittings').select('id,title,created_at').order('created_at',{ascending:false}).limit(20);
+    box.innerHTML='';
+    if(error){ box.textContent='Could not load: '+error.message; return; }
+    if(!data||!data.length){ box.textContent='None yet. Run the demo and press “Save to my account”.'; return; }
+    const ul=document.createElement('ul'); ul.style.paddingLeft='18px';
+    data.forEach(s=>{ const li=document.createElement('li'); li.textContent=(s.title||'Sitting')+' — '+new Date(s.created_at).toLocaleDateString(); ul.appendChild(li); });
+    box.appendChild(ul);
+  }
   async function showSession(){
     const { data:{ session } } = await supabase.auth.getSession();
     const si=$('signedIn');
-    if (session && session.user){ si.style.display='block'; $('who').textContent=session.user.email||''; $('authForms').style.display='none'; $('authTitle').textContent='Your account'; }
+    if (session && session.user){ si.style.display='block'; $('who').textContent=session.user.email||''; $('authForms').style.display='none'; $('authTitle').textContent='Your account'; await loadSittings(); }
     else { si.style.display='none'; $('authForms').style.display='block'; $('authTitle').textContent='Sign in'; }
   }
   function tab(which){
