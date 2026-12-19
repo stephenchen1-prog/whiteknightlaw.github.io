@@ -50,8 +50,9 @@
           <div class="actions"><button id="btnOut">Sign out</button></div>
         </div>
         <div id="authForms">
-          <div class="actions" style="margin:0 0 8px"><button id="btnGoogle" class="primary">Continue with Google</button></div>
-          <p class="mut" style="margin:0 0 14px">Google sign-in will also ask permission to create files in your Google Drive — only files this app creates. Without it you can still use email and password.</p>
+          <div class="actions" style="margin:0 0 8px"><button id="btnGoogle" class="primary" type="button">Continue with Google</button></div>
+          <div id="googleState" class="result" aria-live="polite"></div>
+          <p class="mut" style="margin:0 0 14px">Google sign-in lets the demo save to your own Google Drive (files this app creates only). It is separate from the email account below; without it you can still use email and password.</p>
           <div class="actions" style="margin:0 0 10px">
             <button id="tabIn" class="primary">Sign in</button>
             <button id="tabUp">Create account</button>
@@ -125,10 +126,34 @@ if (!URL || !KEY) {
     say('', true);
   }
   $('tabIn').onclick=()=>tab('in'); $('tabUp').onclick=()=>tab('up');
-  $('btnGoogle').onclick=async ()=>{
-    const { error } = await supabase.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: location.origin + '/recognition-first/account', scopes:'https://www.googleapis.com/auth/drive.file', queryParams:{ access_type:'offline', prompt:'consent' } } });
-    if (error) say(error.message,false);
+  $('btnGoogle').onclick=()=>{
+    const cid = window.WKL_GOOGLE_CLIENT_ID || '';
+    if(!cid){ say('Google sign-in is not configured.', false); return; }
+    const start=()=>{
+      const tc = google.accounts.oauth2.initTokenClient({ client_id: cid, scope: 'openid email profile https://www.googleapis.com/auth/drive.file', prompt: 'select_account',
+        callback: async (resp)=>{
+          if(resp.error){ say('Google sign-in failed: '+resp.error, false); return; }
+          try{
+            const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer '+resp.access_token } });
+            const u = await r.json();
+            localStorage.setItem('rf_google', JSON.stringify({ email: u.email, name: u.name || '', expires_at: Date.now() + (resp.expires_in||3600)*1000 }));
+            localStorage.setItem('rf_google_token', resp.access_token);
+            showGoogle();
+          }catch(e){ say('Could not complete Google sign-in.', false); }
+        } });
+      tc.requestAccessToken();
+    };
+    if(window.google && google.accounts) start();
+    else { const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.onload=start; s.onerror=()=>say('Google sign-in script could not load.',false); document.head.appendChild(s); }
   };
+  function showGoogle(){
+    const el = $('googleState'); if(!el) return;
+    let g=null; try{ g = JSON.parse(localStorage.getItem('rf_google')||'null'); }catch(e){}
+    if(g && g.expires_at > Date.now()){
+      el.innerHTML = 'Signed in with Google as <strong>'+ (g.email||'') +'</strong>. <button type="button" id="btnGoogleOut">Sign out of Google</button>';
+      const b=$('btnGoogleOut'); if(b) b.onclick = ()=>{ localStorage.removeItem('rf_google'); localStorage.removeItem('rf_google_token'); showGoogle(); };
+    } else { localStorage.removeItem('rf_google'); localStorage.removeItem('rf_google_token'); el.textContent=''; }
+  }
   $('fSignIn').onsubmit=async (e)=>{ e.preventDefault();
     const { error } = await supabase.auth.signInWithPassword({ email:$('inEmail').value.trim(), password:$('inPass').value });
     if (error) say(error.message,false); else { say('Signed in.',true); await showSession(); }
@@ -156,6 +181,7 @@ if (!URL || !KEY) {
   }
   supabase.auth.onAuthStateChange(()=>{ showSession(); });
   await showSession();
+  showGoogle();
 }
 </script>
 </body>

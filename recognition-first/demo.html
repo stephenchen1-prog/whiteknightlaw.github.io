@@ -240,10 +240,16 @@ function say(m,ok){const el=$('driveMsg'); el.textContent=m; el.className='resul
 $('btnDrive').addEventListener('click', async ()=>{
   const sb = await getClient();
   if(!sb){ say('Google sign-in is not switched on yet — the site needs its Supabase project URL and anon key in auth-config.js.',false); return; }
-  const { data:{ session } } = await sb.auth.getSession();
-  if(!session){ say('Sign in with Google first. Opening the account page…',false); setTimeout(()=>location.href='account.html',1200); return; }
-  const token = session.provider_token;
-  if(!token){ say('Your Google session has expired or lacks Drive permission. Sign out and sign in with Google again on the account page.',false); return; }
+  let token = null;
+  try{
+    const g = JSON.parse(localStorage.getItem('rf_google')||'null');
+    if(g && g.expires_at > Date.now()) token = localStorage.getItem('rf_google_token');
+  }catch(e){}
+  if(!token){
+    const { data:{ session } } = await sb.auth.getSession();
+    if(session && session.provider_token) token = session.provider_token;
+  }
+  if(!token){ say('Sign in with Google first (account page → Continue with Google), then press Save to Google Drive again.',false); return; }
   const val = id => (($(id)&&$(id).value)||'').trim();
   const data = {
     app:'Recognition First (prototype)',
