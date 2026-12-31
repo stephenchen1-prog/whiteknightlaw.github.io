@@ -20,5 +20,12 @@
       "source": "/recognition-first/api/:path*",
       "destination": "https://recognition-first-settlement.vercel.app/api/:path*"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/help-path",
+      "destination": "/proof-of-bias",
+      "permanent": false
+    }
   ]
 }
