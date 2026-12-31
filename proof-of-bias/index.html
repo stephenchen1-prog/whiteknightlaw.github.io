@@ -55,6 +55,12 @@ a.big{text-align:center;font-weight:700}p,li,td{overflow-wrap:anywhere}:lang(ko)
    <pre id="doc"></pre><details id="enbox"><summary id="ensum"></summary><pre id="endoc" lang="en"></pre><button id="ensave"></button></details><button id="copy2" hidden>Copy</button></div>
   <div class="card"><h2 id="s6"></h2><ul id="gaps"></ul><p id="rv"></p><p class="m" id="rvw"></p><button class="go" id="copyr"></button><pre id="pack" hidden></pre></div>
   <div class="card" id="send"><h2 id="sendh"></h2><p id="sendp"></p>
+   <div id="official"><h2 id="offh"></h2><p id="offp"></p>
+   <p><a class="big" id="o1" href="mailto:hctf@nypd.org"></a><span class="m" id="o1n"></span></p>
+   <p><a id="o2" href="tel:8884404283"></a></p>
+   <p><a id="o3" href="https://forms.ny.gov/s3/DHR-Bias-Incident-Form" target="_blank" rel="noopener"></a></p>
+   <p><a id="o4" href="https://www.nyc.gov/site/cchr/about/report-discrimination.page" target="_blank" rel="noopener"></a></p>
+   <p class="m" id="offc" aria-live="polite"></p></div>
    <p><a id="precinct" href="https://www.nyc.gov/site/nypd/bureaus/patrol/find-your-precinct.page" target="_blank" rel="noopener"></a></p>
    <div class="row"><button class="go" id="share"></button><button id="file"></button><button id="sms"></button></div>
    <p class="m" id="mailn"></p><p id="lawp"></p><p><a id="bar" href="tel:2126267373">212-626-7373</a> · <a href="https://legalreferral.aabany.org/" target="_blank" rel="noopener">AABANY</a></p><pre id="preview" hidden></pre></div>
@@ -150,6 +156,14 @@ const BASE=["en","zh","ko"];
 function pick(l){hush();if(BASE.includes(l)){S.l=l;S.x=""}else{S.l=X[l].full?"zh":"en";S.x=l}S.chosen=true;render()}
 function fz(){if(S.x!=="zh-fz")return;YUE=false;$("yue").hidden=true;$("d911").textContent="请拨打 911。接通后说 “Fuzhounese”，要求翻译。"}
 function gatebtn(){if(!S.chosen)$("leave").textContent="Leave · 离开 · 나가기"}
+const OFF={
+en:{offh:"Send it to the city or state",offp:"You press send yourself. An email or web form is not a police complaint and gives no complaint number. For that, call or visit your precinct.",o1:"Email the NYPD Hate Crime Task Force",o1n:"Opens your email with the English statement filled in.",o2:"Call the NYPD Hate Crime Task Force: 888-440-HATE (4283)",o3:"New York State hate and bias form",o4:"City Human Rights Commission: insults, work, housing, shops",offc:"Statement copied. Paste it into the form."},
+zh:{offh:"发给市政府或州政府",offp:"由您自己按发送。电子邮件或网上表格不是正式报案，也没有报案编号。要正式报案，请打电话或前往警察分局。",o1:"发邮件给纽约市警察局仇恨犯罪专案组",o1n:"会打开您的邮箱，并填好英文陈述。",o2:"致电纽约市警察局仇恨犯罪专案组：888-440-HATE (4283)",o3:"纽约州仇恨与偏见事件表格",o4:"纽约市人权委员会：辱骂、工作、住房、商店",offc:"陈述已复制。请粘贴到表格中。"},
+ko:{offh:"시 또는 주 기관에 보내기",offp:"전송은 본인이 직접 누릅니다. 이메일이나 온라인 양식은 정식 경찰 신고가 아니며 접수 번호가 없습니다. 정식 신고는 경찰서에 전화하거나 방문하세요.",o1:"뉴욕 경찰 증오범죄 전담반에 이메일 보내기",o1n:"영어 진술서가 채워진 이메일이 열립니다.",o2:"뉴욕 경찰 증오범죄 전담반 전화: 888-440-HATE (4283)",o3:"뉴욕주 혐오·편견 신고 양식",o4:"뉴욕시 인권위원회: 모욕, 직장, 주거, 상점",offc:"진술서를 복사했습니다. 양식에 붙여 넣으세요."}};
+let ENS="";
+function official(){const o=OFF[S.l];for(const k of ["offh","offp","o1","o1n","o2","o3","o4"]) $(k).textContent=o[k];if($("offc").textContent)$("offc").textContent=o.offc;
+ $("o1").href="mailto:hctf@nypd.org?subject="+encodeURIComponent("Possible anti-Asian hate incident")+"&body="+encodeURIComponent(ENS)}
+for(const i of ["o3","o4"]) $(i).onclick=()=>{navigator.clipboard?.writeText(ENS).then(()=>$("offc").textContent=OFF[S.l].offc).catch(()=>{})};
 function xcard(){
  const x=X[S.x],only=!!x&&!x.full;
  for(const e of $("help").children) if(e.id!=="xcard"&&e.id!=="lang2"&&e.id!=="langs") e.style.display=only?"none":"";
@@ -187,14 +201,14 @@ function render(){
  const line=(k,v)=>v?"\n"+k+": "+v:"";
  const stmt=l=>{const d=D[l];return d.h+"\n"+line(d.name,S.name)+line(d.phone,S.phone)+line(d.date,S.when)+line(d.time,S.time)+line(d.place,T[l].place[S.place])+line(d.type,T[l].what[S.what])+(S.desc?"\n\n"+d.what+":\n"+S.desc:"")+"\n"+line(d.words,S.words)+line(S.x&&!X[S.x].full?d.why2:d.why,S.why)+line(d.wit,S.wit)+line(d.cam,S.cam)+line(d.hurt,S.hurt)+"\n\n"+d.ask};
  const police=stmt(S.l);
- $("enbox").hidden=S.l==="en";$("ensum").textContent=D[S.l].en;$("ensave").textContent=D[S.l].ensave;$("endoc").textContent=S.l==="en"?"":stmt("en");$("src").textContent=D[S.l].src;
+ $("enbox").hidden=S.l==="en";$("ensum").textContent=D[S.l].en;$("ensave").textContent=D[S.l].ensave;$("endoc").textContent=S.l==="en"?"":stmt("en");$("src").textContent=D[S.l].src;ENS=stmt("en");
  const u0=UI[S.l];$("mean").hidden=true;$("mean").textContent=S.l==="en"?"":u0.mean+[["lname",S.name],["lphone",S.phone],["lwhen",S.when],["ltime",S.time],["lp",T[S.l].place[S.place]],["lw",T[S.l].what[S.what]]].filter(x=>x[1]).map(x=>"\n"+(u0[x[0]]||T[S.l][x[0]])+"：" +x[1]).join("")+[S.desc,S.words,S.why,S.wit,S.cam,S.hurt].map((v,i)=>v?"\n"+[T[S.l].ld,T[S.l].lwords,u0.lwhy,T[S.l].lwit,T[S.l].lcam,u0.lhurt][i]+"："+v:"").join("");
  $("doc").textContent=S.doc==="police"?police
  :S.doc==="aff"?"STATE OF NEW YORK\nAFFIRMATION OF "+who.toUpperCase()+"\n\n1. I have personal knowledge of the facts below unless I say otherwise.\n2. On "+day+", in "+where+", I experienced the following: "+kind+".\n3. "+acct+"\n4. [WORDS SAID, WITNESSES, INJURIES]\n\nI affirm this ___ day of ______, ____, under the penalties of perjury under the laws of New York, which may include a fine or imprisonment, that the foregoing is true, except as to matters alleged on information and belief and as to those matters I believe it to be true, and I understand that this document may be filed in an action or proceeding in a court of law.\n\n______________________\n"+who:"";
  $("copy2").hidden=!S.doc;
  STMT=police;
  packed=police+chk(S.l);if(!$("pack").hidden)$("pack").textContent=packed;guide();check();ui();
- xcard();fz();gatebtn();$("follow").replaceChildren(...t.follow.map(x=>{const l=document.createElement("li");l.textContent=x;return l}));
+ xcard();fz();gatebtn();official();$("follow").replaceChildren(...t.follow.map(x=>{const l=document.createElement("li");l.textContent=x;return l}));
 }
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>pick(b.dataset.l));
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>pick(b.dataset.g));
