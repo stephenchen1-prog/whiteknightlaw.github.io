@@ -68,6 +68,14 @@ const W={
  join:["I want to volunteer","我想做志愿者","자원봉사 하기"],
  has:["I installed the free form filler","我已安装免费的自动填表工具","무료 자동 입력 도구를 설치했습니다"],
  how:["Set up automatic form filling (one time)","设置自动填表（只需一次）","자동 양식 입력 설정 (한 번만)"],
+ sfT:["I can send the two New York State forms for you. First answer these.","我可以替您提交两份纽约州表格。请先回答以下问题。","뉴욕주 양식 두 개를 대신 제출해 드릴 수 있습니다. 먼저 다음에 답해 주세요."],
+ sfR:["I think it was because of my race","我认为是因为我的种族","인종 때문이라고 생각합니다"],
+ sfO:["I think it was because of my ethnicity or where I am from","我认为是因为我的族裔或来自的国家","민족이나 출신 국가 때문이라고 생각합니다"],
+ sfA:["The victim is Asian, and the state may contact me about services","受害人是亚裔；州政府可以就服务事宜联系我","피해자는 아시아계이며, 주 정부가 지원 서비스 관련으로 연락해도 됩니다"],
+ sfG:["Yes, submit both forms now","是，现在提交两份表格","네, 두 양식을 지금 제출합니다"],
+ sfW:["Sending. This takes up to a minute.","正在提交，最多需要一分钟。","제출 중입니다. 최대 1분 걸립니다."],
+ sfOk:["Submitted. The state police and Human Rights Division forms were received. The Division may draft a formal complaint for you to sign.","已提交。州警察和人权司的表格均已收到。人权司可能会起草正式投诉书请您签字。","제출되었습니다. 주 경찰과 인권국 양식이 접수되었습니다. 인권국에서 정식 진정서를 작성해 서명을 요청할 수 있습니다."],
+ sfNo:["At least one form did not go through. Use the links below to send it yourself.","至少有一份表格未能提交。请用下面的链接自行提交。","하나 이상의 양식이 제출되지 않았습니다. 아래 링크로 직접 제출해 주세요."],
  who:["Talk to a real person. Say your language to ask for an interpreter.","找真人帮忙。请说 “Chinese” 要求翻译。","사람과 직접 통화하세요. “Korean”이라고 말하면 통역을 요청할 수 있습니다."],
  sh:["📞 Crime victim hotline, 24 hours (Safe Horizon)","📞 罪案受害人热线，24小时 (Safe Horizon)","📞 범죄 피해자 상담 전화, 24시간 (Safe Horizon)"],
  ny:["📞 New York State hate hotline, weekdays 9 to 5","📞 纽约州仇恨事件热线，工作日 9 点至 5 点","📞 뉴욕주 증오 신고 전화, 평일 9시-5시"],
@@ -145,11 +153,19 @@ function plan(){clear();if(A.num)say(A.num,true);say(t(W.flow));say(t(W.also));
  const fill=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({name:A.name,contact:A.phone,role:A.role,type:A.type,place:A.place,street:A.street,city:Q.find(q=>q.k==="boro").en[A.boro],date:A.when,text:TEXT}))));
  const links=also.map(([u,n])=>{const a=link(t(n),u);a.onclick=copy;return [a,u]});
  const set=()=>links.forEach(([a,u])=>{if(u.startsWith("https://forms.ny.gov/"))a.href=has?u+"#pob="+fill:u});set();
+ stateSubmit();
  const c=el("button",(has?"☑ ":"☐ ")+t(W.has),"small",()=>{has=!has;try{localStorage.setItem("pobFiller",has?"1":"0")}catch{}c.textContent=(has?"☑ ":"☐ ")+t(W.has);set()});
  link(t(W.how),location.protocol==="file:"?"autofill.html":"/proof-of-bias/autofill").target="_blank";
  el("button",t(W.cal),"go",ics);
  volunteer();link(t(W.join),"mailto:sc@whiteknightlaw.org?subject="+encodeURIComponent("I want to volunteer (Proof of Bias)"),"small");
  link(t(W.fu),"mailto:hctf@nypd.org?subject="+encodeURIComponent("Follow-up on hate crime report "+(A.num||A.when))+"&body="+encodeURIComponent("I am following up on my report about an incident on "+A.when+" at "+A.street+"."+(A.num?" Complaint number: "+A.num+".":" I do not yet have a complaint number.")+" Please tell me who is handling it and what happens next.\n\n"+A.name+"\n"+A.phone))}
+async function stateSubmit(){let live=false;try{live=(await (await fetch("/api/submit-forms")).json()).live===true}catch{}
+ if(!live||A.sent)return;say(t(W.sfT));const on={};
+ const box=(k,label)=>{const b=el("button","☐ "+t(label),"small",()=>{on[k]=!on[k];b.textContent=(on[k]?"☑ ":"☐ ")+t(label)})};
+ box("race",W.sfR);box("origin",W.sfO);box("ok",W.sfA);
+ const go=el("button",t(W.sfG),"go",async()=>{const bias=["race","origin"].filter(k=>on[k]);if(!bias.length||!on.ok)return;go.disabled=true;say(t(W.sfW));let good=false;
+  try{const r=await (await fetch("/api/submit-forms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({confirmed:true,name:A.name,contact:A.phone,role:A.role,type:A.type,place:A.place,street:A.street,city:Q.find(q=>q.k==="boro").en[A.boro],date:A.when,text:TEXT,bias,outreach:true,followup:true})})).json();good=!!(r.forms&&r.forms.dhr.submitted&&r.forms.police.submitted)}catch{}
+  A.sent=true;say(t(good?W.sfOk:W.sfNo))})}
 function ics(){const day=(base,n)=>{const d=new Date(base);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10).replace(/-/g,"")},now=new Date().toISOString().slice(0,10);
  const ev=[[day(now,2),["Has a detective called? If not, call your precinct","警探来电了吗？如没有，请致电警察分局","형사 연락이 왔나요? 없으면 경찰서에 전화"]],[day(A.when,6),["Last days to tell police, for victim money","申请赔偿金：报警期限快到了","피해자 보상: 경찰 신고 기한 임박"]],[day(now,14),["Ask for an update on your report","查询报案进展","신고 진행 상황 문의"]]];
  if([2,3,4].includes(A.place))ev.push([day(A.when,330),["City rights complaint: one year deadline is near","市人权投诉：一年期限快到了","시 인권 진정: 1년 기한 임박"]]);

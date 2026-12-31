@@ -36,7 +36,7 @@
       tick(by(box)[0]); if (d.type === 4) type("10-10049-other", "Refused service or unfair treatment");
       pick("2", d.place === 0 ? "Street" : where);
       if (workOrSchool) { const o = all.find(e => /-1-2-\d+-other$/.test(e.name)); if (o) o.value = "Work or school"; }
-      type("38", d.street); type("39", d.city + ", NY"); type("7", d.date); type("11", d.text);
+      type("38", d.street); type("39", d.city + ", NY"); type("7", d.date.replace(/^(\d+)-(\d+)-(\d+)$/, "$2/$3/$1")); type("11", d.text);
     } else {
       type("19", first); type("20", last); type("29", mail); type("30", phone);
       pick("4", d.place === 0 ? "On the street" : where);

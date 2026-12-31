@@ -27,5 +27,10 @@
       "destination": "/proof-of-bias",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/submit-forms.js": {
+      "maxDuration": 60
+    }
+  }
 }
