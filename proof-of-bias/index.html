@@ -152,7 +152,7 @@ function xcard(){
  $("title").textContent="Proof of Bias: Hate Crime Help";
  const lang=x.g||S.x,n=$("xnat");n.lang=lang;n.dir=x.r?"rtl":"ltr";
  const t=x.t||["Hate crime help","I need an interpreter.","If you are in danger, call 911 and say the name of your language: "+x.s+".","New York State hate and bias line: 1-844-662-4283. Ask for an interpreter.","Write down, in your own language, the date, place, exact words, witnesses and cameras. Keep photos and messages.","The rest of this page is in English. Ask someone you trust to help."];
- n.replaceChildren(...t.map((v,i)=>{const e=document.createElement(i===0?"h2":"p");if(i===1){const b=document.createElement("b");b.textContent=v;e.append(b)}else e.textContent=v;return e}));
+ n.replaceChildren(...t.map((v,i)=>{const e=document.createElement(i===0?"h2":"p");if(i===1){const b=document.createElement("b");b.textContent=v;e.append(b)}else v.split("1-844-662-4283").forEach((part,j)=>{if(j){const h=document.createElement("a");h.href="tel:18446624283";h.dir="ltr";h.style.unicodeBidi="isolate";h.textContent="1-844-662-4283";e.append(h)}e.append(part)});return e}));
  const a=document.createElement("a");a.className="big";a.href="tel:911";a.textContent="911";n.insertBefore(a,n.children[3]);
  $("xnote").textContent=x.t?"Computer translation. Not yet checked by a native speaker.":"Not translated yet. This card is in English.";
  $("xeng").textContent="Show this to police: I speak "+(S.x==="other"?"______":x.s)+". I need an interpreter. I want to report a possible hate crime. Please give me a complaint number.";
