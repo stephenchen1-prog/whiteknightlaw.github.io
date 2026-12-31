@@ -41,6 +41,7 @@ a.big{text-align:center;font-weight:700}p,li,td{overflow-wrap:anywhere}:lang(ko)
  <div class="card"><h2 id="s1"></h2>
   <label><span id="lw"></span><select id="what"></select></label>
   <label><span id="lp"></span><select id="place"></select></label>
+  <label><span id="lrole"></span><select id="role"></select></label>
   <label><span id="ld"></span><textarea id="desc" rows="3" spellcheck="false" autocomplete="off"></textarea></label>
   <label><span id="lwords"></span><textarea id="words" rows="2" spellcheck="false" autocomplete="off"></textarea></label>
   <label><span id="lwit"></span><input id="wit" autocomplete="off"></label>
@@ -55,12 +56,7 @@ a.big{text-align:center;font-weight:700}p,li,td{overflow-wrap:anywhere}:lang(ko)
    <pre id="doc"></pre><details id="enbox"><summary id="ensum"></summary><pre id="endoc" lang="en"></pre><button id="ensave"></button></details><button id="copy2" hidden>Copy</button></div>
   <div class="card"><h2 id="s6"></h2><ul id="gaps"></ul><p id="rv"></p><p class="m" id="rvw"></p><button class="go" id="copyr"></button><pre id="pack" hidden></pre></div>
   <div class="card" id="send"><h2 id="sendh"></h2><p id="sendp"></p>
-   <div id="official"><h2 id="offh"></h2><p id="offp"></p>
-   <p><a class="big" id="o1" href="mailto:hctf@nypd.org"></a><span class="m" id="o1n"></span></p>
-   <p><a id="o2" href="tel:8884404283"></a></p>
-   <p><a id="o3" href="https://forms.ny.gov/s3/DHR-Bias-Incident-Form" target="_blank" rel="noopener"></a></p>
-   <p><a id="o4" href="https://www.nyc.gov/site/cchr/about/report-discrimination.page" target="_blank" rel="noopener"></a></p>
-   <p class="m" id="offc" aria-live="polite"></p></div>
+   <div id="official"><h2 id="offh"></h2><p id="offp"></p><div id="places"></div><button id="rec"></button><p class="m" id="offc" aria-live="polite"></p></div>
    <p><a id="precinct" href="https://www.nyc.gov/site/nypd/bureaus/patrol/find-your-precinct.page" target="_blank" rel="noopener"></a></p>
    <div class="row"><button class="go" id="share"></button><button id="file"></button><button id="sms"></button></div>
    <p class="m" id="mailn"></p><p id="lawp"></p><p><a id="bar" href="tel:2126267373">212-626-7373</a> · <a href="https://legalreferral.aabany.org/" target="_blank" rel="noopener">AABANY</a></p><pre id="preview" hidden></pre></div>
@@ -156,15 +152,41 @@ const BASE=["en","zh","ko"];
 function pick(l){hush();if(BASE.includes(l)){S.l=l;S.x=""}else{S.l=X[l].full?"zh":"en";S.x=l}S.chosen=true;render()}
 function fz(){if(S.x!=="zh-fz")return;YUE=false;$("yue").hidden=true;$("d911").textContent="请拨打 911。接通后说 “Fuzhounese”，要求翻译。"}
 function gatebtn(){if(!S.chosen)$("leave").textContent="Leave · 离开 · 나가기"}
+const AGY=[
+ ["o0",["tel:911"],["Police report: 911 now, or your local precinct","警方报案：紧急打 911，否则去当地警察分局","경찰 신고: 긴급 시 911, 그 외 관할 경찰서"],["This is what gets a complaint number. Ask for an interpreter and a copy.","只有这样才有报案编号。请要求翻译和报告副本。","접수 번호는 여기서 나옵니다. 통역과 사본을 요청하세요."]],
+ ["o1",["mailto:hctf@nypd.org","tel:8884404283"],["NYPD Hate Crime Task Force","纽约市警察局仇恨犯罪专案组","뉴욕 경찰 증오범죄 전담반"],["Email opens with your English statement. Or call 888-440-4283.","邮件会填好英文陈述。或致电 888-440-4283。","영어 진술서가 채워진 이메일이 열립니다. 전화: 888-440-4283"]],
+ ["da",["tel:2123353100","tel:7182504949","tel:7182867010","tel:7185902000","tel:7188766300"],["District Attorney, where it happened","案发地区的地方检察官","사건 발생 지역 지방검사실"],["","",""]],
+ ["o3",["https://forms.ny.gov/s3/DHR-Bias-Incident-Form"],["New York State hate and bias form","纽约州仇恨与偏见事件表格","뉴욕주 혐오·편견 신고 양식"],["You can stay anonymous.","可以匿名。","익명 신고 가능."]],
+ ["o5",["https://forms.ny.gov/s3/Hate-Crime-Tips"],["New York State Police hate crime tip","纽约州警察仇恨犯罪举报","뉴욕주 경찰 증오범죄 제보"],["Has Chinese and Korean. Needs your contact details.","有中文版。需要填写联系方式。","한국어 지원. 연락처를 입력해야 합니다."]],
+ ["o6",["https://ag.ny.gov/file-complaint/civil-rights","tel:8007717755"],["New York Attorney General","纽约州总检察长","뉴욕주 법무장관"],["Civil rights complaint. 800-771-7755","民权投诉。800-771-7755","민권 진정. 800-771-7755"]],
+ ["o4",["https://www.nyc.gov/site/cchr/about/report-discrimination.page"],["City Human Rights Commission","纽约市人权委员会","뉴욕시 인권위원회"],["Insults, work, housing, shops.","辱骂、工作、住房、商店。","모욕, 직장, 주거, 상점."]],
+ ["o7",["https://tips.fbi.gov","tel:8002255324"],["FBI","联邦调查局 (FBI)","연방수사국 (FBI)"],["800-225-5324. Say your language for an interpreter. Online form is English.","800-225-5324，说出您的语言即可请求翻译。网上表格为英文。","800-225-5324. 언어 이름을 말하면 통역을 연결합니다. 온라인 양식은 영어입니다."]],
+ ["o8",["https://civilrights.justice.gov"],["US Justice Department, civil rights","美国司法部民权司","미국 법무부 민권국"],["For incidents that may not be crimes.","可能不构成犯罪的事件也可举报。","범죄가 아닐 수도 있는 사건."]],
+ ["o9",["https://stopaapihate.org/report-hate/"],["Stop AAPI Hate (community record, not police)","Stop AAPI Hate（社区记录，不是警方）","Stop AAPI Hate (지역사회 기록, 경찰 아님)"],["Available in Chinese, Korean and other Asian languages.","有中文及其他亚洲语言版本。","한국어 등 아시아 언어 지원."]]];
+const DA=["Manhattan 212-335-3100","Brooklyn 718-250-4949","Queens 718-286-7010","Bronx 718-590-2000","Staten Island 718-876-6300"];
 const OFF={
-en:{offh:"Send it to the city or state",offp:"You press send yourself. An email or web form is not a police complaint and gives no complaint number. For that, call or visit your precinct.",o1:"Email the NYPD Hate Crime Task Force",o1n:"Opens your email with the English statement filled in.",o2:"Call the NYPD Hate Crime Task Force: 888-440-HATE (4283)",o3:"New York State hate and bias form",o4:"City Human Rights Commission: insults, work, housing, shops",offc:"Statement copied. Paste it into the form."},
-zh:{offh:"发给市政府或州政府",offp:"由您自己按发送。电子邮件或网上表格不是正式报案，也没有报案编号。要正式报案，请打电话或前往警察分局。",o1:"发邮件给纽约市警察局仇恨犯罪专案组",o1n:"会打开您的邮箱，并填好英文陈述。",o2:"致电纽约市警察局仇恨犯罪专案组：888-440-HATE (4283)",o3:"纽约州仇恨与偏见事件表格",o4:"纽约市人权委员会：辱骂、工作、住房、商店",offc:"陈述已复制。请粘贴到表格中。"},
-ko:{offh:"시 또는 주 기관에 보내기",offp:"전송은 본인이 직접 누릅니다. 이메일이나 온라인 양식은 정식 경찰 신고가 아니며 접수 번호가 없습니다. 정식 신고는 경찰서에 전화하거나 방문하세요.",o1:"뉴욕 경찰 증오범죄 전담반에 이메일 보내기",o1n:"영어 진술서가 채워진 이메일이 열립니다.",o2:"뉴욕 경찰 증오범죄 전담반 전화: 888-440-HATE (4283)",o3:"뉴욕주 혐오·편견 신고 양식",o4:"뉴욕시 인권위원회: 모욕, 직장, 주거, 상점",offc:"진술서를 복사했습니다. 양식에 붙여 넣으세요."}};
-let ENS="";
-function official(){const o=OFF[S.l];for(const k of ["offh","offp","o1","o1n","o2","o3","o4"]) $(k).textContent=o[k];if($("offc").textContent)$("offc").textContent=o.offc;
- $("o1").href="mailto:hctf@nypd.org?subject="+encodeURIComponent("Possible anti-Asian hate incident")+"&body="+encodeURIComponent(ENS)}
-for(const i of ["o3","o4"]) $(i).onclick=()=>{navigator.clipboard?.writeText(ENS).then(()=>$("offc").textContent=OFF[S.l].offc).catch(()=>{})};
+en:{offh:"Where to file",offp:"You press send yourself. Tick each one you file and write down the number they give you. Only the police give a complaint number.",lab:"Filed. Number:",rec:"Save my filing record",offc:"Statement copied. Paste it into the form.",lrole:"I am",role:["","the person targeted","a family member","a witness"]},
+zh:{offh:"向哪里举报",offp:"由您自己按发送。每提交一处请打勾，并记下对方给的编号。只有警方会给报案编号。",lab:"已提交。编号：",rec:"保存我的举报记录",offc:"陈述已复制。请粘贴到表格中。",lrole:"我是",role:["","受害人本人","受害人家属","目击者"]},
+ko:{offh:"신고할 곳",offp:"전송은 본인이 직접 누릅니다. 신고한 곳에 표시하고 받은 번호를 적으세요. 접수 번호는 경찰만 발급합니다.",lab:"신고함. 번호:",rec:"내 신고 기록 저장",offc:"진술서를 복사했습니다. 양식에 붙여 넣으세요.",lrole:"나는",role:["","피해자 본인","피해자 가족","목격자"]}};
+let ENS="";const DONE={};
+const LI=()=>({en:0,zh:1,ko:2})[S.l];
+function official(){const o=OFF[S.l],i=LI();for(const k of ["offh","offp","rec","lrole"]) $(k).textContent=o[k];
+ if($("offc").textContent)$("offc").textContent=o.offc;
+ $("role").replaceChildren(...o.role.map((t,n)=>new Option(t,n||"")));$("role").value=S.role||"";
+ $("places").replaceChildren(...AGY.map(([id,urls,name,note])=>{const box=document.createElement("div"),d=DONE[id]||={ok:false,no:""};
+  const a=document.createElement("a");a.id=id;a.className="big";a.textContent=name[i];a.href=urls[0];
+  if(id==="o1")a.href="mailto:hctf@nypd.org?subject="+encodeURIComponent("Possible hate crime report")+"&body="+encodeURIComponent(ENS);
+  if(urls[0].startsWith("https")){a.target="_blank";a.rel="noopener";a.onclick=()=>navigator.clipboard?.writeText(ENS).then(()=>$("offc").textContent=OFF[S.l].offc).catch(()=>{})}
+  box.append(a);
+  if(id==="da")urls.forEach((u,n)=>{const l=document.createElement("a");l.href=u;l.textContent=DA[n];l.style.display="block";box.append(l)});
+  const m=document.createElement("p");m.className="m";m.textContent=note[i];
+  const lb=document.createElement("label"),c=document.createElement("input"),t=document.createElement("input");
+  c.type="checkbox";c.checked=d.ok;c.onchange=()=>d.ok=c.checked;t.value=d.no;t.autocomplete="off";t.oninput=()=>d.no=t.value;c.style.width="auto";
+  lb.append(c," "+o.lab,t);box.append(m,lb);return box}))}
+$("rec").onclick=()=>save("filing-record.txt","text/plain","\ufeff"+AGY.filter(x=>DONE[x[0]]?.ok||DONE[x[0]]?.no).map(x=>x[2][LI()]+" | "+DONE[x[0]].no).join("\n")+"\n\n"+ENS);
+$("role").onchange=e=>{S.role=e.target.value;render()};
 function xcard(){
+ $("xforms")?.remove();
  const x=X[S.x],only=!!x&&!x.full;
  for(const e of $("help").children) if(e.id!=="xcard"&&e.id!=="lang2"&&e.id!=="langs") e.style.display=only?"none":"";
  for(const i of ["title","shared","disc","os"]) $(i).closest(i==="disc"||i==="os"?"small":"#"+i).style.display=only?"none":"";
@@ -176,6 +198,9 @@ function xcard(){
  const t=x.t||["Hate crime help","I need an interpreter.","If you are in danger, call 911 and say the name of your language: "+x.s+".","New York State hate and bias line: 1-844-662-4283. Ask for an interpreter.","Write down, in your own language, the date, place, exact words, witnesses and cameras. Keep photos and messages."];
  n.replaceChildren(...t.map((v,i)=>{const e=document.createElement(i===0?"h2":"p");if(i===1){const b=document.createElement("b");b.textContent=v;e.append(b)}else v.split("1-844-662-4283").forEach((part,j)=>{if(j){const h=document.createElement("a");h.href="tel:18446624283";h.dir="ltr";h.style.unicodeBidi="isolate";h.textContent="1-844-662-4283";e.append(h)}e.append(part)});return e}));
  const a=document.createElement("a");a.className="big";a.href="tel:911";a.textContent="911";n.insertBefore(a,n.children[3]);if(x.f){const m=document.createElement("p");m.className="m";m.textContent=x.f;n.append(m)}
+ const w=document.createElement("p");w.id="xforms";w.dir="ltr";
+ for(const [u,h] of [["https://forms.ny.gov/s3/Hate-Crime-Tips","New York State Police"],["https://stopaapihate.org/report-hate/","Stop AAPI Hate"]]){const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";l.className="big";l.textContent="🌐 "+h;w.append(l)}
+ n.after(w);
  $("xnote").textContent="";$("xen2").textContent=x.full?"":x.t?"Computer translation, not checked by a native speaker.":"Not translated yet. This card is in English.";
  $("xeng").textContent="Show this to police: I speak "+(S.x==="other"?"______":x.say||x.s)+". I need an interpreter. I want to report a possible hate crime. Please give me a complaint number.";
  const v=window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
@@ -199,7 +224,7 @@ function render(){
  for(const k of ["name","when","words","wit","cam","why","hurt","time","phone"]) if($(k).value!==S[k]) $(k).value=S[k];
  const who=S.name||"______",day=S.when||"______",where=EP,kind=S.what===""?EW:EW.toLowerCase(),acct=S.desc||"______";
  const line=(k,v)=>v?"\n"+k+": "+v:"";
- const stmt=l=>{const d=D[l];return d.h+"\n"+line(d.name,S.name)+line(d.phone,S.phone)+line(d.date,S.when)+line(d.time,S.time)+line(d.place,T[l].place[S.place])+line(d.type,T[l].what[S.what])+(S.desc?"\n\n"+d.what+":\n"+S.desc:"")+"\n"+line(d.words,S.words)+line(S.x&&!X[S.x].full?d.why2:d.why,S.why)+line(d.wit,S.wit)+line(d.cam,S.cam)+line(d.hurt,S.hurt)+"\n\n"+d.ask};
+ const stmt=l=>{const d=D[l];return d.h+"\n"+(S.role?line(OFF[l].lrole,OFF[l].role[S.role]):"")+line(d.name,S.name)+line(d.phone,S.phone)+line(d.date,S.when)+line(d.time,S.time)+line(d.place,T[l].place[S.place])+line(d.type,T[l].what[S.what])+(S.desc?"\n\n"+d.what+":\n"+S.desc:"")+"\n"+line(d.words,S.words)+line(S.x&&!X[S.x].full?d.why2:d.why,S.why)+line(d.wit,S.wit)+line(d.cam,S.cam)+line(d.hurt,S.hurt)+"\n\n"+d.ask};
  const police=stmt(S.l);
  $("enbox").hidden=S.l==="en";$("ensum").textContent=D[S.l].en;$("ensave").textContent=D[S.l].ensave;$("endoc").textContent=S.l==="en"?"":stmt("en");$("src").textContent=D[S.l].src;ENS=stmt("en");
  const u0=UI[S.l];$("mean").hidden=true;$("mean").textContent=S.l==="en"?"":u0.mean+[["lname",S.name],["lphone",S.phone],["lwhen",S.when],["ltime",S.time],["lp",T[S.l].place[S.place]],["lw",T[S.l].what[S.what]]].filter(x=>x[1]).map(x=>"\n"+(u0[x[0]]||T[S.l][x[0]])+"：" +x[1]).join("")+[S.desc,S.words,S.why,S.wit,S.cam,S.hurt].map((v,i)=>v?"\n"+[T[S.l].ld,T[S.l].lwords,u0.lwhy,T[S.l].lwit,T[S.l].lcam,u0.lhurt][i]+"："+v:"").join("");
