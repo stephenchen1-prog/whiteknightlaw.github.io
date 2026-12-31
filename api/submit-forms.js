@@ -14,7 +14,7 @@ function fill(form, d) { // runs inside the state's page
   let n = 0;
   const type = (k, v) => { const e = by(k)[0]; if (!e || !v) return; e.value = v; ["input", "change", "blur"].forEach(x => e.dispatchEvent(new Event(x, { bubbles: true }))); n++; };
   const tick = e => { if (!e) return; if (!e.checked) e.click(); n++; };
-  const pick = (k, start) => tick(by(k).find(e => label(e).startsWith(start)));
+  const pick = (k, start) => tick(all.find(e => (key(e) === k || key(e).startsWith(k + "-")) && label(e).startsWith(start)));
   const words = d.name.trim().split(/\s+/), first = words[0], last = words.slice(1).join(" ") || "-";
   const mail = /@/.test(d.contact) ? d.contact : "", phone = mail ? "" : d.contact;
   const [y, m, dd] = d.date.split("-"), date = m + "/" + dd + "/" + y;

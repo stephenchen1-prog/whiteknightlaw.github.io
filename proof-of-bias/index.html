@@ -173,4 +173,5 @@ function ics(){const day=(base,n)=>{const d=new Date(base);d.setDate(d.getDate()
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/calendar"}));a.download="follow-up.ics";a.click()}
 $("leave").onclick=()=>{window.speechSynthesis?.cancel();$("chat").replaceChildren();$("ask").replaceChildren();location.replace("https://www.google.com")};
 start();
+{const n={zh:"中文",ko:"한국어",en:"English"}[new URLSearchParams(location.search).get("lang")];if(n)[...$("ask").querySelectorAll("button")].find(b=>b.textContent===n)?.click()}
 </script></body></html>
