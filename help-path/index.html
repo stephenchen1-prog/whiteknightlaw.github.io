@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help Path: anti-Asian hate (demo)</title>
+<style>
+:root{--bg:#faf8f5;--fg:#1c1b1a;--card:#fff;--line:#d9d4cc;--acc:#0f5c4d;--warn:#a3271b;--mute:#625d55}
+@media (prefers-color-scheme:dark){:root{--bg:#151413;--fg:#efece7;--card:#1f1e1c;--line:#3a3733;--acc:#5fc2ab;--warn:#ff8d80;--mute:#aaa49a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.4em 0}h2{font-size:1.15rem;margin:0 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+button,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+button{cursor:pointer}button[aria-pressed=true],.go{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}input,select,textarea{width:100%;box-sizing:border-box;margin:4px 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.warn{border-color:var(--warn)}.warn b{color:var(--warn)}
+small,.m{color:var(--mute)}pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace}
+table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<small>DEMO by White Knight Law. Not a police report or legal advice. Nothing you type is sent or saved.</small>
+<h1 id="title"></h1>
+<div class="row" id="tabs"><button data-v="help">Help tool</button><button data-v="grant">With $5,000</button></div>
+<section id="help">
+ <div class="row" id="langs" style="margin-top:12px"><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ko">한국어</button></div>
+ <p class="m" id="draft"></p>
+ <div class="card warn"><b id="danger"></b><br><span id="d911"></span></div>
+ <div class="card"><h2 id="s1"></h2>
+  <label><span id="lw"></span><select id="what"></select></label>
+  <label><span id="lp"></span><select id="place"></select></label>
+  <label><span id="ld"></span><textarea id="desc" rows="3"></textarea></label>
+  <button class="go" id="next"></button></div>
+ <div id="out" hidden>
+  <div class="card"><h2 id="s2"></h2><table id="calls"></table></div>
+  <div class="card"><h2 id="s3"></h2><pre id="sum"></pre><button id="copy"></button></div>
+  <div class="card"><h2 id="s5"></h2><p class="warn-t" id="s5w"></p>
+   <label>Name (use a made-up name in this demo)<input id="name" autocomplete="off"></label>
+   <label>Date of incident<input id="when" type="date"></label>
+   <button class="go" data-doc="police">Statement for police (English)</button> <button data-doc="aff">Draft affirmation (New York)</button>
+   <pre id="doc"></pre><button id="copy2" hidden>Copy</button></div>
+  <div class="card"><h2 id="s4"></h2><ol id="follow"></ol></div>
+ </div>
+</section>
+<section id="grant" hidden>
+ <div class="card"><h2>What works today in this demo</h2><p>Three languages, a safety-first screen, where to call, a copyable summary and a follow-up list. No AI, no accounts, no data stored.</p></div>
+ <div class="card"><h2>What $5,000 adds in one year</h2><table>
+  <tr><td><b>$1,500</b></td><td>Private, secure server running open-source AI. A person describes what happened in their own language and gets a plain English summary. What they say is not used to train a company's model.</td></tr>
+  <tr><td><b>$2,000</b></td><td>Human review of the Chinese and Korean, including the AI's translations.</td></tr>
+  <tr><td><b>$800</b></td><td>Listening sessions in Flushing to find where people drop off.</td></tr>
+  <tr><td><b>$700</b></td><td>Privacy and safety review before any real person uses it.</td></tr>
+ </table><p class="m">Next build step: move the forms onto Docassemble, a free open-source tool that courts and legal aid groups use for guided forms.</p><p class="m">Amounts are estimates. A person checks each step. The AI gives no legal advice.</p></div>
+</section>
+</main>
+<script>
+const T={
+en:{title:"Help after anti-Asian hate",draft:"",danger:"Are you in danger now?",d911:"Call 911. You can ask for an interpreter.",s1:"1. What happened",lw:"Kind of incident",lp:"Where",ld:"In your words (leave out real names in this demo)",what:["Physical attack","Threat","Verbal harassment","Property damage","Refused service, job or housing"],place:["Flushing","Elsewhere in Queens","Brooklyn","Manhattan","Bronx","Staten Island","Outside New York City"],next:"Show my next steps",s2:"2. Who to call",s3:"3. Your summary",copy:"Copy summary",copied:"Copied",s4:"5. Follow up",s5:"4. Make a statement",s5w:"This is a draft. It is not a police report. An affirmation is signed under penalty of perjury. Have a lawyer and someone who speaks your language read it first.",follow:["Today: write down the time, place and any witnesses. Keep photos and messages.","Today: get medical care if hurt.","In 3 days: ask for your report or case number.","In 2 weeks: call back with that number. Ask for a lawyer referral."],c:["Emergency","New York State hate and bias line","NYPD Hate Crime Task Force","NYC human rights: housing, jobs, public places"]},
+zh:{title:"遭遇反亚裔仇恨后的帮助",draft:"中文为初稿翻译，尚未经人工审核。",danger:"您现在有危险吗？",d911:"请拨打 911。您可以要求翻译员。",s1:"1. 发生了什么",lw:"事件类型",lp:"地点",ld:"请用您自己的话描述（演示版请勿填写真实姓名）",what:["人身攻击","威胁","言语骚扰","财物损坏","被拒绝服务、工作或住房"],place:["法拉盛","皇后区其他地方","布鲁克林","曼哈顿","布朗克斯","史泰登岛","纽约市以外"],next:"查看下一步",s2:"2. 可以联系谁",s3:"3. 事件摘要",copy:"复制摘要",copied:"已复制",s4:"5. 后续跟进",s5:"4. 撰写陈述",s5w:"这只是草稿，不是警方报案记录。宣誓声明（affirmation）一经签署即承担伪证责任。签字前请让律师和懂中文的人先看。",follow:["今天：记下时间、地点和证人。保存照片和信息。","今天：如受伤，请就医。","3 天内：索取报案编号。","2 周内：凭编号回电，请求转介律师。"],c:["紧急情况","纽约州仇恨与偏见热线","纽约市警察局仇恨犯罪专案组","纽约市人权委员会：住房、就业、公共场所"]},
+ko:{title:"반아시아 혐오 피해 후 도움",draft:"한국어는 초벌 번역이며 아직 사람의 검토를 받지 않았습니다.",danger:"지금 위험한 상황입니까?",d911:"911에 전화하세요. 통역을 요청할 수 있습니다.",s1:"1. 무슨 일이 있었나요",lw:"사건 유형",lp:"장소",ld:"직접 설명해 주세요 (데모에서는 실명을 쓰지 마세요)",what:["신체 공격","위협","언어적 괴롭힘","재산 피해","서비스, 취업 또는 주거 거부"],place:["플러싱","퀸즈의 다른 지역","브루클린","맨해튼","브롱크스","스태튼 아일랜드","뉴욕시 외 지역"],next:"다음 단계 보기",s2:"2. 연락할 곳",s3:"3. 사건 요약",copy:"요약 복사",copied:"복사됨",s4:"5. 후속 조치",s5:"4. 진술서 작성",s5w:"초안이며 경찰 신고서가 아닙니다. 확약서(affirmation)는 위증죄의 책임을 지고 서명합니다. 서명 전에 변호사와 한국어를 하는 사람의 검토를 받으세요.",follow:["오늘: 시간, 장소, 목격자를 적어 두세요. 사진과 메시지를 보관하세요.","오늘: 다쳤다면 진료를 받으세요.","3일 후: 신고 접수 번호를 요청하세요.","2주 후: 그 번호로 다시 연락해 변호사 소개를 요청하세요."],c:["긴급 상황","뉴욕주 혐오·편견 핫라인","뉴욕 경찰 혐오범죄 전담반","뉴욕시 인권위원회: 주거, 고용, 공공장소"]}};
+const NUM=["911","1-844-662-4283","1-888-440-4283","311 / 212-416-0197"];
+const $=i=>document.getElementById(i);
+let S={v:"help",l:"en",what:0,place:0,desc:"",shown:false,name:"",when:"",doc:""};
+function render(){
+ const t=T[S.l];
+ for(const k of ["title","draft","danger","d911","s1","lw","lp","ld","next","s2","s3","copy","s4","s5","s5w"]) $(k).textContent=t[k];
+ for(const k of ["what","place"]){$(k).replaceChildren(...t[k].map((x,i)=>new Option(x,i)));$(k).value=S[k]}
+ if($("desc").value!==S.desc)$("desc").value=S.desc;
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.l));
+ document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.v));
+ $("help").hidden=S.v!=="help";$("grant").hidden=S.v!=="grant";$("out").hidden=!S.shown;
+ $("calls").replaceChildren(...t.c.map((n,i)=>{const r=document.createElement("tr"),a=r.insertCell(),b=r.insertCell();a.textContent=n;b.textContent=NUM[i];return r}));
+ $("sum").textContent="Incident: "+T.en.what[S.what]+"\nPlace: "+T.en.place[S.place]+"\nAccount (as typed): "+(S.desc||"(none)")+"\nDate written: "+new Date().toLocaleDateString("en-US");
+ for(const k of ["name","when"]) if($(k).value!==S[k]) $(k).value=S[k];
+ const who=S.name||"[NAME]",day=S.when||"[DATE]",where=T.en.place[S.place],kind=T.en.what[S.what].toLowerCase(),acct=S.desc||"[DESCRIBE WHAT HAPPENED, IN ENGLISH]";
+ $("doc").textContent=S.doc==="police"?"STATEMENT TO BRING TO POLICE (draft, not a police report)\n\nName: "+who+"\nDate of incident: "+day+"\nPlace: "+where+"\nType: "+kind+"\n\nWhat happened:\n"+acct+"\n\nI believe bias against Asian people may have played a part because: [WORDS SAID OR OTHER REASON]\nWitnesses: [NAMES OR NONE]\nInjuries or damage: [LIST]\nI ask that this be reviewed as a possible hate crime. Please give me a complaint number."
+ :S.doc==="aff"?"STATE OF NEW YORK\nAFFIRMATION OF "+who.toUpperCase()+"\n\n1. I have personal knowledge of the facts below unless I say otherwise.\n2. On "+day+", in "+where+", I experienced the following: "+kind+".\n3. "+acct+"\n4. [WORDS SAID, WITNESSES, INJURIES]\n\nI affirm this ___ day of ______, ____, under the penalties of perjury under the laws of New York, which may include a fine or imprisonment, that the foregoing is true, except as to matters alleged on information and belief and as to those matters I believe it to be true, and I understand that this document may be filed in an action or proceeding in a court of law.\n\n______________________\n"+who:"";
+ $("copy2").hidden=!S.doc;
+ $("follow").replaceChildren(...t.follow.map(x=>{const l=document.createElement("li");l.textContent=x;return l}));
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.l=b.dataset.l;render()});
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{S.v=b.dataset.v;render()});
+$("what").onchange=e=>{S.what=+e.target.value;render()};
+$("place").onchange=e=>{S.place=+e.target.value;render()};
+$("desc").oninput=e=>{S.desc=e.target.value;render()};
+$("next").onclick=()=>{S.shown=true;render()};
+$("copy").onclick=()=>navigator.clipboard.writeText($("sum").textContent).then(()=>$("copy").textContent=T[S.l].copied).catch(()=>{});
+$("name").oninput=e=>{S.name=e.target.value;render()};
+$("when").onchange=e=>{S.when=e.target.value;render()};
+document.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>{S.doc=b.dataset.doc;render()});
+$("copy2").onclick=()=>navigator.clipboard.writeText($("doc").textContent).then(()=>$("copy2").textContent="Copied").catch(()=>{});
+const h=window.claude?.hot;h?.snapshot(()=>S);
+const start=d=>{Object.assign(S,d||{});render()};
+h?.ready?h.ready(start):start(h?.data);
+</script></body></html>
