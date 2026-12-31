@@ -38,7 +38,7 @@ const Q=[
  {k:"name",q:["Your name?","您的姓名？","성함이 어떻게 되십니까?"],f:"text"},
  {k:"phone",q:["A phone number or email where they can reach you?","可以联系到您的电话或电子邮件？","연락받을 전화번호나 이메일은?"],f:"text"}];
 const W={
- hi:["I will ask one question at a time, then write the report in English and prepare the emails. You press send. Nothing leaves your phone until you do.","我会一次问一个问题，然后写好英文报告并准备好邮件。由您按发送。在您发送之前，任何内容都不会离开您的手机。","한 번에 하나씩 묻고, 영어 신고서와 이메일을 준비해 드립니다. 전송은 직접 누릅니다. 누르기 전에는 아무것도 보내지 않습니다."],
+ hi:["I will ask one question at a time, then write the report in English. I send nothing until you say yes.","我会一次问一个问题，然后写好英文报告。您同意之前，我不会发送任何内容。","한 번에 하나씩 묻고 영어 신고서를 만듭니다. 동의하기 전에는 아무것도 보내지 않습니다."],
  fz:["","如果您讲福州话或其他福建话，打字或讲普通话即可。打 911 时请说 “Fuzhounese”。",""],
  e911:["Call 911 now. Say your language and ask for an interpreter.","请马上打 911。说 “Chinese” 并要求翻译。","지금 911에 전화하세요. “Korean”이라고 말하고 통역을 요청하세요."],
  next:["Next","下一步","다음"],skip:["Skip","跳过","건너뛰기"],speak:["🎤 Tap and talk","🎤 点击说话","🎤 누르고 말하기"],stop:["Stop","停止","중지"],
@@ -53,7 +53,22 @@ const W={
  cal:["📅 Add my follow-up reminders","📅 添加跟进提醒","📅 후속 조치 알림 추가"],
  fu:["✉️ Email a follow-up","✉️ 发跟进邮件","✉️ 후속 이메일 보내기"],
  foot:["Free. Saves nothing. Not legal advice. Computer translation.","免费。不保存任何内容。不是法律意见。电脑翻译，如有不清楚请找人核对。","무료. 저장하지 않습니다. 법률 자문이 아닙니다. 컴퓨터 번역입니다."],
- other:["All other languages and options","其他语言和更多功能","다른 언어와 추가 기능"]};
+ other:["All other languages and options","其他语言和更多功能","다른 언어와 추가 기능"],
+ tr:["Translating into English…","正在翻译成英文……第一次需要下载约 110 MB，建议用 Wi-Fi。","영어로 번역 중… 처음에는 약 110MB를 내려받습니다. Wi-Fi를 권장합니다."],
+ nosk:["Send without translating","不翻译，直接继续","번역 없이 계속"],
+ orig:["⬇️ Download my original words (backup)","⬇️ 下载我的原话（备份）","⬇️ 내 원문 내려받기 (백업)"],
+ yesD:["To send, tap the microphone and say “yes send it”.","要发送，请按话筒，然后说“确认发送”。","보내려면 마이크를 누르고 “보내 주세요”라고 말하세요."],
+ yesM:["🎤 Say it to send","🎤 说“确认发送”","🎤 “보내 주세요” 말하기"],
+ yesT:["Send without speaking","不说话，直接发送","말하지 않고 보내기"],
+ nope:["I did not hear the exact words. Nothing was sent. Try again.","没有听到确认的话，尚未发送。请再试一次。","확인하는 말을 듣지 못했습니다. 보내지 않았습니다. 다시 해 주세요."],
+ ok:["Sent to:","已发送至：","다음으로 보냈습니다:"],
+ mail:["Your email is opening. Press send there.","正在打开您的邮箱，请在邮箱里按发送。","이메일이 열립니다. 거기에서 전송을 누르세요."],
+ vol:["🙋 Ask a volunteer to check this (native speaker or lawyer)","🙋 请志愿者核对（母语者或律师）","🙋 자원봉사자 확인 요청 (원어민 또는 변호사)"],
+ voln:["This emails your report to White Knight Law. We are still gathering volunteers, so a reply may take days. Do not wait to report.","这会把您的报告发给 White Knight Law。志愿者仍在招募中，回复可能需要几天。报案请不要等。","신고서가 White Knight Law로 전송됩니다. 자원봉사자를 모으는 중이라 며칠 걸릴 수 있습니다. 신고는 미루지 마세요."],
+ join:["I want to volunteer","我想做志愿者","자원봉사 하기"],
+ has:["I installed the free form filler","我已安装免费的自动填表工具","무료 자동 입력 도구를 설치했습니다"],
+ how:["Set up automatic form filling (one time)","设置自动填表（只需一次）","자동 양식 입력 설정 (한 번만)"],
+ sp:["State Police hate crime tip form","州警察仇恨犯罪举报表格","주 경찰 증오범죄 제보 양식"]};
 function say(x,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=x;$("chat").append(d);d.scrollIntoView({block:"nearest"});if(!me&&SOUND&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=VOICE[L];speechSynthesis.speak(u)}}
 let SOUND=false,REC=null;
 function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;$("ask").append(e);return e}
@@ -73,27 +88,62 @@ function ask(){clear();const q=Q[step];if(!q)return report();say(t(q.q));setTime
   el("button",t(W.next),"go",()=>{const v=i.value.trim();if(v)answer(q,v,v);else if(q.skip)answer(q,"",t(W.skip))});
   if(q.skip)el("button",t(W.skip),"",()=>answer(q,"",t(W.skip)))}
  if(step)el("button","←","small",()=>{step--;delete A[Q[step].k];while($("chat").lastChild&&!$("chat").lastChild.classList.contains("me"))$("chat").lastChild.remove();$("chat").lastChild?.remove();$("chat").lastChild?.remove();ask()})}
-async function english(x){if(!x||L==="en"||!self.Translator)return x;try{const o={sourceLanguage:L,targetLanguage:"en"};if(await Translator.availability(o)!=="available")return x;const tr=await Translator.create(o);return (await tr.translate(x))+"\n  [machine translation; original: "+x+"]"}catch{return x}}
-let TEXT="";
-async function report(){clear();const pick=k=>{const q=Q.find(q=>q.k===k);return q.en?q.en[A[k]]:A[k]};
- const fast=x=>Promise.race([english(x),new Promise(r=>setTimeout(()=>r(x),4000))]);
- const [d,w,p]=await Promise.all([A.desc,A.words,A.proof].map(fast));
- TEXT=["Report of a possible hate crime or bias incident","",pick("role"),"Name: "+A.name,"Contact: "+A.phone,"Date of incident: "+A.when,"What happened: "+pick("type"),"Location: "+pick("place")+", "+A.street+", "+pick("boro"),"Anyone hurt: "+(A.hurt===0?"Yes":"No"),"","Description"+(L==="en"?"":" (writer's language: "+(L==="zh"?(FZ?"Fuzhounese, written in Chinese":"Chinese"):"Korean")+"; interpreter needed)")+":",d,w?"\nExact words said:\n"+w:"",p?"\nWitnesses, cameras, photos:\n"+p:"","","I ask that this be recorded and reviewed for possible bias motivation. Please reply with a complaint or reference number and tell me the next step."].join("\n");
- say(t(W.ready));const pre=el("pre",TEXT);pre.lang="en";
- const to=["hctf@nypd.org","civil.rights@ag.ny.gov"];if(A.boro===0)to.push("HateCrimes@queensda.org");
- el("p",to.join("\n"),"m").style.whiteSpace="pre";
- link(t(W.send),"mailto:"+to.join(",")+"?subject="+encodeURIComponent("Possible hate crime report, "+A.when)+"&body="+encodeURIComponent(TEXT),"go");
- el("button",t(W.sent),"",after);el("button","←","small",()=>{step--;$("chat").lastChild.remove();ask()})}
+let TR=null,TEXT="",ORIG="",LIVE=false;
+if(location.protocol!=="file:")fetch("/api/send-report").then(r=>r.ok?r.json():{}).then(j=>LIVE=!!j.live).catch(()=>{});
+async function english(list){
+ if(!TR){const m=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5");TR=m.pipeline("translation","Xenova/opus-mt-"+L+"-en",{dtype:"q8"}).catch(e=>{TR=null;throw e})}
+ const tr=await TR,out=[];
+ for(const x of list){if(!x){out.push("");continue}
+  const parts=x.match(/[^。！？!?.\n]+[。！？!?.\n]*/g)||[x],done=[];
+  for(const p of parts)done.push((await tr(p.trim()))[0].translation_text);
+  out.push(done.join(" "))}
+ return out}
+function save(name,body,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click()}
+const to=()=>["hctf@nypd.org","civil.rights@ag.ny.gov"].concat(A.boro===0?["HateCrimes@queensda.org"]:[]);
+const mail=(addr,subj,body)=>"mailto:"+addr+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+let EN={},RUN=0;
+async function report(){clear();const run=++RUN,pick=k=>{const q=Q.find(q=>q.k===k);return q.en?q.en[A[k]]:A[k]};
+ const raw=[A.desc,A.words,A.proof].map(x=>x||"");let done=raw,ok=L==="en";
+ if(!ok){say(t(W.tr));const stop=new Promise(r=>{el("button",t(W.nosk),"",()=>r(null));setTimeout(()=>r(null),180000)});
+  const got=await Promise.race([english(raw).catch(()=>null),stop]);if(run!==RUN)return;if(got){done=got;ok=true}clear()}
+ const lang=L==="zh"?(FZ?"Fuzhounese, written in Chinese":"Chinese"):L==="ko"?"Korean":"English";
+ const [d,w,p]=done;EN={d,w,p};
+ ORIG=L==="en"?"":Q.map(q=>{const v=A[q.k];return v===undefined||v===""?null:t(q.q)+"\n"+(q.o?t(q.o[v]):v)}).filter(Boolean).join("\n\n");
+ TEXT=["Report of a possible hate crime or bias incident","",pick("role"),"Name: "+A.name,"Contact: "+A.phone,"Date of incident: "+A.when,"What happened: "+pick("type"),"Location: "+pick("place")+", "+A.street+", "+pick("boro"),"Anyone hurt: "+(A.hurt===0?"Yes":"No"),"",
+ "Description"+(L==="en"?"":ok?" (computer translation from "+lang+"; original below; interpreter needed)":" (NOT translated, written in "+lang+"; interpreter needed)")+":",d,w?"\nExact words said:\n"+w:"",p?"\nWitnesses, cameras, photos:\n"+p:"",ORIG&&ok?"\nOriginal words:\n"+raw.filter(Boolean).join("\n"):"",ORIG&&ok?"WARNING: computer translation can confuse who did or said what. Rely on the original words and confirm with an interpreter.":"","","I ask that this be recorded and reviewed for possible bias motivation. Please reply with a complaint or reference number and tell me the next step."].join("\n");
+ say(t(W.ready));el("pre",TEXT).lang="en";
+ if(ORIG)el("button",t(W.orig),"",()=>save("my-original-report.txt","\ufeff"+ORIG,"text/plain;charset=utf-8"));
+ el("p",to().join("\n"),"m").style.whiteSpace="pre";
+ say(t(W.yesD));
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(R)el("button",t(W.yesM),"go",()=>{if(REC)return;window.speechSynthesis?.cancel();const r=new R();r.lang=VOICE[L];r.onresult=e=>{if(isYes(e.results[0][0].transcript))send();else say(t(W.nope))};r.onend=()=>{REC=null};REC=r;r.start()});
+ el("button",t(W.yesT),R?"":"go",send);
+ volunteer();
+ el("button","←","small",()=>{RUN++;step--;$("chat").lastChild.remove();ask()})}
+function isYes(x){const n=x.toLowerCase().replace(/[^\p{L}]/gu,"");return({en:["yessendit","yessend"],zh:["确认发送","確認發送","確认发送"],ko:["보내주세요","네보내주세요"]})[L].includes(n)}
+function volunteer(){const lang=L==="zh"?(FZ?"Fuzhounese":"Chinese"):L==="ko"?"Korean":"English";
+ el("p",t(W.voln),"m");link(t(W.vol),mail("sc@whiteknightlaw.org","Volunteer check request ("+lang+")","Please have a native speaker or lawyer check this report. I agree to share it with a volunteer.\n\n"+TEXT+(ORIG?"\n\nMy original answers:\n"+ORIG:"")))}
+let SENDING=false;
+async function send(){if(SENDING)return;SENDING=true;
+ if(LIVE){try{const r=await fetch("/api/send-report",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({confirmed:true,report:TEXT,queens:A.boro===0,date:A.when,contact:A.phone})});if(r.ok){SENDING=false;say(t(W.ok)+"\n"+to().join("\n"));return after(true)}}catch{}}
+ SENDING=false;say(t(W.mail));clear();link("✉️",mail(to().join(","),"Possible hate crime report, "+A.when,TEXT),"go");el("button",t(W.sent),"",()=>after());location.href=mail(to().join(","),"Possible hate crime report, "+A.when,TEXT)}
 const copy=()=>navigator.clipboard?.writeText(TEXT).catch(()=>{});
-function after(){clear();say(t(W.sent),true);say(t(W.police));link("911","tel:911","red");say(t(W.num));const i=el("input","");i.setAttribute("aria-label",t(W.num));
+function after(auto){clear();if(!auto)say(t(W.sent),true);say(t(W.police));link("911","tel:911","red");say(t(W.num));const i=el("input","");i.setAttribute("aria-label",t(W.num));
  const go=()=>{A.num=i.value.trim();plan()};el("button",t(W.next),"go",go)}
 function plan(){clear();if(A.num)say(A.num,true);say(t(W.flow));say(t(W.also));
  const also=[["https://forms.ny.gov/s3/DHR-Bias-Incident-Form",["State hate and bias form (can be anonymous)","州仇恨与偏见表格（可匿名）","주 혐오·편견 신고 양식 (익명 가능)"]]];
  if([2,3,4].includes(A.place))also.push(["https://www.nyc.gov/site/cchr/about/report-discrimination.page",["City Human Rights Commission (within 1 year)","市人权委员会（一年内）","시 인권위원회 (1년 이내)"]]);
  if(A.role!==2)also.push(["https://ovs.ny.gov/victim-compensation",["Money for victims: tell police within 1 week","受害人赔偿金：须在一周内报警","피해자 보상금: 1주 안에 경찰 신고"]]);
  also.push(["https://stopaapihate.org/report-hate/",["Stop AAPI Hate (community record)","Stop AAPI Hate（社区记录）","Stop AAPI Hate (지역사회 기록)"]]);
- for(const [u,n] of also)link(t(n),u).onclick=copy;
+ also.splice(1,0,["https://forms.ny.gov/s3/Hate-Crime-Tips",W.sp]);
+ let has=false;try{has=localStorage.getItem("pobFiller")==="1"}catch{}
+ const fill=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({name:A.name,contact:A.phone,role:A.role,type:A.type,place:A.place,street:A.street,city:Q.find(q=>q.k==="boro").en[A.boro],date:A.when,text:TEXT}))));
+ const links=also.map(([u,n])=>{const a=link(t(n),u);a.onclick=copy;return [a,u]});
+ const set=()=>links.forEach(([a,u])=>{if(u.startsWith("https://forms.ny.gov/"))a.href=has?u+"#pob="+fill:u});set();
+ const c=el("button",(has?"☑ ":"☐ ")+t(W.has),"small",()=>{has=!has;try{localStorage.setItem("pobFiller",has?"1":"0")}catch{}c.textContent=(has?"☑ ":"☐ ")+t(W.has);set()});
+ link(t(W.how),location.protocol==="file:"?"autofill.html":"/proof-of-bias/autofill").target="_blank";
  el("button",t(W.cal),"go",ics);
+ volunteer();link(t(W.join),"mailto:sc@whiteknightlaw.org?subject="+encodeURIComponent("I want to volunteer (Proof of Bias)"),"small");
  link(t(W.fu),"mailto:hctf@nypd.org?subject="+encodeURIComponent("Follow-up on hate crime report "+(A.num||A.when))+"&body="+encodeURIComponent("I am following up on my report about an incident on "+A.when+" at "+A.street+"."+(A.num?" Complaint number: "+A.num+".":" I do not yet have a complaint number.")+" Please tell me who is handling it and what happens next.\n\n"+A.name+"\n"+A.phone))}
 function ics(){const day=(base,n)=>{const d=new Date(base);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10).replace(/-/g,"")},now=new Date().toISOString().slice(0,10);
  const ev=[[day(now,2),["Has a detective called? If not, call your precinct","警探来电了吗？如没有，请致电警察分局","형사 연락이 왔나요? 없으면 경찰서에 전화"]],[day(A.when,6),["Last days to tell police, for victim money","申请赔偿金：报警期限快到了","피해자 보상: 경찰 신고 기한 임박"]],[day(now,14),["Ask for an update on your report","查询报案进展","신고 진행 상황 문의"]]];
