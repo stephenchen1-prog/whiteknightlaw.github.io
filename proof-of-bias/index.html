@@ -68,6 +68,10 @@ const W={
  join:["I want to volunteer","我想做志愿者","자원봉사 하기"],
  has:["I installed the free form filler","我已安装免费的自动填表工具","무료 자동 입력 도구를 설치했습니다"],
  how:["Set up automatic form filling (one time)","设置自动填表（只需一次）","자동 양식 입력 설정 (한 번만)"],
+ who:["Talk to a real person. Say your language to ask for an interpreter.","找真人帮忙。请说 “Chinese” 要求翻译。","사람과 직접 통화하세요. “Korean”이라고 말하면 통역을 요청할 수 있습니다."],
+ sh:["📞 Crime victim hotline, 24 hours (Safe Horizon)","📞 罪案受害人热线，24小时 (Safe Horizon)","📞 범죄 피해자 상담 전화, 24시간 (Safe Horizon)"],
+ ny:["📞 New York State hate hotline, weekdays 9 to 5","📞 纽约州仇恨事件热线，工作日 9 点至 5 点","📞 뉴욕주 증오 신고 전화, 평일 9시-5시"],
+ hc:["📞 NYPD Hate Crime Task Force","📞 纽约市警察局仇恨犯罪专案组","📞 NYPD 증오범죄 전담반"],
  sp:["State Police hate crime tip form","州警察仇恨犯罪举报表格","주 경찰 증오범죄 제보 양식"]};
 function say(x,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=x;$("chat").append(d);d.scrollIntoView({block:"nearest"});if(!me&&SOUND&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=VOICE[L];speechSynthesis.speak(u)}}
 let SOUND=false,REC=null;
@@ -121,7 +125,8 @@ async function report(){clear();const run=++RUN,pick=k=>{const q=Q.find(q=>q.k==
  volunteer();
  el("button","←","small",()=>{RUN++;step--;$("chat").lastChild.remove();ask()})}
 function isYes(x){const n=x.toLowerCase().replace(/[^\p{L}]/gu,"");return({en:["yessendit","yessend"],zh:["确认发送","確認發送","確认发送"],ko:["보내주세요","네보내주세요"]})[L].includes(n)}
-function volunteer(){const lang=L==="zh"?(FZ?"Fuzhounese":"Chinese"):L==="ko"?"Korean":"English";
+function people(){el("p",t(W.who),"m");link(t(W.sh),"tel:+18006214673");link(t(W.ny),"tel:+18446624283");link(t(W.hc),"tel:+18884404283")}
+function volunteer(){people();const lang=L==="zh"?(FZ?"Fuzhounese":"Chinese"):L==="ko"?"Korean":"English";
  el("p",t(W.voln),"m");link(t(W.vol),mail("sc@whiteknightlaw.org","Volunteer check request ("+lang+")","Please have a native speaker or lawyer check this report. I agree to share it with a volunteer.\n\n"+TEXT+(ORIG?"\n\nMy original answers:\n"+ORIG:"")))}
 let SENDING=false;
 async function send(){if(SENDING)return;SENDING=true;
