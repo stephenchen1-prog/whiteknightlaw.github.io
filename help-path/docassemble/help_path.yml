@@ -1,0 +1,49 @@
+metadata:
+  title: Help Path (draft statement after a hate incident)
+---
+mandatory: True
+code: |
+  safety_screen
+  statement_screen
+---
+question: Are you in danger now?
+subquestion: If yes, call 911. You can ask for an interpreter.
+continue button field: safety_screen
+---
+question: What happened?
+fields:
+  - Your name: person_name
+  - Date of the incident: incident_date
+    datatype: date
+  - Where: incident_place
+  - Kind of incident: incident_kind
+    choices:
+      - Physical attack
+      - Threat
+      - Verbal harassment
+      - Property damage
+      - Refused service, job or housing
+  - What happened, in your words: account
+    input type: area
+  - Words said, or other reason you believe bias played a part: bias_reason
+    input type: area
+    required: False
+---
+question: Your draft statement
+subquestion: |
+  This is a draft, not a police report and not legal advice.
+
+  **Name:** ${ person_name }
+
+  **Date:** ${ incident_date }
+
+  **Place:** ${ incident_place }
+
+  **Kind:** ${ incident_kind }
+
+  **What happened:** ${ account }
+
+  **Why I believe bias may have played a part:** ${ bias_reason }
+
+  I ask that this be reviewed as a possible hate crime. Please give me a complaint number.
+event: statement_screen

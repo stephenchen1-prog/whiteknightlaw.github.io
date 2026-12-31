@@ -16,7 +16,7 @@ small,.m{color:var(--mute)}pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,m
 table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
-<small>DEMO by White Knight Law. Not a police report or legal advice. Nothing you type is sent or saved.</small>
+<small>DEMO by White Knight Law. Not a police report or legal advice. Nothing you type is sent or saved. <a href="https://github.com/stephenchen1-prog/whiteknightlaw.github.io/tree/main/help-path" style="color:inherit">Open source</a>.</small>
 <h1 id="title"></h1>
 <div class="row" id="tabs"><button data-v="help">Help tool</button><button data-v="grant">With $5,000</button></div>
 <section id="help">
@@ -34,19 +34,18 @@ table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--line);pa
   <div class="card"><h2 id="s5"></h2><p class="warn-t" id="s5w"></p>
    <label>Name (use a made-up name in this demo)<input id="name" autocomplete="off"></label>
    <label>Date of incident<input id="when" type="date"></label>
-   <button class="go" data-doc="police">Statement for police (English)</button> <button data-doc="aff">Draft affirmation (New York)</button>
+   <button class="go" data-doc="police">Statement for police (English)</button> <button data-doc="aff" hidden>Draft affirmation (New York)</button>
    <pre id="doc"></pre><button id="copy2" hidden>Copy</button></div>
-  <div class="card"><h2 id="s4"></h2><ol id="follow"></ol></div>
+  <div class="card"><h2 id="s4"></h2><ol id="follow"></ol><div class="row"><button id="ics">Add reminders to calendar</button><button id="csv">Download record (CSV for CiviCRM)</button><button id="print">Print</button></div></div>
  </div>
 </section>
 <section id="grant" hidden>
- <div class="card"><h2>What works today in this demo</h2><p>Three languages, a safety-first screen, where to call, a copyable summary and a follow-up list. No AI, no accounts, no data stored.</p></div>
+ <div class="card"><h2>What works today, free</h2><p>Three languages, a safety-first screen, where to call, a draft statement for police, follow-up reminders and a CiviCRM-ready record. Open source. No accounts. Nothing is stored.</p></div>
  <div class="card"><h2>What $5,000 adds in one year</h2><table>
-  <tr><td><b>$1,500</b></td><td>Private, secure server running open-source AI. A person describes what happened in their own language and gets a plain English summary. What they say is not used to train a company's model.</td></tr>
-  <tr><td><b>$2,000</b></td><td>Human review of the Chinese and Korean, including the AI's translations.</td></tr>
-  <tr><td><b>$800</b></td><td>Listening sessions in Flushing to find where people drop off.</td></tr>
-  <tr><td><b>$700</b></td><td>Privacy and safety review before any real person uses it.</td></tr>
- </table><p class="m">Next build step: move the forms onto Docassemble, a free open-source tool that courts and legal aid groups use for guided forms.</p><p class="m">Amounts are estimates. A person checks each step. The AI gives no legal advice.</p></div>
+  <tr><td><b>$2,500</b></td><td>Human review of the Chinese and Korean, and interpreter testing.</td></tr>
+  <tr><td><b>$1,500</b></td><td>Listening sessions in Flushing to find where people drop off.</td></tr>
+  <tr><td><b>$1,000</b></td><td>Privacy, safety and legal review before wider use.</td></tr>
+ </table><p class="m">Amounts are estimates. The money pays for people, not servers.</p></div>
 </section>
 </main>
 <script>
@@ -85,6 +84,11 @@ $("name").oninput=e=>{S.name=e.target.value;render()};
 $("when").onchange=e=>{S.when=e.target.value;render()};
 document.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>{S.doc=b.dataset.doc;render()});
 $("copy2").onclick=()=>navigator.clipboard.writeText($("doc").textContent).then(()=>$("copy2").textContent="Copied").catch(()=>{});
+const save=(n,t,c)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click();URL.revokeObjectURL(a.href)};
+const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+$("csv").onclick=()=>save("help-path-record.csv","text/csv",["First Name,Last Name,Activity Type,Activity Date,Subject,Details",[S.name.split(" ")[0]||"",S.name.split(" ").slice(1).join(" "),"Hate incident follow-up",S.when,T.en.what[S.what]+" - "+T.en.place[S.place],S.desc].map(q).join(",")].join("\r\n"));
+$("ics").onclick=()=>{const d=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10).replace(/-/g,"");const ev=(n,m)=>["BEGIN:VEVENT","UID:hp-"+n+"-"+Date.now()+"@whiteknightlaw.org","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+d(n),"SUMMARY:"+m,"END:VEVENT"].join("\r\n");save("follow-up.ics","text/calendar",["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//White Knight Law//Help Path//EN",ev(3,"Ask for your report number"),ev(14,"Call back and ask for a lawyer referral"),"END:VCALENDAR"].join("\r\n"))};
+$("print").onclick=()=>window.print();
 const h=window.claude?.hot;h?.snapshot(()=>S);
 const start=d=>{Object.assign(S,d||{});render()};
 h?.ready?h.ready(start):start(h?.data);
