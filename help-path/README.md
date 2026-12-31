@@ -1,4 +1,4 @@
-# Help Path
+# Asian Hate Crime Help
 
 What to do after an anti-Asian hate incident, in English, Chinese or Korean. A White Knight Law project. MIT license.
 
