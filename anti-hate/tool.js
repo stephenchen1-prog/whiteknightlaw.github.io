@@ -1,27 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Proof of Bias: Hate Crime Help Assistant</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#f4f6f5;color:#14211d}
-main{max-width:620px;margin:0 auto;padding:12px 12px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:18px;margin:4px 0}a{color:#0b5d4b}
-.msg{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;margin:10px 40px 10px 0;box-shadow:0 1px 2px #0002;white-space:pre-wrap}
-.me{background:#0b5d4b;color:#fff;border-radius:16px 16px 4px 16px;margin:10px 0 10px 40px}
-button,.btn{font:inherit;display:block;width:100%;min-height:52px;margin:8px 0;padding:12px;border-radius:12px;border:2px solid #0b5d4b;background:#fff;color:#0b5d4b;text-align:center;text-decoration:none;cursor:pointer}
-.go{background:#0b5d4b;color:#fff;font-weight:700}.red{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}
-.small{width:auto;min-height:40px;margin:0;padding:6px 12px;font-size:15px}
-input,textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid #9ab}
-pre{white-space:pre-wrap;background:#fff;border-radius:12px;padding:12px;font:14px/1.45 ui-monospace,monospace}
-.m{font-size:14px;color:#55645f}
-</style></head><body><main>
-<header><h1 id="title">Proof of Bias</h1><button class="small" id="leave">Leave · 离开 · 나가기</button></header>
-<div id="chat" aria-live="polite"></div><div id="ask"></div>
-<p class="m" id="foot"></p>
-</main><script>
-if(location.search.includes("view=grant"))location.replace((location.protocol==="file:"?"full.html":"/proof-of-bias/full")+location.search);
-const $=i=>document.getElementById(i),FULL=location.protocol==="file:"?"full.html":"/proof-of-bias/full";
-const I={en:0,zh:1,ko:2},VOICE={en:"en-US",zh:"zh-CN",ko:"ko-KR"};
+const ASIAN=window.PAGE.asian;
+if(ASIAN&&location.search.includes("view=grant"))location.replace("/proof-of-bias/full"+location.search);
+const $=i=>document.getElementById(i),FULL="/proof-of-bias/full";
+const I={en:0,zh:1,ko:2};
+const VOICE={en:"en-US",es:"es-US",zh:"zh-CN",ru:"ru-RU",bn:"bn-BD",ht:"ht-HT",ko:"ko-KR",ar:"ar-EG",ur:"ur-PK",fr:"fr-FR",pl:"pl-PL"};
+const NATIVE={en:"English",es:"Español",zh:"中文",ru:"Русский",bn:"বাংলা",ht:"Kreyòl Ayisyen",ko:"한국어",ar:"العربية",ur:"اردو",fr:"Français",pl:"Polski"};
+const ENG={en:"English",es:"Spanish",zh:"Chinese",ru:"Russian",bn:"Bengali",ht:"Haitian Creole",ko:"Korean",ar:"Arabic",ur:"Urdu",fr:"French",pl:"Polish"};
+const MT=["zh","ko","es","ru","ar","fr","pl"];
 let L="en",FZ=false,A={},step=0;
-const t=a=>a[I[L]];
+const t=a=>a[I[L]]||(MORE[L]&&MORE[L][KEY.indexOf(a[0])])||(NEW[L]&&NEW[L][a[0]])||a[0];
 const yn=[["Yes","是","예"],["No","不是","아니요"]];
 const Q=[
  {k:"danger",q:["Are you in danger right now?","您现在有危险吗？","지금 위험한 상황입니까?"],o:yn},
@@ -81,14 +67,23 @@ const W={
  ny:["📞 New York State hate hotline, weekdays 9 to 5","📞 纽约州仇恨事件热线，工作日 9 点至 5 点","📞 뉴욕주 증오 신고 전화, 평일 9시-5시"],
  hc:["📞 NYPD Hate Crime Task Force","📞 纽约市警察局仇恨犯罪专案组","📞 NYPD 증오범죄 전담반"],
  sp:["State Police hate crime tip form","州警察仇恨犯罪举报表格","주 경찰 증오범죄 제보 양식"]};
+const NEW={"zh": {"Why do you think it happened?": "您认为事情为什么发生？", "My race or color": "我的种族或肤色", "My ethnicity or where I am from": "我的族裔或来自的国家", "My religion": "我的宗教", "My sexual orientation or gender": "我的性取向或性别", "A disability": "残障", "I am not sure": "我不确定"}, "ko": {"Why do you think it happened?": "왜 이런 일이 일어났다고 생각합니까?", "My race or color": "인종이나 피부색", "My ethnicity or where I am from": "민족이나 출신 국가", "My religion": "종교", "My sexual orientation or gender": "성적 지향이나 성별", "A disability": "장애", "I am not sure": "잘 모르겠습니다"}};
+if(!ASIAN)Q.splice(Q.findIndex(q=>q.k==="hurt"),0,{k:"why",q:["Why do you think it happened?"],o:[["My race or color"],["My ethnicity or where I am from"],["My religion"],["My sexual orientation or gender"],["A disability"],["I am not sure"]],en:["Race or color","Ethnicity or national origin","Religion","Sexual orientation or gender","Disability","Not sure"]});
+W.auto=["Automatic translation is not available in this language. Your words stay in your language, and an interpreter will be needed."];
+const CAL=[["Has a detective called? If not, call your precinct","警探来电了吗？如没有，请致电警察分局","형사 연락이 왔나요? 없으면 경찰서에 전화"],["Last days to tell police, for victim money","申请赔偿金：报警期限快到了","피해자 보상: 경찰 신고 기한 임박"],["Ask for an update on your report","查询报案进展","신고 진행 상황 문의"],["City rights complaint: one year deadline is near","市人权投诉：一年期限快到了","시 인권 진정: 1년 기한 임박"]];
 function say(x,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=x;$("chat").append(d);d.scrollIntoView({block:"nearest"});if(!me&&SOUND&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=VOICE[L];speechSynthesis.speak(u)}}
 let SOUND=false,REC=null;
 function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;$("ask").append(e);return e}
 function link(text,href,cls){const a=el("a",text,"btn "+(cls||""));a.href=href;if(href.startsWith("http")){a.target="_blank";a.rel="noopener"}return a}
 const clear=()=>{$("ask").replaceChildren();if(REC){REC.onresult=null;REC.abort();REC=null}};
-function start(){clear();$("chat").replaceChildren();A={};step=0;say("Choose your language · 请选择语言 · 언어를 선택하세요");
- for(const [n,l,f] of [["中文","zh"],["한국어","ko"],["English","en"],["福建话 / 福州话","zh",true]])el("button",n,"go",()=>{L=l;FZ=!!f;SOUND=true;document.documentElement.lang=VOICE[L];$("chat").replaceChildren();$("foot").textContent=t(W.foot);const o=el;say(t(W.hi)+(FZ?"\n\n"+W.fz[1]:""));ask()});
- link("Español, বাংলা and more · 其他语言",FULL)}
+function begin(l,f){L=l;FZ=!!f;SOUND=true;document.documentElement.lang=VOICE[L];document.documentElement.dir=L==="ar"||L==="ur"?"rtl":"ltr";$("chat").replaceChildren();$("foot").textContent=t(W.foot);say(t(W.hi)+(FZ?"\n\n"+W.fz[1]:"")+(L==="en"||MT.includes(L)?"":"\n\n"+t(W.auto)));ask()}
+function start(){clear();$("chat").replaceChildren();A={};step=0;document.documentElement.dir="ltr";say("Choose your language · Elija su idioma · 请选择语言 · 언어를 선택하세요");
+ for(const l of window.PAGE.langs){el("button",NATIVE[l],"go",()=>begin(l)).dataset.l=l;if(ASIAN&&l==="zh")el("button","福建话 / 福州话","go",()=>begin("zh",true))}
+ if(ASIAN)link("More languages · 其他语言",FULL);else el("button","More languages · Más idiomas · 其他语言","",others)}
+function others(){clear();for(const o of OTHER)el("button",o[1],"",()=>card(o));el("button","←","small",()=>start())}
+function card([code,name,english,rtl,lines]){clear();const d=document.createElement("div");d.className="msg";d.dir=rtl?"rtl":"ltr";
+ d.textContent=(lines||["Hate crime help","I need an interpreter.","If you are in danger, call 911 and say the name of your language: "+english+".","New York State hate and bias line: 1-844-662-4283. Ask for an interpreter.","Write down, in your own language, the date, time, place, what happened and the exact words used."]).join("\n\n");$("ask").append(d);
+ link("911","tel:911","red");link("1-844-662-4283","tel:+18446624283","go");el("button","←","small",others)}
 function answer(q,value,shown){A[q.k]=value;say(shown,true);
  if(q.k==="danger"&&value===0){say(t(W.e911));clear();link("911","tel:911","red");el("button",t(W.next),"",()=>{step++;ask()});return}
  step++;ask()}
@@ -106,7 +101,7 @@ async function english(list){
  if(!TR){const m=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5");TR=m.pipeline("translation","Xenova/opus-mt-"+L+"-en",{dtype:"q8"}).catch(e=>{TR=null;throw e})}
  const tr=await TR,out=[];
  for(const x of list){if(!x){out.push("");continue}
-  const parts=x.match(/[^。！？!?.\n]+[。！？!?.\n]*/g)||[x],done=[];
+  const parts=x.match(/[^。！？!?.؟\n]+[。！？!?.؟\n]*/g)||[x],done=[];
   for(const p of parts)done.push((await tr(p.trim()))[0].translation_text);
   out.push(done.join(" "))}
  return out}
@@ -116,12 +111,12 @@ const mail=(addr,subj,body)=>"mailto:"+addr+"?subject="+encodeURIComponent(subj)
 let EN={},RUN=0;
 async function report(){clear();const run=++RUN,pick=k=>{const q=Q.find(q=>q.k===k);return q.en?q.en[A[k]]:A[k]};
  const raw=[A.desc,A.words,A.proof].map(x=>x||"");let done=raw,ok=L==="en";
- if(!ok){say(t(W.tr));const stop=new Promise(r=>{el("button",t(W.nosk),"",()=>r(null));setTimeout(()=>r(null),180000)});
+ if(!ok&&MT.includes(L)){say(t(W.tr));const stop=new Promise(r=>{el("button",t(W.nosk),"",()=>r(null));setTimeout(()=>r(null),180000)});
   const got=await Promise.race([english(raw).catch(()=>null),stop]);if(run!==RUN)return;if(got){done=got;ok=true}clear()}
- const lang=L==="zh"?(FZ?"Fuzhounese, written in Chinese":"Chinese"):L==="ko"?"Korean":"English";
+ const lang=FZ?"Fuzhounese, written in Chinese":ENG[L];
  const [d,w,p]=done;EN={d,w,p};
  ORIG=L==="en"?"":Q.map(q=>{const v=A[q.k];return v===undefined||v===""?null:t(q.q)+"\n"+(q.o?t(q.o[v]):v)}).filter(Boolean).join("\n\n");
- TEXT=["Report of a possible hate crime or bias incident","",pick("role"),"Name: "+A.name,"Contact: "+A.phone,"Date of incident: "+A.when,"What happened: "+pick("type"),"Location: "+pick("place")+", "+A.street+", "+pick("boro"),"Anyone hurt: "+(A.hurt===0?"Yes":"No"),"",
+ TEXT=["Report of a possible hate crime or bias incident","",pick("role"),"Name: "+A.name,"Contact: "+A.phone,"Date of incident: "+A.when,"What happened: "+pick("type"),"Location: "+pick("place")+", "+A.street+", "+pick("boro"),"Anyone hurt: "+(A.hurt===0?"Yes":"No")+(ASIAN?"":"\nPossible motive, as I understand it: "+pick("why")),"",
  "Description"+(L==="en"?"":ok?" (computer translation from "+lang+"; original below; interpreter needed)":" (NOT translated, written in "+lang+"; interpreter needed)")+":",d,w?"\nExact words said:\n"+w:"",p?"\nWitnesses, cameras, photos:\n"+p:"",ORIG&&ok?"\nOriginal words:\n"+raw.filter(Boolean).join("\n"):"",ORIG&&ok?"WARNING: computer translation can confuse who did or said what. Rely on the original words and confirm with an interpreter.":"","","I ask that this be recorded and reviewed for possible bias motivation. Please reply with a complaint or reference number and tell me the next step."].join("\n");
  say(t(W.ready));el("pre",TEXT).lang="en";
  if(ORIG)el("button",t(W.orig),"",()=>save("my-original-report.txt","\ufeff"+ORIG,"text/plain;charset=utf-8"));
@@ -132,9 +127,9 @@ async function report(){clear();const run=++RUN,pick=k=>{const q=Q.find(q=>q.k==
  el("button",t(W.yesT),R?"":"go",send);
  volunteer();
  el("button","←","small",()=>{RUN++;step--;$("chat").lastChild.remove();ask()})}
-function isYes(x){const n=x.toLowerCase().replace(/[^\p{L}]/gu,"");return({en:["yessendit","yessend"],zh:["确认发送","確認發送","確认发送"],ko:["보내주세요","네보내주세요"]})[L].includes(n)}
+function isYes(x){const n=v=>v.toLowerCase().replace(/[^\p{L}\p{M}]/gu,"");return({en:["yes send it","yes send"],zh:["确认发送","確認發送","確认发送"],ko:["보내 주세요","네 보내 주세요"],es:["sí envíalo","si envialo","sí envíelo"],ru:["да отправить","да отправь"],bn:["হ্যাঁ পাঠান"],ht:["wi voye li"],ar:["نعم أرسل","نعم ارسل"],ur:["ہاں بھیج دیں"],fr:["oui envoyez","oui envoie"],pl:["tak wyślij"]})[L].map(n).includes(n(x))}
 function people(){el("p",t(W.who),"m");link(t(W.sh),"tel:+18006214673");link(t(W.ny),"tel:+18446624283");link(t(W.hc),"tel:+18884404283")}
-function volunteer(){people();const lang=L==="zh"?(FZ?"Fuzhounese":"Chinese"):L==="ko"?"Korean":"English";
+function volunteer(){people();const lang=FZ?"Fuzhounese":ENG[L];
  el("p",t(W.voln),"m");link(t(W.vol),mail("sc@whiteknightlaw.org","Volunteer check request ("+lang+")","Please have a native speaker or lawyer check this report. I agree to share it with a volunteer.\n\n"+TEXT+(ORIG?"\n\nMy original answers:\n"+ORIG:"")))}
 let SENDING=false;
 async function send(){if(SENDING)return;SENDING=true;
@@ -147,15 +142,15 @@ function plan(){clear();if(A.num)say(A.num,true);say(t(W.flow));say(t(W.also));
  const also=[["https://forms.ny.gov/s3/DHR-Bias-Incident-Form",["State hate and bias form (can be anonymous)","州仇恨与偏见表格（可匿名）","주 혐오·편견 신고 양식 (익명 가능)"]]];
  if([2,3,4].includes(A.place))also.push(["https://www.nyc.gov/site/cchr/about/report-discrimination.page",["City Human Rights Commission (within 1 year)","市人权委员会（一年内）","시 인권위원회 (1년 이내)"]]);
  if(A.role!==2)also.push(["https://ovs.ny.gov/victim-compensation",["Money for victims: tell police within 1 week","受害人赔偿金：须在一周内报警","피해자 보상금: 1주 안에 경찰 신고"]]);
- also.push(["https://stopaapihate.org/report-hate/",["Stop AAPI Hate (community record)","Stop AAPI Hate（社区记录）","Stop AAPI Hate (지역사회 기록)"]]);
+ if(ASIAN)also.push(["https://stopaapihate.org/report-hate/",["Stop AAPI Hate (community record)","Stop AAPI Hate（社区记录）","Stop AAPI Hate (지역사회 기록)"]]);
  also.splice(1,0,["https://forms.ny.gov/s3/Hate-Crime-Tips",W.sp]);
  let has=false;try{has=localStorage.getItem("pobFiller")==="1"}catch{}
  const fill=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({name:A.name,contact:A.phone,role:A.role,type:A.type,place:A.place,street:A.street,city:Q.find(q=>q.k==="boro").en[A.boro],date:A.when,text:TEXT}))));
  const links=also.map(([u,n])=>{const a=link(t(n),u);a.onclick=copy;return [a,u]});
  const set=()=>links.forEach(([a,u])=>{if(u.startsWith("https://forms.ny.gov/"))a.href=has?u+"#pob="+fill:u});set();
- stateSubmit();
+ if(ASIAN)stateSubmit();
  const c=el("button",(has?"☑ ":"☐ ")+t(W.has),"small",()=>{has=!has;try{localStorage.setItem("pobFiller",has?"1":"0")}catch{}c.textContent=(has?"☑ ":"☐ ")+t(W.has);set()});
- link(t(W.how),location.protocol==="file:"?"autofill.html":"/proof-of-bias/autofill").target="_blank";
+ link(t(W.how),"/proof-of-bias/autofill").target="_blank";
  el("button",t(W.cal),"go",ics);
  volunteer();link(t(W.join),"mailto:sc@whiteknightlaw.org?subject="+encodeURIComponent("I want to volunteer (Proof of Bias)"),"small");
  link(t(W.fu),"mailto:hctf@nypd.org?subject="+encodeURIComponent("Follow-up on hate crime report "+(A.num||A.when))+"&body="+encodeURIComponent("I am following up on my report about an incident on "+A.when+" at "+A.street+"."+(A.num?" Complaint number: "+A.num+".":" I do not yet have a complaint number.")+" Please tell me who is handling it and what happens next.\n\n"+A.name+"\n"+A.phone))}
@@ -167,11 +162,10 @@ async function stateSubmit(){let live=false;try{live=(await (await fetch("/api/s
   try{const r=await (await fetch("/api/submit-forms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({confirmed:true,name:A.name,contact:A.phone,role:A.role,type:A.type,place:A.place,street:A.street,city:Q.find(q=>q.k==="boro").en[A.boro],date:A.when,text:TEXT,bias,outreach:true,followup:true})})).json();good=!!(r.forms&&r.forms.dhr.submitted&&r.forms.police.submitted)}catch{}
   A.sent=true;say(t(good?W.sfOk:W.sfNo))})}
 function ics(){const day=(base,n)=>{const d=new Date(base);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10).replace(/-/g,"")},now=new Date().toISOString().slice(0,10);
- const ev=[[day(now,2),["Has a detective called? If not, call your precinct","警探来电了吗？如没有，请致电警察分局","형사 연락이 왔나요? 없으면 경찰서에 전화"]],[day(A.when,6),["Last days to tell police, for victim money","申请赔偿金：报警期限快到了","피해자 보상: 경찰 신고 기한 임박"]],[day(now,14),["Ask for an update on your report","查询报案进展","신고 진행 상황 문의"]]];
- if([2,3,4].includes(A.place))ev.push([day(A.when,330),["City rights complaint: one year deadline is near","市人权投诉：一年期限快到了","시 인권 진정: 1년 기한 임박"]]);
+ const ev=[[day(now,2),CAL[0]],[day(A.when,6),CAL[1]],[day(now,14),CAL[2]]];
+ if([2,3,4].includes(A.place))ev.push([day(A.when,330),CAL[3]]);
  const s="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//WKL//ProofOfBias//EN\r\n"+ev.filter(e=>e[0]>=day(now,0)).map((e,i)=>"BEGIN:VEVENT\r\nUID:pob"+i+"-"+Date.now()+"@whiteknightlaw.org\r\nDTSTAMP:"+day(now,0)+"T000000Z\r\nDTSTART;VALUE=DATE:"+e[0]+"\r\nSUMMARY:"+t(e[1])+"\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:"+t(e[1])+"\r\nTRIGGER:PT9H\r\nEND:VALARM\r\nEND:VEVENT\r\n").join("")+"END:VCALENDAR\r\n";
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/calendar"}));a.download="follow-up.ics";a.click()}
 $("leave").onclick=()=>{window.speechSynthesis?.cancel();$("chat").replaceChildren();$("ask").replaceChildren();location.replace("https://www.google.com")};
 start();
-{const n={zh:"中文",ko:"한국어",en:"English"}[new URLSearchParams(location.search).get("lang")];if(n)[...$("ask").querySelectorAll("button")].find(b=>b.textContent===n)?.click()}
-</script></body></html>
+{const b=$("ask").querySelector('button[data-l="'+new URLSearchParams(location.search).get("lang")+'"]');b?.click()}

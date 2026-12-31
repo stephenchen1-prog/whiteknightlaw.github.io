@@ -24,7 +24,12 @@
   "redirects": [
     {
       "source": "/help-path",
-      "destination": "/proof-of-bias",
+      "destination": "/asian-american-help",
+      "permanent": false
+    },
+    {
+      "source": "/proof-of-bias",
+      "destination": "/asian-american-help",
       "permanent": false
     }
   ],
